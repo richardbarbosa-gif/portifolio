@@ -223,18 +223,18 @@ button{font:inherit;color:inherit}
 .seo-hero{position:relative;padding:9rem 2.5rem 4.5rem;text-align:center;overflow:hidden;isolation:isolate}
 /* altura fixa: quando a fonte troca e o hero muda de altura, os efeitos não se mexem (nada conta como CLS) */
 .hero-fx{position:absolute;inset:0 0 auto;height:1040px;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
-.hero-fx .spot{position:absolute;left:50%;top:-180px;width:1200px;height:760px;margin-left:-600px;background:radial-gradient(ellipse 48% 46% at 50% 34%,rgba(0,170,255,.13),rgba(0,170,255,.05) 42%,rgba(0,255,102,.02) 62%,transparent 74%)}
+:is(.hero-fx,.sec-fx) .spot{position:absolute;left:50%;top:-180px;width:1200px;height:760px;margin-left:-600px;background:radial-gradient(ellipse 48% 46% at 50% 34%,rgba(0,170,255,.13),rgba(0,170,255,.05) 42%,rgba(0,255,102,.02) 62%,transparent 74%)}
 .hero-fx .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,170,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,170,255,.035) 1px,transparent 1px);background-size:60px 60px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent);mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent)}
 .beam{position:absolute;top:-12%;width:300px;height:130%;transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 5%,rgba(0,0,0,.5) 40%,transparent 72%);mask-image:linear-gradient(180deg,#000 5%,rgba(0,0,0,.5) 40%,transparent 72%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sway 16s ease-in-out infinite alternate;will-change:transform}
 .beam.b1{left:calc(50% - 470px);--r:-26deg;background:linear-gradient(90deg,transparent 8%,rgba(0,170,255,.07) 40%,rgba(150,225,255,.13) 50%,rgba(0,170,255,.07) 60%,transparent 92%)}
 .beam.b2{left:calc(50% + 170px);--r:26deg;animation-delay:-8s;background:linear-gradient(90deg,transparent 8%,rgba(0,255,102,.05) 40%,rgba(170,255,210,.09) 50%,rgba(0,255,102,.05) 60%,transparent 92%)}
 .beam.b3{left:calc(50% - 150px);--r:0deg;width:300px;opacity:.7;animation-duration:22s;background:linear-gradient(90deg,transparent 10%,rgba(183,0,255,.04) 42%,rgba(220,170,255,.07) 50%,rgba(183,0,255,.04) 58%,transparent 90%)}
 @keyframes sway{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
-.hero-fx .orb{position:absolute;animation:float 16s ease-in-out infinite}
-.hero-fx .orb::before{content:'';position:absolute;inset:-265px;background:var(--orb)}
-.hero-fx .orb-1{width:450px;height:450px;top:-8%;right:6%;--orb:radial-gradient(circle,rgba(0,255,102,.0345) 0,rgba(0,255,102,.0341) 7px,rgba(0,255,102,.0341) 20px,rgba(0,255,102,.033) 44px,rgba(0,255,102,.0301) 82px,rgba(0,255,102,.0258) 120px,rgba(0,255,102,.0119) 229px,rgba(0,255,102,.0083) 263px,rgba(0,255,102,.0054) 298px,rgba(0,255,102,.0032) 334px,rgba(0,255,102,.0017) 372px,rgba(0,255,102,.0008) 408px,rgba(0,255,102,0) 477px)}
-.hero-fx .orb-2{width:350px;height:350px;bottom:0;left:2%;animation-delay:-7s;--orb:radial-gradient(circle,rgba(183,0,255,.0167) 0,rgba(183,0,255,.0162) 37px,rgba(183,0,255,.0146) 76px,rgba(183,0,255,.0125) 112px,rgba(183,0,255,.0059) 212px,rgba(183,0,255,.0041) 245px,rgba(183,0,255,.0028) 275px,rgba(183,0,255,.0018) 305px,rgba(183,0,255,.0009) 343px,rgba(183,0,255,0) 433px)}
-.hero-fx .orb-3{width:300px;height:300px;top:40%;right:-5%;animation-delay:-3s;--orb:radial-gradient(circle,rgba(0,153,255,.0111) 0,rgba(0,153,255,.0111) 22px,rgba(0,153,255,.0108) 36px,rgba(0,153,255,.0097) 76px,rgba(0,153,255,.0083) 111px,rgba(0,153,255,.0039) 206px,rgba(0,153,255,.0019) 265px,rgba(0,153,255,.001) 304px,rgba(0,153,255,.0005) 338px,rgba(0,153,255,0) 412px)}
+:is(.hero-fx,.sec-fx) .orb{position:absolute;animation:float 16s ease-in-out infinite}
+:is(.hero-fx,.sec-fx) .orb::before{content:'';position:absolute;inset:-265px;background:var(--orb)}
+:is(.hero-fx,.sec-fx) .orb-1{width:450px;height:450px;top:-8%;right:6%;--orb:radial-gradient(circle,rgba(0,255,102,.0345) 0,rgba(0,255,102,.0341) 7px,rgba(0,255,102,.0341) 20px,rgba(0,255,102,.033) 44px,rgba(0,255,102,.0301) 82px,rgba(0,255,102,.0258) 120px,rgba(0,255,102,.0119) 229px,rgba(0,255,102,.0083) 263px,rgba(0,255,102,.0054) 298px,rgba(0,255,102,.0032) 334px,rgba(0,255,102,.0017) 372px,rgba(0,255,102,.0008) 408px,rgba(0,255,102,0) 477px)}
+:is(.hero-fx,.sec-fx) .orb-2{width:350px;height:350px;bottom:0;left:2%;animation-delay:-7s;--orb:radial-gradient(circle,rgba(183,0,255,.0167) 0,rgba(183,0,255,.0162) 37px,rgba(183,0,255,.0146) 76px,rgba(183,0,255,.0125) 112px,rgba(183,0,255,.0059) 212px,rgba(183,0,255,.0041) 245px,rgba(183,0,255,.0028) 275px,rgba(183,0,255,.0018) 305px,rgba(183,0,255,.0009) 343px,rgba(183,0,255,0) 433px)}
+:is(.hero-fx,.sec-fx) .orb-3{width:300px;height:300px;top:40%;right:-5%;animation-delay:-3s;--orb:radial-gradient(circle,rgba(0,153,255,.0111) 0,rgba(0,153,255,.0111) 22px,rgba(0,153,255,.0108) 36px,rgba(0,153,255,.0097) 76px,rgba(0,153,255,.0083) 111px,rgba(0,153,255,.0039) 206px,rgba(0,153,255,.0019) 265px,rgba(0,153,255,.001) 304px,rgba(0,153,255,.0005) 338px,rgba(0,153,255,0) 412px)}
 @keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-12px)}66%{transform:translate(-12px,8px)}}
 
 /* Circuitos de fundo (versão leve do blog) */
@@ -596,7 +596,7 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .seo-hero h1 .accent,.beam,.hero-fx .orb,.data-pulse,.mb-node::after,.fan-subs span{animation:none}
+  .seo-hero h1 .accent,.beam,:is(.hero-fx,.sec-fx) .orb,.data-pulse,.mb-node::after,.fan-subs span{animation:none}
   .data-pulse{display:none}
 }
 
@@ -659,6 +659,19 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
   .nav-right{gap:.6rem}
   .nav-cta-whats{padding:.55rem 1rem}
 }
+
+/* Fundo das seções do meio e do fim: mesmas camadas do hero (luz, orbs, circuitos), esfumadas nas bordas */
+.has-fx{isolation:isolate}
+.sec-fx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
+.sec-fx .spot{top:-60px;opacity:.75}
+.sec-fx .motherboard-container{opacity:.7}
+.sec-fx.fx-ia{-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
+.sec-fx.fx-ia .spot{opacity:.9}
+.sec-fx .orb-1{top:12%;right:-4%}
+.sec-fx .orb-2{bottom:6%;left:-3%;top:auto}
+.sec-fx .orb-3{top:30%;right:-8%}
+.mb-sec{-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 45%,transparent 100%)}
+.fx-end .beam{top:-6%;height:118%}
 </style>
 </head>
 <body>
@@ -1138,7 +1151,16 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 </section>
 
 <!-- O QUE É SEO -->
-<section id="o-que-e" aria-labelledby="titulo-oque">
+<section id="o-que-e" class="has-fx" aria-labelledby="titulo-oque">
+  <div class="sec-fx" aria-hidden="true">
+    <div class="spot"></div><div class="orb orb-1"></div><div class="orb orb-2"></div>
+    <div class="motherboard-container mb-sec">
+      <div class="data-track track-h" style="top:14%;color:var(--neon-green)"><div class="data-pulse pulse-right" style="animation-duration:11s;animation-delay:1s"></div><div class="mb-node" style="left:6%"></div><div class="mb-node" style="left:94%"></div></div>
+      <div class="data-track track-h" style="top:88%;color:var(--neon-purple)"><div class="data-pulse pulse-left" style="animation-duration:13s;animation-delay:4s"></div><div class="mb-node" style="left:6%"></div><div class="mb-node" style="left:70%"></div></div>
+      <div class="data-track track-v" style="left:6%;color:var(--neon-blue)"><div class="data-pulse pulse-down" style="animation-duration:9s;animation-delay:2s"></div></div>
+      <div class="data-track track-v" style="left:94%;color:var(--neon-green)"><div class="data-pulse pulse-up" style="animation-duration:12s;animation-delay:5s"></div></div>
+    </div>
+  </div>
   <div class="section-header reveal">
     <div class="section-tag">// O básico, sem enrolação</div>
     <h2 class="section-title" id="titulo-oque">SEO são três trabalhos que andam juntos.</h2>
@@ -1173,7 +1195,18 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 </section>
 
 <!-- SEO PARA IA -->
-<section class="ai-section" id="seo-para-ia" aria-labelledby="titulo-ia">
+<section class="ai-section has-fx" id="seo-para-ia" aria-labelledby="titulo-ia">
+  <div class="sec-fx fx-ia" aria-hidden="true">
+    <div class="spot"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="motherboard-container mb-sec">
+      <div class="data-track track-h" style="top:10%;color:var(--neon-blue)"><div class="data-pulse pulse-left" style="animation-duration:12s;animation-delay:2.5s"></div><div class="mb-node" style="left:6%"></div><div class="mb-node" style="left:40%"></div></div>
+      <div class="data-track track-h" style="top:38%;color:var(--neon-purple)"><div class="data-pulse pulse-right" style="animation-duration:14s;animation-delay:6s"></div><div class="mb-node" style="left:6%"></div><div class="mb-node" style="left:94%"></div></div>
+      <div class="data-track track-h" style="top:64%;color:var(--neon-blue)"><div class="data-pulse pulse-left" style="animation-duration:11s;animation-delay:2s"></div><div class="mb-node" style="left:30%"></div><div class="mb-node" style="left:94%"></div></div>
+      <div class="data-track track-h" style="top:92%;color:var(--neon-green)"><div class="data-pulse pulse-right" style="animation-duration:10s;animation-delay:0s"></div><div class="mb-node" style="left:60%"></div><div class="mb-node" style="left:94%"></div></div>
+      <div class="data-track track-v" style="left:6%;color:var(--neon-purple)"><div class="data-pulse pulse-up" style="animation-duration:11s;animation-delay:3s"></div></div>
+      <div class="data-track track-v" style="left:94%;color:var(--neon-blue)"><div class="data-pulse pulse-down" style="animation-duration:9s;animation-delay:1.5s"></div></div>
+    </div>
+  </div>
   <div class="section-header reveal">
     <div class="section-tag">// SEO para IA (GEO e AEO)</div>
     <h2 class="section-title" id="titulo-ia">Como as IAs encontram, leem e citam um site.</h2>
@@ -1328,7 +1361,17 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 </section>
 
 <!-- CONTATO -->
-<section class="cta-section" id="contato" aria-labelledby="titulo-contato">
+<section class="cta-section has-fx" id="contato" aria-labelledby="titulo-contato">
+  <div class="sec-fx fx-end" aria-hidden="true">
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+    <div class="orb orb-1"></div><div class="orb orb-2"></div>
+    <div class="motherboard-container mb-sec">
+      <div class="data-track track-h" style="top:20%;color:var(--neon-green)"><div class="data-pulse pulse-left" style="animation-duration:10s;animation-delay:1s"></div><div class="mb-node" style="left:8%"></div><div class="mb-node" style="left:92%"></div></div>
+      <div class="data-track track-h" style="top:84%;color:var(--neon-blue)"><div class="data-pulse pulse-right" style="animation-duration:12s;animation-delay:3s"></div><div class="mb-node" style="left:8%"></div><div class="mb-node" style="left:58%"></div></div>
+      <div class="data-track track-v" style="left:8%;color:var(--neon-purple)"><div class="data-pulse pulse-down" style="animation-duration:9s;animation-delay:0s"></div></div>
+      <div class="data-track track-v" style="left:92%;color:var(--neon-green)"><div class="data-pulse pulse-up" style="animation-duration:11s;animation-delay:4s"></div></div>
+    </div>
+  </div>
   <div class="glow" aria-hidden="true"></div>
   <div class="cta-box reveal">
     <div class="section-tag">// Próximo passo</div>
@@ -1371,7 +1414,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navEl.class
   document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
   // Efeitos de fundo fora da tela ficam pausados
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})},{rootMargin:'150px 0px'});
-  document.querySelectorAll('.hero-fx,.fan').forEach(function(el){io.observe(el)});
+  document.querySelectorAll('.hero-fx,.sec-fx,.fan').forEach(function(el){io.observe(el)});
 })();
 // Se o script da demo não carregou (bloqueio, erro de rede), o código aparece inteiro e estático
 window.addEventListener('load',function(){if(!window.__seoDemo)document.documentElement.classList.remove('demo-js')});
