@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- ==================== SEO ==================== -->
+<title>SEO e SEO para IA no Google e no ChatGPT | Richard Barbosa</title>
+<meta name="description" content="SEO técnico, conteúdo e dados estruturados para o seu site ser encontrado no Google e citado por IAs como ChatGPT e Gemini. Sem promessa de 1º lugar.">
+<meta name="author" content="Richard Barbosa">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="https://richarddev.com.br/seo.html">
+
+<!-- Open Graph (WhatsApp / redes) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Richard Barbosa — Serviços Digitais">
+<meta property="og:title" content="SEO e SEO para IA: seu site pronto para o Google e para o ChatGPT">
+<meta property="og:description" content="Base técnica, conteúdo que responde e dados estruturados, seguindo o que Google e OpenAI documentam. Veja o SEO sendo instalado, linha por linha.">
+<meta property="og:url" content="https://richarddev.com.br/seo.html">
+<meta property="og:image" content="https://richarddev.com.br/fotos/capa.png">
+<meta property="og:image:alt" content="Richard Barbosa: SEO técnico e SEO para IA">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO e SEO para IA: seu site pronto para o Google e para o ChatGPT">
+<meta name="twitter:description" content="Base técnica, conteúdo que responde e dados estruturados. Sem promessa de 1º lugar.">
+<meta name="twitter:image" content="https://richarddev.com.br/fotos/capa.png">
+
+<!-- Favicon -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Performance: conexão antecipada com o servidor das fontes. Página sem imagem: o LCP é o título. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Fontes declaradas aqui mesmo (mesmo bloco da home e do blog): sem o CSS do Google bloqueando a primeira pintura.
+     Família/peso novo: abra
+     https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap
+     e copie os @font-face (um por subset; pesos do mesmo arquivo viram faixa, ex. 300 900). -->
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 500;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LXftLp_A.woff2) format('woff2');unicode-range:U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 500;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LT_tLp_A.woff2) format('woff2');unicode-range:U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 500;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LLvtLp_A.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 500;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LL_tLp_A.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 500;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LIftL.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuM3b7I-NP.woff2) format('woff2');unicode-range:U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuM2T7I-NP.woff2) format('woff2');unicode-range:U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwX7I-NP.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwT7I-NP.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7Iw.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 900;font-display:swap;src:url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqQ4E.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 900;font-display:swap;src:url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+
+<!-- Dados estruturados (JSON-LD). Person e WebSite usam os mesmos @id da home; o FAQPage repete, palavra por palavra,
+     as perguntas visíveis na seção "Perguntas frequentes". Mudou uma resposta lá? Mude aqui também. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://richarddev.com.br/seo.html#webpage",
+      "url": "https://richarddev.com.br/seo.html",
+      "name": "SEO e SEO para IA no Google e no ChatGPT",
+      "description": "SEO técnico, conteúdo e dados estruturados para o seu site ser encontrado no Google e citado por IAs como ChatGPT e Gemini. Sem promessa de 1º lugar.",
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@id": "https://richarddev.com.br/#website" },
+      "about": { "@id": "https://richarddev.com.br/seo.html#servico" },
+      "breadcrumb": { "@id": "https://richarddev.com.br/seo.html#breadcrumb" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://richarddev.com.br/fotos/capa.png" },
+      "author": { "@id": "https://richarddev.com.br/#richard" },
+      "publisher": { "@id": "https://richarddev.com.br/#richard" },
+      "dateModified": "2026-12-01"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://richarddev.com.br/seo.html#servico",
+      "name": "SEO técnico e SEO para IA",
+      "serviceType": "SEO",
+      "description": "Base técnica, SEO on-page, conteúdo e dados estruturados para o site ser encontrado no Google e ter chance de ser citado na Visão geral criada por IA, no Modo IA, no ChatGPT, no Gemini, no Copilot e no Perplexity.",
+      "url": "https://richarddev.com.br/seo.html",
+      "provider": { "@id": "https://richarddev.com.br/#richard" },
+      "areaServed": [
+        { "@type": "City", "name": "Bauru" },
+        { "@type": "City", "name": "Jaú" },
+        { "@type": "Country", "name": "Brasil" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://richarddev.com.br/seo.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://richarddev.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "SEO e SEO para IA", "item": "https://richarddev.com.br/seo.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://richarddev.com.br/seo.html#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Você garante primeiro lugar no Google?", "acceptedAnswer": { "@type": "Answer", "text": "Não, e desconfie de quem garante. A posição depende do algoritmo, da concorrência e do histórico do site. Eu garanto o trabalho: base técnica correta, conteúdo que responde o cliente e relatório mensal mostrando a evolução." } },
+        { "@type": "Question", "name": "O que é SEO para IA, GEO ou AEO?", "acceptedAnswer": { "@type": "Answer", "text": "São nomes para o trabalho de aparecer nas respostas geradas por IA, como a Visão geral criada por IA e o Modo IA do Google, o ChatGPT, o Gemini, o Copilot e o Perplexity. O Google trata isso como SEO: as mesmas regras de indexação e qualidade valem para a busca comum e para a IA. A diferença está em escrever páginas que respondem perguntas específicas e em liberar os robôs certos." } },
+        { "@type": "Question", "name": "Preciso de um arquivo llms.txt?", "acceptedAnswer": { "@type": "Answer", "text": "Não é obrigatório. O llms.txt é uma proposta de 2024, não um padrão oficial, e o Google diz que não usa. Como custa poucos minutos, posso incluir como extra, mas não vendo como solução para aparecer em IA." } },
+        { "@type": "Question", "name": "Bloquear os robôs de IA protege o meu conteúdo?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do robô. GPTBot e ClaudeBot coletam conteúdo para treinar modelos; OAI-SearchBot e PerplexityBot buscam páginas para citar nas respostas. Dá para bloquear o treino e liberar a busca. O Google-Extended não tira o site da Visão geral criada por IA: isso se controla no Search Console. E bloquear o Googlebot tira o site do Google inteiro." } },
+        { "@type": "Question", "name": "Dá para colocar estrelinhas de avaliação no resultado do Google?", "acceptedAnswer": { "@type": "Answer", "text": "Não com avaliações que a própria empresa publica sobre si mesma: nesse caso o Google não mostra estrelas. As estrelas de um negócio local aparecem no Perfil da Empresa no Google, vindas de avaliações reais de clientes. Por isso o trabalho inclui um jeito simples de pedir avaliação depois do atendimento." } },
+        { "@type": "Question", "name": "Quanto tempo leva para aparecer?", "acceptedAnswer": { "@type": "Answer", "text": "Uma página nova costuma ser indexada em dias ou semanas, depois do envio ao Search Console. Subir de posição numa busca concorrida leva meses. Nas respostas de IA não existe prazo: por isso eu meço todo mês e mostro o que mudou." } },
+        { "@type": "Question", "name": "Meu site já existe. Dá para fazer SEO nele?", "acceptedAnswer": { "@type": "Answer", "text": "Dá. Começo por uma auditoria: indexação, velocidade, títulos, dados estruturados, robots.txt e o que as IAs respondem hoje sobre o seu negócio. Depois corrijo por ordem de impacto. Se o site não tiver conserto barato, eu digo." } },
+        { "@type": "Question", "name": "Como vou saber se está funcionando?", "acceptedAnswer": { "@type": "Answer", "text": "Pelo Search Console, que mostra buscas e cliques no Google e, num relatório próprio, as aparições na Visão geral criada por IA e no Modo IA. Pelo Bing Webmaster Tools, que mostra quando o Copilot cita o site. Pelo analytics, que conta os contatos que chegaram. E por um painel com as mesmas perguntas feitas às IAs todo mês." } }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://richarddev.com.br/#richard",
+      "name": "Richard Barbosa",
+      "jobTitle": "Desenvolvedor Full-Stack, Copywriter e Especialista em Automações",
+      "url": "https://richarddev.com.br/",
+      "image": "https://richarddev.com.br/fotos/perfil.jpg",
+      "sameAs": ["https://www.linkedin.com/in/richardbarbosa28/", "https://omercadodetrabalho.com/profissionais/richard"],
+      "knowsAbout": ["React", "Supabase", "PostgreSQL", "n8n", "Make", "Copywriting", "SEO", "Automação com Inteligência Artificial"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://richarddev.com.br/#website",
+      "url": "https://richarddev.com.br/",
+      "name": "Richard Barbosa — Serviços Digitais",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://richarddev.com.br/#richard" }
+    }
+  ]
+}
+</script>
+
+<!-- JS ligado: some com os blocos que só o script mostra (reveal, abas). Se o script da demo não carregar,
+     o rodapé tira "demo-js" e o código aparece inteiro, sem animação. -->
+<script>document.documentElement.className+=' js demo-js'</script>
+
+<!-- Analytics (Umami Cloud, sem cookie): mesmo script e mesmo helper track() da home. data-domains = só conta em
+     richarddev.com.br. Cliques: data-umami-event nos links. Sem o script (adblock), track() não faz nada. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a56a63d5-8b1c-4780-800d-4b53c438083a" data-domains="richarddev.com.br"></script>
+<script>function track(n,d){try{var u=window.umami;if(u&&typeof u.track==='function')u.track(n,d)}catch(e){}}</script>
+
+<style>
+/* Enquanto a Outfit não chega, o texto usa Arial na mesma largura da Outfit (size-adjust medido no peso 900, o do título):
+   o título não muda de linha quando a fonte troca, e a página não pula (CLS). */
+@font-face{font-family:'Outfit Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Helvetica');size-adjust:96.75%}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07080a;--bg-card:#0e1015;--bg-elevated:#14171f;
+  --text:#e2e8f0;--text-dim:#94a3b8;--text-body:#cbd5e1;
+  --green:#00ff66;--green-dim:#00db58;--green-glow:rgba(0,255,102,.08);
+  --gold:#ff2a55;--cyan:#00d2ff;--purple:#b700ff;--blue:#0099ff;
+  --whatsapp:#25d366;--border:#1e222d;--radius:14px;
+  --neon-red:#ff2a55;--neon-yellow:#ffea00;--neon-green:#00ff66;
+  --neon-blue:#00aaff;--neon-purple:#b700ff;--neon-white:#e8eaed;
+  /* desta página: o azul neon é a cor do SEO; o verde continua sendo a do WhatsApp/ação */
+  --seo:#00aaff;--seo-soft:rgba(0,170,255,.1);
+  --ease:cubic-bezier(.16,1,.3,1);
+  /* editor */
+  --ide-bg:#0a0c11;--ide-bar:#0d1016;--ide-border:#1c2230;--ide-text:#d3dae6;--gutter:#7b879d;
+  --fs:13px;--lh:22px;--rows:19;--pad:14px;
+}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Lora',Georgia,serif;line-height:1.8;overflow-x:hidden}
+::selection{background:var(--green);color:var(--bg)}
+h1,h2,h3{text-wrap:balance}
+section[id]{scroll-margin-top:80px}
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#20252f;border-radius:6px;border:2px solid var(--bg)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+a,button,summary{touch-action:manipulation}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:300;background:var(--green);color:var(--bg);padding:.6rem 1rem;border-radius:8px;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:700;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* NAVEGAÇÃO (a mesma da home) */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(7,8,10,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:background .3s,border-color .3s}
+.site-nav.scrolled{background:rgba(7,8,10,.6);border-bottom-color:rgba(30,34,45,.4)}
+.nav-logo{font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.02em;color:var(--text);text-decoration:none}.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .3s;white-space:nowrap}
+.nav-links a[aria-current="page"]{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-cta-whats{padding:.55rem 1.4rem;background:var(--whatsapp);color:#fff;border-radius:50px;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.04em;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:background .3s,transform .3s,box-shadow .3s}
+.nav-cta-whats svg{width:16px;height:16px;fill:currentColor}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;cursor:pointer;align-items:center}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s var(--ease),opacity .3s}
+.site-nav.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-nav.nav-open .nav-toggle span:nth-child(2){opacity:0}
+.site-nav.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(min-width:769px){.site-nav{gap:1.5rem}}
+@media(min-width:769px) and (max-width:1100px){.nav-links{gap:1.15rem}.nav-links a{font-size:.72rem;letter-spacing:.05em}}
+@media(min-width:769px) and (max-width:900px){.nav-cta-whats{font-size:0;gap:0;padding:.6rem}}
+@media(hover:hover) and (pointer:fine){
+  .nav-links a:hover{color:var(--green)}
+  .nav-cta-whats:hover{background:#1ebe5d;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.3)}
+}
+
+/* BOTÕES (os mesmos da home) */
+.btn-whatsapp{padding:.9rem 2.2rem;background:var(--whatsapp);color:#fff;border:none;border-radius:50px;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.03em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;transition:background .3s,transform .3s,box-shadow .3s;box-shadow:0 4px 20px rgba(37,211,102,.2)}
+.btn-whatsapp svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn-ghost{padding:.9rem 2.2rem;background:rgba(255,255,255,.03);color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:50px;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:600;font-size:.85rem;text-decoration:none;transition:border-color .3s,background .3s;display:inline-flex;align-items:center;justify-content:center}
+.btn-whatsapp:active,.btn-ghost:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .btn-whatsapp:hover{background:#1ebe5d;transform:translateY(-2px);box-shadow:0 12px 35px rgba(37,211,102,.35)}
+  .btn-ghost:hover{border-color:rgba(0,170,255,.4);background:rgba(0,170,255,.06)}
+}
+
+/* ============================
+   HERO: holofote no topo, feixes de luz ("canhões"), bolas de luz e circuitos.
+   Tudo decorativo (aria-hidden) e só transform/opacity animando. Bolas = mesmo radial-gradient da home
+   (o desfoque já vem pronto nas paradas; nada de filter:blur).
+   ============================ */
+.seo-hero{position:relative;padding:9rem 2.5rem 4.5rem;text-align:center;overflow:hidden;isolation:isolate}
+/* altura fixa: quando a fonte troca e o hero muda de altura, os efeitos não se mexem (nada conta como CLS) */
+.hero-fx{position:absolute;inset:0 0 auto;height:1040px;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.hero-fx .spot{position:absolute;left:50%;top:-180px;width:1200px;height:760px;margin-left:-600px;background:radial-gradient(ellipse 48% 46% at 50% 34%,rgba(0,170,255,.13),rgba(0,170,255,.05) 42%,rgba(0,255,102,.02) 62%,transparent 74%)}
+.hero-fx .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,170,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,170,255,.035) 1px,transparent 1px);background-size:60px 60px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent);mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent)}
+.beam{position:absolute;top:-12%;width:300px;height:130%;transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 5%,rgba(0,0,0,.5) 40%,transparent 72%);mask-image:linear-gradient(180deg,#000 5%,rgba(0,0,0,.5) 40%,transparent 72%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sway 16s ease-in-out infinite alternate;will-change:transform}
+.beam.b1{left:calc(50% - 470px);--r:-26deg;background:linear-gradient(90deg,transparent 8%,rgba(0,170,255,.07) 40%,rgba(150,225,255,.13) 50%,rgba(0,170,255,.07) 60%,transparent 92%)}
+.beam.b2{left:calc(50% + 170px);--r:26deg;animation-delay:-8s;background:linear-gradient(90deg,transparent 8%,rgba(0,255,102,.05) 40%,rgba(170,255,210,.09) 50%,rgba(0,255,102,.05) 60%,transparent 92%)}
+.beam.b3{left:calc(50% - 150px);--r:0deg;width:300px;opacity:.7;animation-duration:22s;background:linear-gradient(90deg,transparent 10%,rgba(183,0,255,.04) 42%,rgba(220,170,255,.07) 50%,rgba(183,0,255,.04) 58%,transparent 90%)}
+@keyframes sway{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
+.hero-fx .orb{position:absolute;animation:float 16s ease-in-out infinite}
+.hero-fx .orb::before{content:'';position:absolute;inset:-265px;background:var(--orb)}
+.hero-fx .orb-1{width:450px;height:450px;top:-8%;right:6%;--orb:radial-gradient(circle,rgba(0,255,102,.0345) 0,rgba(0,255,102,.0341) 7px,rgba(0,255,102,.0341) 20px,rgba(0,255,102,.033) 44px,rgba(0,255,102,.0301) 82px,rgba(0,255,102,.0258) 120px,rgba(0,255,102,.0119) 229px,rgba(0,255,102,.0083) 263px,rgba(0,255,102,.0054) 298px,rgba(0,255,102,.0032) 334px,rgba(0,255,102,.0017) 372px,rgba(0,255,102,.0008) 408px,rgba(0,255,102,0) 477px)}
+.hero-fx .orb-2{width:350px;height:350px;bottom:0;left:2%;animation-delay:-7s;--orb:radial-gradient(circle,rgba(183,0,255,.0167) 0,rgba(183,0,255,.0162) 37px,rgba(183,0,255,.0146) 76px,rgba(183,0,255,.0125) 112px,rgba(183,0,255,.0059) 212px,rgba(183,0,255,.0041) 245px,rgba(183,0,255,.0028) 275px,rgba(183,0,255,.0018) 305px,rgba(183,0,255,.0009) 343px,rgba(183,0,255,0) 433px)}
+.hero-fx .orb-3{width:300px;height:300px;top:40%;right:-5%;animation-delay:-3s;--orb:radial-gradient(circle,rgba(0,153,255,.0111) 0,rgba(0,153,255,.0111) 22px,rgba(0,153,255,.0108) 36px,rgba(0,153,255,.0097) 76px,rgba(0,153,255,.0083) 111px,rgba(0,153,255,.0039) 206px,rgba(0,153,255,.0019) 265px,rgba(0,153,255,.001) 304px,rgba(0,153,255,.0005) 338px,rgba(0,153,255,0) 412px)}
+@keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-12px)}66%{transform:translate(-12px,8px)}}
+
+/* Circuitos de fundo (versão leve do blog) */
+.motherboard-container{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.5}
+.mb-hero{-webkit-mask-image:radial-gradient(ellipse 62% 90% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 62% 90% at 50% 50%,#000 40%,transparent 100%)}
+.data-track{position:absolute}
+.track-h{height:1px;width:100%;left:0;container-type:inline-size;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 10%,rgba(255,255,255,.06) 90%,transparent);background:linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 22%,transparent) 10%,color-mix(in srgb,currentColor 22%,transparent) 90%,transparent)}
+.track-v{width:1px;height:100%;top:0;container-type:size;background:linear-gradient(180deg,transparent,rgba(255,255,255,.06) 10%,rgba(255,255,255,.06) 90%,transparent);background:linear-gradient(180deg,transparent,color-mix(in srgb,currentColor 22%,transparent) 10%,color-mix(in srgb,currentColor 22%,transparent) 90%,transparent)}
+.data-pulse{position:absolute;border-radius:2px;will-change:transform,opacity}
+.track-h .data-pulse{height:2px;width:160px;top:-.5px;background:linear-gradient(90deg,transparent,currentColor 75%,#fff 100%);box-shadow:0 0 6px currentColor,0 0 14px currentColor}
+.track-v .data-pulse{width:2px;height:160px;left:-.5px;background:linear-gradient(180deg,transparent,currentColor 75%,#fff 100%);box-shadow:0 0 6px currentColor,0 0 14px currentColor}
+.track-h .pulse-left{background:linear-gradient(270deg,transparent,currentColor 75%,#fff 100%)}
+.track-v .pulse-up{background:linear-gradient(0deg,transparent,currentColor 75%,#fff 100%)}
+.data-pulse::after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px currentColor,0 0 16px 5px currentColor}
+.track-h .data-pulse::after{top:50%;right:-3px;transform:translateY(-50%)}
+.track-h .pulse-left::after{right:auto;left:-3px}
+.track-v .data-pulse::after{left:50%;bottom:-3px;transform:translateX(-50%)}
+.track-v .pulse-up::after{bottom:auto;top:-3px}
+.pulse-right{left:0;animation:moveRight linear infinite}
+.pulse-left{right:0;animation:moveLeft linear infinite}
+.pulse-down{top:0;animation:moveDown linear infinite}
+.pulse-up{bottom:0;animation:moveUp linear infinite}
+@keyframes moveRight{0%{transform:translateX(-10cqw);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(110cqw);opacity:0}}
+@keyframes moveLeft{0%{transform:translateX(10cqw);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(-110cqw);opacity:0}}
+@keyframes moveDown{0%{transform:translateY(-10cqh);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(110cqh);opacity:0}}
+@keyframes moveUp{0%{transform:translateY(10cqh);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110cqh);opacity:0}}
+.mb-node{position:absolute;width:8px;height:8px;background:radial-gradient(circle,currentColor 0 30%,var(--bg) 48%);border:1.5px solid currentColor;border-radius:50%;box-shadow:0 0 6px currentColor,inset 0 0 2px currentColor}
+.mb-node::after{content:'';position:absolute;inset:-1.5px;border-radius:50%;box-shadow:0 0 10px 2px currentColor,0 0 22px 4px currentColor;opacity:.2;animation:pulseNode 3s ease-in-out infinite alternate}
+.mb-node:nth-child(odd)::after{animation-delay:-1.5s}
+.track-h .mb-node{top:50%;transform:translate(-50%,-50%)}
+.track-v .mb-node{left:50%;transform:translate(-50%,-50%)}
+@keyframes pulseNode{to{opacity:1}}
+@supports not (width:1cqw){.data-pulse{display:none}}
+.anim-off,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
+
+.crumbs{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--text-dim);margin-bottom:1.5rem}
+.crumbs ol{list-style:none;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.crumbs li+li::before{content:'/';margin-right:.5rem;color:#475063}
+.crumbs a{color:var(--text-dim);text-decoration:none;border-bottom:1px solid transparent}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--seo);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.6rem;display:inline-flex;align-items:center;gap:.7rem;padding:.45rem 1.1rem;border:1px solid rgba(0,170,255,.25);border-radius:50px;background:rgba(0,170,255,.06)}
+.eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--seo);box-shadow:0 0 12px rgba(0,170,255,.7);animation:blinkDot 2s ease-in-out infinite}
+@keyframes blinkDot{50%{opacity:.35}}
+.seo-hero h1{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(2.3rem,5.4vw,4.3rem);font-weight:900;line-height:1.06;letter-spacing:-.035em;max-width:920px;margin:0 auto 1.5rem}
+/* "citado pelas IAs." em azul neon + prata passando: o mesmo efeito do "dá resultado." da home, na cor do SEO */
+.seo-hero h1 .accent{display:inline-block;color:var(--seo);text-shadow:0 0 18px rgba(0,170,255,.45)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .seo-hero h1 .accent{text-shadow:none;background-image:linear-gradient(90deg,#00aaff 0%,#0077dd 22%,#dfe8ee 38%,#ffffff 50%,#b9c4cc 62%,#0077dd 78%,#00aaff 100%);background-size:250% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 10px rgba(0,170,255,.85)) drop-shadow(0 0 26px rgba(0,170,255,.5));animation:neonFlow 20s linear infinite}
+}
+@keyframes neonFlow{from{background-position:250% 0}to{background-position:-250% 0}}
+.hero-sub{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(1.05rem,1.8vw,1.22rem);color:var(--text-body);max-width:690px;margin:0 auto 2.2rem;line-height:1.7}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-honest{margin-top:1.4rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-dim);letter-spacing:.03em}
+.hero-honest b{color:var(--text);font-weight:500}
+.hero-proof{margin:2.6rem auto 0;max-width:820px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.6rem;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#8893a6}
+.hero-proof span:first-child{color:#64708a;width:100%}
+.hero-proof span+span::before{content:'';display:inline-block;width:5px;height:5px;margin-right:.6rem;border-radius:50%;background:var(--seo);box-shadow:0 0 8px var(--seo);vertical-align:middle}
+
+/* SEÇÕES */
+section{padding:6rem 2.5rem;position:relative}
+.section-header{max-width:1200px;margin:0 auto 3rem}
+.section-header.center{text-align:center}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--green);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+.section-title{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.section-lead{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.05rem;color:var(--text-body);max-width:740px;margin-top:1rem;line-height:1.75}
+.center .section-lead{margin-left:auto;margin-right:auto}
+.wrap{max-width:1200px;margin:0 auto}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.visible{opacity:1;transform:none}
+
+/* ============================
+   DEMO: o editor com o SEO sendo digitado
+   ============================ */
+.demo-section{padding:3rem 2.5rem 6rem;overflow-x:clip}
+.ide-wrap{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+/* luz atrás da tela */
+.ide-wrap::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:1300px;height:950px;margin:-475px 0 0 -650px;pointer-events:none;background:radial-gradient(ellipse 42% 40% at 38% 50%,rgba(0,170,255,.13),transparent 70%),radial-gradient(ellipse 28% 34% at 80% 56%,rgba(0,255,102,.065),transparent 70%)}
+.ide{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--ide-bg);border:1px solid var(--ide-border);border-radius:16px;overflow:hidden;box-shadow:0 30px 90px -30px rgba(0,0,0,.85),0 0 70px -24px rgba(0,170,255,.35)}
+.ide::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;z-index:2;background:linear-gradient(90deg,transparent,var(--seo),var(--green),transparent);opacity:.8}
+.ide-bar{position:relative;display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;background:var(--ide-bar);border-bottom:1px solid var(--ide-border);font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#8a95a8}
+.ide-dots{display:flex;gap:6px;flex:none}
+.ide-dots i{width:10px;height:10px;border-radius:50%;background:#2a303d}
+.ide-dots i:nth-child(1){background:rgba(255,42,85,.55)}.ide-dots i:nth-child(2){background:rgba(255,234,0,.42)}.ide-dots i:nth-child(3){background:rgba(0,255,102,.42)}
+.ide-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ide-title span{color:#7b8597}
+.ide-stat{display:flex;align-items:center;gap:.45rem;flex:none;color:#8a95a8}
+.ide-stat i{width:7px;height:7px;border-radius:50%;background:#4b5563}
+.ide-wrap.is-playing .ide-stat i{background:var(--neon-red);box-shadow:0 0 8px var(--neon-red);animation:blinkDot 1.2s ease-in-out infinite}
+.ide-wrap.is-done .ide-stat i,.ide-wrap.is-static .ide-stat i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.ide-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+.ide-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--seo),var(--green));transform:scaleX(0);transform-origin:0 50%;transition:transform .35s linear}
+.ide-tabs{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--ide-bar);border-bottom:1px solid var(--ide-border)}
+.ide-tabs::-webkit-scrollbar{display:none}
+.ide-tab{flex:none;display:flex;align-items:center;gap:.5rem;padding:.65rem 1.05rem;border:0;border-right:1px solid var(--ide-border);background:transparent;color:#8d98ab;font-family:'JetBrains Mono',monospace;font-size:.74rem;cursor:pointer;position:relative;transition:color .2s,background .2s;user-select:none;-webkit-user-select:none}
+.ide-tab[aria-selected="true"]{background:var(--ide-bg);color:#eef2f8}
+.ide-tab[aria-selected="true"]::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--seo);box-shadow:0 0 10px var(--seo)}
+.ide-tab:focus-visible{outline-offset:-3px}
+@media(hover:hover) and (pointer:fine){.ide-tab:hover{color:#d6dce7}}
+.fi{font-size:.66rem;font-weight:600;min-width:1.4em;text-align:center}
+.fi-html{color:#ff6b93}.fi-json{color:#f7c76a}.fi-txt{color:#3dffa2}.fi-xml{color:#ffb27a}.fi-md{color:#7cc4ff}
+.ide-body{position:relative;flex:1;background:var(--ide-bg)}
+/* antes do script: só a 1ª aba aparece (sem empilhar as cinco e depois esconder) */
+.demo-js .ide-wrap:not(.is-ready) .ide-panel:not(:first-child){display:none}
+.code-scroll{height:calc(var(--lh) * var(--rows) + var(--pad) * 2);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#262c39 transparent}
+.code-scroll::-webkit-scrollbar-track{background:var(--ide-bg)}
+.code-scroll::-webkit-scrollbar-thumb{border-color:var(--ide-bg)}
+.code-in{--gw:3.7em;--l:0;--k:0;position:relative;display:flex;width:max-content;min-width:100%;padding:var(--pad) 0;overflow:hidden;overflow:clip;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs);line-height:var(--lh);font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+/* números das linhas presos à esquerda quando o código rola para o lado (celular) */
+.gut{flex:none;position:sticky;left:0;z-index:3;width:var(--gw);padding-right:1.15em;text-align:right;color:var(--gutter);background:var(--ide-bg);white-space:pre;user-select:none;-webkit-user-select:none;overflow:hidden}
+.demo-js .ide-wrap:not(.is-static) .gut::after{content:'';position:absolute;left:0;top:0;width:100%;height:100%;background:var(--ide-bg);transform:translateY(calc((var(--l) + 1) * var(--lh)))}
+pre.code{margin:0;padding:0 2.5rem 0 0;white-space:pre;font:inherit;color:var(--ide-text);tab-size:2;background:none}
+pre.code code{font:inherit}
+.k-tag{color:#ff7a9c}.k-attr{color:#f7c76a}.k-str{color:#8be59b}.k-com{color:#8b98ad;font-style:italic}.k-pun{color:#a3acbb}.k-key{color:#82c8ff}.k-kw{color:#d9aeff}.k-num{color:#ffb889}.k-url{color:#6cd9ff}.k-ua{color:#45ffaa;font-weight:600}.k-txt{color:#e6ebf2}
+/* Camada que "esconde" o que ainda não foi digitado: três peças que só andam com transform.
+   --l = linha atual, --k = coluna (em ch: a fonte é monoespaçada, 1 caractere = 1ch). */
+.cv{display:none;position:absolute;inset:0;pointer-events:none}
+.demo-js .ide-wrap:not(.is-static) .cv{display:block}
+.cv i{position:absolute;display:block}
+.cv-below{left:0;top:var(--pad);width:100%;height:100%;background:var(--ide-bg);transform:translateY(calc((var(--l) + 1) * var(--lh)))}
+.cv-line{left:var(--gw);top:var(--pad);width:100%;height:var(--lh);background:var(--ide-bg);transform:translate(calc(var(--k) * 1ch),calc(var(--l) * var(--lh)))}
+.caret{left:var(--gw);top:calc(var(--pad) + 3px);width:2px;height:calc(var(--lh) - 6px);border-radius:1px;background:var(--seo);box-shadow:0 0 8px rgba(0,170,255,.85);transform:translate(calc(var(--k) * 1ch),calc(var(--l) * var(--lh)));animation:caret 1.05s steps(1) infinite}
+.ide-wrap.is-typing .caret{animation:none}
+@keyframes caret{50%{opacity:0}}
+/* dicas fixas (movimento reduzido) */
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:var(--gw);top:var(--pad);height:var(--lh);display:flex;align-items:center;transform:translate(calc(var(--c) * 1ch),calc(var(--l) * var(--lh)))}
+.pin span{display:grid;place-items:center;width:1.7em;height:1.7em;line-height:1;border-radius:50%;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:11px;font-weight:700;background:rgba(0,170,255,.16);border:1px solid rgba(0,170,255,.5);color:#d5eeff}
+.is-reduced pre.code{padding-right:3rem}
+.is-reduced .ide-notes{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;list-style:none;counter-reset:n;display:grid;gap:.55rem;padding:1rem 1.1rem 1.1rem;border-top:1px solid var(--ide-border);background:var(--ide-bar);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.86rem;line-height:1.5;color:#d7dee9}
+.is-reduced .ide-notes li{position:relative;padding-left:2.2rem;counter-increment:n}
+.is-reduced .ide-notes li::before{content:counter(n);position:absolute;left:0;top:.05rem;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;font-size:.72rem;font-weight:700;background:rgba(0,170,255,.16);border:1px solid rgba(0,170,255,.5);color:#d5eeff}
+.is-reduced .ide-notes li span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#8d98ab;margin-right:.35rem}
+.ide-foot{display:flex;align-items:center;gap:1.1rem;padding:.42rem 1rem;border-top:1px solid var(--ide-border);background:var(--ide-bar);font-family:'JetBrains Mono',monospace;font-size:.66rem;color:#8a95a8;white-space:nowrap;overflow:hidden}
+.ide-foot .ide-ok{margin-left:auto;color:#45ffaa}
+/* cursor do mouse e dicas: camada só visual, por cima do editor e do resultado */
+.ide-fx{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;border-radius:16px}
+.mx,.my{position:absolute;left:0;top:0;will-change:transform}
+.mx{transition:transform var(--d,600ms) cubic-bezier(.45,.05,.25,1)}
+.my{transition:transform var(--d,600ms) cubic-bezier(.25,.75,.25,1)}
+.mcur{position:relative;opacity:0;transform-origin:2px 2px;transition:opacity .3s,transform .14s}
+.mcur.on{opacity:1}
+.mcur.down{transform:scale(.84)}
+.mcur svg{display:block;width:22px;height:27px;filter:drop-shadow(0 4px 7px rgba(0,0,0,.6))}
+.mring{position:absolute;left:-13px;top:-13px;width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,170,255,.9);box-shadow:0 0 12px rgba(0,170,255,.6);opacity:0;transform:scale(.3)}
+.mring.go{animation:ring .55s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+/* toque: no lugar da setinha, a marca de um dedo */
+.is-touch .mcur svg{display:none}
+.is-touch .mcur::before{content:'';position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.8);box-shadow:0 0 0 7px rgba(0,170,255,.18),0 6px 18px rgba(0,0,0,.5)}
+.tip{position:absolute;left:0;top:0;width:max-content;max-width:min(330px,calc(100% - 24px));opacity:0;transform:translate(var(--tx,0),calc(var(--ty,0) + 8px));transition:opacity .25s,transform .4s var(--ease);background:rgba(8,17,29,.97);border:1px solid rgba(0,170,255,.5);border-radius:10px;padding:.55rem .8rem;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 26px rgba(0,170,255,.2);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.84rem;line-height:1.42;color:#e9f5ff}
+.tip.on{opacity:1;transform:translate(var(--tx,0),var(--ty,0))}
+.tip b{color:var(--seo);font-weight:700;margin-right:.3rem}
+/* painel de resultado */
+.ide-out{position:relative;min-width:0;display:flex;flex-direction:column;background:rgba(14,16,21,.82);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.78rem 1.1rem;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.out-head em{font-style:normal;letter-spacing:.04em;text-transform:none;color:#8792a5}
+.out-stage{position:relative;flex:1;min-height:440px}
+.out-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:#8792a5;line-height:1.7}
+.out{padding:1.1rem;display:flex;flex-direction:column;gap:.9rem}
+.demo-js .ide-wrap .out{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.demo-js .ide-wrap .out.on{visibility:visible}
+.demo-js .ide-wrap .out-card{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.demo-js .ide-wrap .out.on .out-card{opacity:1;transform:none}
+.demo-js .ide-wrap .out.on .out-card:nth-child(2){transition-delay:.45s}
+.out-card{background:#0b0d12;border:1px solid #1b2030;border-radius:12px;padding:.95rem 1rem;font-family:'Outfit','Outfit Fallback',sans-serif}
+.out-label{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#8792a5;margin-bottom:.6rem}
+.serp-site{display:flex;align-items:center;gap:.6rem;margin-bottom:.45rem}
+.fav{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e9f3ff;color:#0b3a66;font-weight:800;font-size:.62rem}
+.serp-site b{display:block;font-size:.8rem;font-weight:500;color:#dde3ec;line-height:1.2}
+.serp-site small{display:block;font-size:.7rem;color:#9aa5b6;line-height:1.3}
+.serp-title{font-size:1.02rem;line-height:1.3;color:#9cc7ff;margin-bottom:.3rem}
+.serp-desc{font-size:.8rem;line-height:1.5;color:#b9c2cf}
+.wa{background:#0b141a;border-color:#16232b;padding:.8rem}
+.wa-bubble{margin-left:auto;max-width:94%;background:#005c4b;border-radius:10px 2px 10px 10px;padding:.3rem;color:#e9edef;font-size:.78rem}
+.wa-prev{background:rgba(0,0,0,.22);border-radius:7px;overflow:hidden}
+.wa-img{height:74px;display:flex;align-items:flex-end;padding:.4rem .55rem;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.35),transparent 40%),linear-gradient(135deg,#0e6a8f,#13a1a8 55%,#9fe6d6);font-family:'JetBrains Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.92)}
+.wa-txt{padding:.45rem .55rem}
+.wa-txt b{display:block;font-weight:600;font-size:.8rem;line-height:1.3}
+.wa-txt span{display:block;font-size:.72rem;color:#c3d0d5;line-height:1.35}
+.wa-txt small{display:block;font-size:.66rem;color:#a6b6bd;margin-top:.15rem}
+.wa-link{padding:.35rem .4rem .1rem;color:#53bdeb;word-break:break-all;font-size:.76rem}
+.wa-time{display:block;text-align:right;font-size:.62rem;color:#a9d8cd;padding:0 .3rem .1rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.38rem .9rem;font-size:.8rem;line-height:1.4}
+.kv dt{color:#8f9bad}
+.kv dd{color:#e3e8ef}
+.out-foot{margin-top:.75rem;font-size:.72rem;line-height:1.5;color:#98a3b4}
+.bots{list-style:none;display:flex;flex-direction:column;gap:.42rem}
+.bots li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;font-size:.78rem;line-height:1.3;color:#dfe5ee}
+.bots small{display:block;color:#93a0b2;font-size:.68rem}
+.chip{flex:none;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.05em;padding:.2rem .5rem;border-radius:50px;border:1px solid;white-space:nowrap}
+.chip.ok{color:#45ffaa;border-color:rgba(69,255,170,.35);background:rgba(69,255,170,.07)}
+.chip.dec{color:#f7c76a;border-color:rgba(247,199,106,.35);background:rgba(247,199,106,.07)}
+.chip.no{color:#ff8aa5;border-color:rgba(255,122,156,.35);background:rgba(255,122,156,.07)}
+.chip.info{color:#82c8ff;border-color:rgba(130,200,255,.35);background:rgba(130,200,255,.07)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.ai-q{margin-left:auto;width:fit-content;max-width:88%;background:#1d2330;border-radius:14px 14px 4px 14px;padding:.45rem .75rem;font-size:.8rem;color:#e7ebf1;margin-bottom:.7rem}
+.ai-a{font-size:.82rem;line-height:1.55;color:#dbe2ec}
+.ai-a sup{color:var(--seo);font-weight:700}
+.ai-src{display:inline-flex;align-items:center;gap:.45rem;margin-top:.6rem;padding:.3rem .65rem;border-radius:50px;background:rgba(0,170,255,.1);border:1px solid rgba(0,170,255,.3);font-family:'JetBrains Mono',monospace;font-size:.64rem;color:#bfe6ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ide-ctrl{max-width:1240px;margin:1.1rem auto 0;display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+.ide-note{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text-dim);max-width:680px;line-height:1.7}
+.ide-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.ide-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem 1.15rem;border-radius:50px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--text);font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:600;font-size:.84rem;cursor:pointer;transition:border-color .25s,background .25s,color .25s;user-select:none;-webkit-user-select:none}
+.ide-btn[hidden]{display:none}
+.ide-btn:active{transform:scale(.97)}
+.ide-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ide-btn.hot{border-color:rgba(0,170,255,.55);background:rgba(0,170,255,.1);color:#dff3ff}
+@media(hover:hover) and (pointer:fine){.ide-btn:hover{border-color:rgba(0,170,255,.5);background:rgba(0,170,255,.08)}}
+
+/* ============================
+   O QUE É SEO
+   ============================ */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.layer{position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 1.8rem 1.8rem;overflow:hidden}
+.layer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.layer:nth-child(1){--c1:var(--green);--c2:var(--seo)}.layer:nth-child(2){--c1:var(--seo);--c2:var(--purple)}.layer:nth-child(3){--c1:var(--purple);--c2:var(--neon-red)}
+.layer-n{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);letter-spacing:.12em}
+.layer h3{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:.5rem 0 .3rem}
+.layer .q{font-style:italic;color:var(--text);font-size:1rem;margin-bottom:.9rem;line-height:1.5}
+.layer p{color:var(--text-body);font-size:.95rem;line-height:1.75}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;list-style:none}
+.tags li{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.04em;color:#a9b4c4;padding:.22rem .6rem;border-radius:50px;border:1px solid #262c39;background:rgba(255,255,255,.02)}
+.note-box{margin-top:1.6rem;display:flex;gap:1rem;align-items:flex-start;padding:1.2rem 1.4rem;border:1px solid rgba(0,255,102,.18);background:rgba(0,255,102,.04);border-radius:var(--radius);color:var(--text-body);font-size:.95rem;line-height:1.7}
+.note-box strong{color:var(--text);font-weight:600}
+.note-box svg{flex:none;width:22px;height:22px;margin-top:.2rem;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============================
+   SEO PARA IA
+   ============================ */
+.ai-section{background:var(--bg-elevated);overflow:hidden}
+.ai-section::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 45% 40% at 15% 20%,rgba(0,170,255,.06),transparent),radial-gradient(ellipse 40% 45% at 90% 80%,rgba(183,0,255,.04),transparent)}
+.ai-section>*{position:relative}
+.how{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;margin-bottom:4rem}
+.steps{list-style:none;display:flex;flex-direction:column;gap:1.6rem;counter-reset:s}
+.steps li{position:relative;padding-left:3.4rem;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.1rem;width:2.4rem;height:2.4rem;border-radius:10px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--seo);border:1px solid rgba(0,170,255,.35);background:rgba(0,170,255,.07)}
+.steps h3{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.35;margin-bottom:.4rem;letter-spacing:-.01em}
+.steps p{color:var(--text-body);font-size:.95rem;line-height:1.75}
+.steps code,.mini code,.faq code,.tbl code{font-family:'JetBrains Mono',monospace;font-size:.84em;color:#bfe6ff;background:rgba(0,170,255,.08);padding:.05em .35em;border-radius:4px}
+/* leque de buscas (fan-out) */
+.fan{position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:1.6rem 1.4rem 1.5rem;font-family:'Outfit','Outfit Fallback',sans-serif;overflow:hidden}
+.fan::before{content:'';position:absolute;top:0;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,var(--seo),transparent)}
+.fan-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#8893a6;text-align:center;margin-bottom:.6rem}
+.fan-q{margin:0 auto;width:fit-content;max-width:100%;padding:.6rem 1rem;border-radius:50px;background:#151a24;border:1px solid #2a3142;font-size:.88rem;color:var(--text);text-align:center}
+.fan-lines{display:block;width:100%;height:56px}
+.fan-lines path{fill:none;stroke:url(#fanGrad);stroke-width:1.4}
+.fan-subs{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.fan-subs span{font-size:.76rem;color:#cfe9ff;text-align:center;padding:.45rem .5rem;border-radius:10px;border:1px solid rgba(0,170,255,.28);background:rgba(0,170,255,.06);animation:subGlow 4s ease-in-out infinite}
+.fan-subs span:nth-child(2){animation-delay:-1s}.fan-subs span:nth-child(3){animation-delay:-2s}.fan-subs span:nth-child(4){animation-delay:-3s}
+@keyframes subGlow{50%{opacity:.6}}
+.fan-arrow{display:block;margin:.8rem auto;width:2px;height:22px;background:linear-gradient(180deg,rgba(0,170,255,.6),transparent)}
+.fan-ans{border-radius:12px;background:#0b0d12;border:1px solid #1b2030;padding:.8rem .95rem;font-size:.8rem;line-height:1.55;color:#dbe2ec}
+.fan-ans sup{color:var(--seo);font-weight:700}
+.fan-ans small{display:block;margin-top:.5rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.06em;color:#8893a6}
+.sub-title{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1.2rem}
+.tbl-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-card);margin-bottom:3.5rem}
+.tbl{width:100%;border-collapse:collapse;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.9rem}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:1rem 1.2rem;border-bottom:1px solid var(--border);line-height:1.55}
+.tbl thead th{font-family:'JetBrains Mono',monospace;font-size:.64rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);background:#0b0d12}
+.tbl tbody tr:last-child>*{border-bottom:0}
+.tbl tbody th{font-weight:700;color:var(--text);width:24%}
+.tbl td{color:var(--text-body)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.mini{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.7rem 1.6rem}
+.mini h3{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.mini h3::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 10px var(--dot)}
+.mini.yes{--dot:var(--green)}.mini.myth{--dot:var(--neon-red)}
+.mini ul{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.mini li{position:relative;padding-left:1.5rem;color:var(--text-body);font-size:.93rem;line-height:1.65}
+.mini li::before{position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:600}
+.mini.yes li::before{content:'+';color:var(--green)}
+.mini.myth li::before{content:'×';color:var(--neon-red)}
+.mini li strong{color:var(--text);font-weight:600}
+.reach{margin-top:1.4rem;padding:1.2rem 1.4rem;border-radius:var(--radius);border:1px dashed rgba(0,170,255,.35);background:rgba(0,170,255,.04);color:var(--text-body);font-size:.95rem;line-height:1.7}
+.reach strong{color:var(--text)}
+.sources{margin-top:1.6rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;line-height:1.9;color:var(--text-dim)}
+.sources a{color:#9fd8ff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,170,255,.4)}
+
+/* ============================
+   ENTREGA
+   ============================ */
+.deliver{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.dgroup{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.4rem}
+.dgroup h3{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--seo);margin-bottom:1.1rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+.dgroup ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.dgroup li{position:relative;padding-left:1.75rem;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.92rem;line-height:1.5;color:var(--text-body)}
+.dgroup li::before{content:'';position:absolute;left:0;top:.12rem;width:18px;height:18px;border-radius:5px;background:rgba(0,255,102,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ff66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat;border:1px solid rgba(0,255,102,.22)}
+
+/* ============================
+   COMO TRABALHO + PROMESSA
+   ============================ */
+.process{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2.6rem;counter-reset:p}
+.process li{position:relative;padding:1.5rem 1.3rem;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--border);counter-increment:p}
+.process li::before{content:counter(p,decimal-leading-zero);display:block;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:900;font-size:2rem;line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(0,170,255,.6);margin-bottom:.8rem}
+.process h3{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.08rem;font-weight:700;margin-bottom:.35rem}
+.process p{font-size:.9rem;color:var(--text-body);line-height:1.65}
+.promise{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.promise>div{padding:1.9rem 1.8rem}
+.promise>div+div{border-left:1px solid var(--border);background:rgba(255,42,85,.03)}
+.promise h3{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.12rem;font-weight:800;line-height:1.35;margin-bottom:.6rem}
+.promise .ok h3{color:var(--green)}.promise .nope h3{color:#ff6b8a}
+.promise p{color:var(--text-body);font-size:.95rem;line-height:1.75}
+
+/* ============================
+   FAQ
+   ============================ */
+.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .3s}
+.faq details[open]{border-color:rgba(0,170,255,.32)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 1.4rem;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.04rem;font-weight:700;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';flex:none;width:11px;height:11px;border-right:2px solid var(--seo);border-bottom:2px solid var(--seo);transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.faq h3{font:inherit}
+.faq .ans{padding:0 1.4rem 1.3rem;color:var(--text-body);font-size:.97rem;line-height:1.8}
+
+/* ============================
+   CONTATO
+   ============================ */
+.cta-section{padding:7rem 2.5rem;border-top:1px solid var(--border);overflow:hidden;text-align:center}
+.cta-section .glow{position:absolute;left:50%;top:50%;width:900px;height:620px;margin:-310px 0 0 -450px;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,170,255,.1),rgba(0,255,102,.03) 50%,transparent 72%)}
+.cta-box{position:relative;max-width:760px;margin:0 auto}
+.cta-box h2{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;letter-spacing:-.025em;line-height:1.15;margin:.4rem 0 1rem}
+.cta-box p{color:var(--text-body);font-size:1.05rem;line-height:1.8;max-width:620px;margin:0 auto 2rem}
+.cta-links{margin-top:1.6rem;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.92rem;color:var(--text-dim)}
+.cta-links a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+footer{padding:2.2rem 2rem calc(2.2rem + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);letter-spacing:.05em}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:1rem}
+footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
+@media(hover:hover) and (pointer:fine){footer nav a:hover,.crumbs a:hover{color:var(--green)}}
+.whatsapp-float{position:fixed;bottom:calc(2rem + env(safe-area-inset-bottom,0px));right:calc(2rem + env(safe-area-inset-right,0px));z-index:99;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.whatsapp-float svg{width:30px;height:30px;fill:#fff}
+@media(hover:hover) and (pointer:fine){.whatsapp-float:hover{transform:scale(1.08);box-shadow:0 6px 30px rgba(37,211,102,.5)}}
+
+/* Movimento reduzido: o editor já fica estático pelo script; aqui só o resto */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .seo-hero h1 .accent,.beam,.hero-fx .orb,.data-pulse,.mb-node::after,.fan-subs span{animation:none}
+  .data-pulse{display:none}
+}
+
+/* RESPONSIVO */
+@media(max-width:1100px){
+  .deliver{grid-template-columns:repeat(2,1fr)}
+  .process{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+  .ide-wrap{grid-template-columns:1fr}
+  .out-stage{min-height:470px}
+  .layers{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr;gap:2.2rem}
+}
+@media(max-width:768px){
+  .site-nav{padding:.9rem 1.2rem}
+  .nav-toggle{display:flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,8,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:.5rem 0 1rem}
+  .site-nav.nav-open .nav-links{display:flex}
+  .nav-links a{display:block;padding:.9rem 1.5rem}
+  section{padding:4.5rem 1.2rem}
+  .seo-hero{padding:7.5rem 1.2rem 3.5rem}
+  .demo-section{padding:2rem 1rem 4.5rem}
+  .cta-section{padding:5rem 1.2rem}
+  .duo,.promise{grid-template-columns:1fr}
+  .promise>div+div{border-left:0;border-top:1px solid var(--border)}
+  .beam{width:220px}
+  .beam.b1{left:calc(50% - 300px)}.beam.b2{left:calc(50% + 80px)}.beam.b3{display:none}
+  .mb-hero .track-v{display:none}
+  /* tabela vira cartões */
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:auto}
+  .tbl tr{padding:1rem 1.1rem;border-bottom:1px solid var(--border)}
+  .tbl tbody tr:last-child{border-bottom:0}
+  .tbl tbody th{width:auto;padding:0 0 .5rem;border:0;font-size:1rem}
+  .tbl td{padding:.3rem 0;border:0}
+  .tbl td::before{content:attr(data-label);display:block;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.1rem}
+}
+@media(max-width:600px){
+  :root{--fs:12px;--lh:20px;--rows:16;--pad:12px}
+  .ide-bar{padding:.6rem .8rem;gap:.7rem}
+  .ide-title span{display:none}
+  .ide-tab{padding:.6rem .8rem;font-size:.7rem}
+  .ide-foot span:nth-child(-n+2){display:none}
+  .tip{font-size:.8rem}
+  .out-stage{min-height:500px}
+  .deliver,.process{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+  .hero-proof{gap:.5rem 1.1rem;font-size:.58rem}
+  .whatsapp-float{width:54px;height:54px;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));right:calc(1.2rem + env(safe-area-inset-right,0px))}
+  .ide-ctrl{flex-direction:column;align-items:stretch}
+  .ide-btns .ide-btn{flex:1;justify-content:center}
+}
+@media(max-width:480px){
+  .site-nav{padding:.8rem 1rem}
+  .nav-right{gap:.6rem}
+  .nav-cta-whats{padding:.55rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="whatsapp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+
+<nav class="site-nav" aria-label="Navegação principal">
+  <a href="index.html" class="nav-logo">richard<span>.</span>barbosa</a>
+  <ul class="nav-links">
+    <li><a href="index.html#sobre">Quem sou</a></li>
+    <li><a href="index.html#projetos">Projetos</a></li>
+    <li><a href="index.html#automacoes">Automações</a></li>
+    <li><a href="blog.html">Copy</a></li>
+    <li><a href="seo.html" aria-current="page">SEO &amp; IA</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pela%20p%C3%A1gina%20de%20SEO%20e%20quero%20entender%20como%20meu%20site%20pode%20aparecer%20no%20Google%20e%20nas%20IAs" target="_blank" rel="noopener noreferrer" class="nav-cta-whats" data-umami-event="whatsapp-seo" data-umami-event-posicao="menu"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg> WhatsApp</a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleNav(this)"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="seo-hero" aria-labelledby="titulo-seo">
+  <div class="hero-fx" aria-hidden="true">
+    <div class="spot"></div>
+    <div class="grid-lines"></div>
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="motherboard-container mb-hero">
+      <div class="data-track track-h" style="top:24%;color:var(--neon-blue)">
+        <div class="data-pulse pulse-right" style="animation-duration:9s"></div>
+        <div class="mb-node" style="left:12%"></div><div class="mb-node" style="left:88%"></div>
+      </div>
+      <div class="data-track track-h" style="top:7%;color:var(--neon-green)">
+        <div class="data-pulse pulse-left" style="animation-duration:12s;animation-delay:2s"></div>
+        <div class="mb-node" style="left:12%"></div><div class="mb-node" style="left:64%"></div>
+      </div>
+      <div class="data-track track-v" style="left:12%;color:var(--neon-purple)">
+        <div class="data-pulse pulse-down" style="animation-duration:8s;animation-delay:1s"></div>
+      </div>
+      <div class="data-track track-v" style="left:88%;color:var(--neon-blue)">
+        <div class="data-pulse pulse-up" style="animation-duration:10s;animation-delay:3.5s"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="crumbs" aria-label="Você está em">
+    <ol><li><a href="index.html">Início</a></li><li aria-current="page">SEO e SEO para IA</li></ol>
+  </nav>
+  <div class="eyebrow"><span class="pulse" aria-hidden="true"></span>SEO técnico · SEO para IA</div>
+  <h1 id="titulo-seo">Seu site pronto para ser encontrado no Google e <span class="accent">citado pelas IAs.</span></h1>
+  <p class="hero-sub">Hoje o cliente pesquisa no Google, lê o resumo feito pela IA e, muitas vezes, pergunta direto ao ChatGPT antes de chamar alguém no WhatsApp. <strong>Eu preparo o seu site para entrar nessa conversa</strong>, seguindo o que o Google e a OpenAI documentam.</p>
+  <div class="hero-cta">
+    <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pela%20p%C3%A1gina%20de%20SEO%20e%20quero%20entender%20como%20meu%20site%20pode%20aparecer%20no%20Google%20e%20nas%20IAs" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" data-umami-event="whatsapp-seo" data-umami-event-posicao="hero"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg> Quero ser encontrado</a>
+    <a href="#demo" class="btn-ghost">Ver o SEO sendo instalado ↓</a>
+  </div>
+  <p class="hero-honest"><b>Sem promessa de 1º lugar.</b> Com base técnica, conteúdo que responde e medição todo mês.</p>
+  <p class="hero-proof"><span>Feito com base na documentação de</span><span>Google Search Central</span><span>OpenAI</span><span>Schema.org</span><span>Bing Webmaster</span></p>
+</section>
+
+<!-- DEMO -->
+<section class="demo-section" id="demo" aria-labelledby="titulo-demo">
+  <div class="section-header center">
+    <div class="section-tag">// Ao vivo</div>
+    <h2 class="section-title" id="titulo-demo">Veja o SEO sendo instalado, linha por linha.</h2>
+    <p class="section-lead">O exemplo é a Clínica Exemplo, de Bauru/SP, com uma página sobre bruxismo. Cada aba é um arquivo que vai para o seu site. As explicações que aparecem dizem o que cada linha faz por você.</p>
+  </div>
+
+  <div class="ide-wrap" data-seo-demo>
+    <div class="ide">
+      <div class="ide-bar">
+        <span class="ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ide-title">clinicaexemplo.com.br <span>· exemplo fictício</span></span>
+        <span class="ide-stat" aria-hidden="true"><i></i><b>código completo</b></span>
+        <span class="ide-prog" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="ide-tabs" role="tablist" aria-label="Arquivos do exemplo">
+        <button class="ide-tab" type="button" role="tab" id="t-html" aria-controls="p-html" aria-selected="true"><span class="fi fi-html" aria-hidden="true">&lt;&gt;</span>bruxismo.html</button>
+        <button class="ide-tab" type="button" role="tab" id="t-json" aria-controls="p-json" aria-selected="false" tabindex="-1"><span class="fi fi-json" aria-hidden="true">{ }</span>schema.json</button>
+        <button class="ide-tab" type="button" role="tab" id="t-txt" aria-controls="p-txt" aria-selected="false" tabindex="-1"><span class="fi fi-txt" aria-hidden="true">#</span>robots.txt</button>
+        <button class="ide-tab" type="button" role="tab" id="t-xml" aria-controls="p-xml" aria-selected="false" tabindex="-1"><span class="fi fi-xml" aria-hidden="true">&lt;/&gt;</span>sitemap.xml</button>
+        <button class="ide-tab" type="button" role="tab" id="t-md" aria-controls="p-md" aria-selected="false" tabindex="-1"><span class="fi fi-md" aria-hidden="true">M↓</span>llms.txt</button>
+      </div>
+      <div class="ide-body">
+        <div class="ide-panel" role="tabpanel" id="p-html" aria-labelledby="t-html" data-lang="HTML" data-typed="6,7,16,17,23">
+          <div class="code-scroll" tabindex="0" role="region" aria-label="Código de exemplo: bruxismo.html"><!--IDE:bruxismo.html--><div class="code-in"><div class="gut" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25</div><pre class="code"><code><span class="k-tag">&lt;!doctype</span> <span class="k-attr">html</span><span class="k-tag">&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;html</span> <span class="k-attr">lang</span><span class="k-pun">=</span><span class="k-str">"pt-BR"</span><span class="k-tag">&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;head</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">charset</span><span class="k-pun">=</span><span class="k-str">"utf-8"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">name</span><span class="k-pun">=</span><span class="k-str">"viewport"</span> <span class="k-attr">content</span><span class="k-pun">=</span><span class="k-str">"width=device-width, initial-scale=1"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;title</span><span class="k-tag">&gt;</span><span class="k-txt">Bruxismo em Bauru: sintomas e tratamento | Clínica Exemplo</span><span class="k-tag">&lt;/title</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">name</span><span class="k-pun">=</span><span class="k-str">"description"</span> <span class="k-attr">content</span><span class="k-pun">=</span><span class="k-str">"Range os dentes dormindo? Veja os sintomas, quando a placa resolve e como agendar avaliação em Bauru/SP."</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;link</span> <span class="k-attr">rel</span><span class="k-pun">=</span><span class="k-str">"canonical"</span> <span class="k-attr">href</span><span class="k-pun">=</span><span class="k-str">"https://clinicaexemplo.com.br/guia/bruxismo"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">property</span><span class="k-pun">=</span><span class="k-str">"og:title"</span> <span class="k-attr">content</span><span class="k-pun">=</span><span class="k-str">"Bruxismo: quando a placa resolve"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">property</span><span class="k-pun">=</span><span class="k-str">"og:description"</span> <span class="k-attr">content</span><span class="k-pun">=</span><span class="k-str">"Guia da Clínica Exemplo, Bauru/SP."</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">property</span><span class="k-pun">=</span><span class="k-str">"og:image"</span> <span class="k-attr">content</span><span class="k-pun">=</span><span class="k-str">"https://clinicaexemplo.com.br/img/og-bruxismo.jpg"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;meta</span> <span class="k-attr">name</span><span class="k-pun">=</span><span class="k-str">"twitter:card"</span> <span class="k-attr">content</span><span class="k-pun">=</span><span class="k-str">"summary_large_image"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-com">&lt;!-- o JSON-LD da aba schema.json entra aqui --&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;/head</span><span class="k-tag">&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;body</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;h1</span><span class="k-tag">&gt;</span><span class="k-txt">Bruxismo: sintomas, placa e quando procurar um dentista</span><span class="k-tag">&lt;/h1</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;p</span><span class="k-tag">&gt;</span><span class="k-txt">Bruxismo é ranger ou apertar os dentes, quase sempre dormindo.
+     A placa protege o esmalte; a avaliação descobre a causa.</span><span class="k-tag">&lt;/p</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;img</span> <span class="k-attr">src</span><span class="k-pun">=</span><span class="k-str">"/img/placa-800.webp"</span>
+       <span class="k-attr">srcset</span><span class="k-pun">=</span><span class="k-str">"/img/placa-400.webp 400w, /img/placa-800.webp 800w"</span>
+       <span class="k-attr">sizes</span><span class="k-pun">=</span><span class="k-str">"(max-width: 600px) 100vw, 600px"</span>
+       <span class="k-attr">width</span><span class="k-pun">=</span><span class="k-str">"800"</span> <span class="k-attr">height</span><span class="k-pun">=</span><span class="k-str">"533"</span> <span class="k-attr">loading</span><span class="k-pun">=</span><span class="k-str">"lazy"</span> <span class="k-attr">decoding</span><span class="k-pun">=</span><span class="k-str">"async"</span>
+       <span class="k-attr">alt</span><span class="k-pun">=</span><span class="k-str">"Placa de bruxismo transparente sobre a bancada do consultório"</span><span class="k-tag">&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;/body</span><span class="k-tag">&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;/html</span><span class="k-tag">&gt;</span></code></pre></div><!--/IDE--></div>
+          <ol class="ide-notes sr-only" aria-label="O que as linhas de bruxismo.html fazem">
+            <li data-line="6"><span>Linha 6: </span>O título azul do Google: assunto, cidade e marca, em até uns 60 caracteres.</li>
+            <li data-quiet data-line="7"><span>Linha 7: </span>O resumo que o Google pode mostrar embaixo do título. Escrito para dar vontade de clicar.</li>
+            <li data-line="11"><span>Linha 11: </span>A imagem do card quando alguém manda o link no WhatsApp.</li>
+            <li data-line="17"><span>Linha 17: </span>Resposta direta logo no primeiro parágrafo: é o trecho que a IA mais tende a aproveitar.</li>
+            <li data-line="23"><span>Linha 23: </span>Descreve a foto para quem não enxerga e para a busca de imagens.</li>
+          </ol>
+        </div>
+        <div class="ide-panel" role="tabpanel" id="p-json" aria-labelledby="t-json" data-lang="JSON-LD" data-typed="5,7,15,24,41">
+          <div class="code-scroll" tabindex="0" role="region" aria-label="Código de exemplo: schema.json"><!--IDE:schema.json--><div class="code-in"><div class="gut" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47</div><pre class="code"><code><span class="k-pun">{</span>
+  <span class="k-kw">"@context"</span><span class="k-pun">:</span> <span class="k-url">"https://schema.org"</span><span class="k-pun">,</span>
+  <span class="k-kw">"@graph"</span><span class="k-pun">:</span> <span class="k-pun">[</span>
+    <span class="k-pun">{</span>
+      <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"Dentist"</span><span class="k-pun">,</span>
+      <span class="k-kw">"@id"</span><span class="k-pun">:</span> <span class="k-url">"https://clinicaexemplo.com.br/#clinica"</span><span class="k-pun">,</span>
+      <span class="k-key">"name"</span><span class="k-pun">:</span> <span class="k-str">"Clínica Exemplo"</span><span class="k-pun">,</span>
+      <span class="k-key">"telephone"</span><span class="k-pun">:</span> <span class="k-str">"+55-14-3000-0000"</span><span class="k-pun">,</span>
+      <span class="k-key">"address"</span><span class="k-pun">:</span> <span class="k-pun">{</span>
+        <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"PostalAddress"</span><span class="k-pun">,</span>
+        <span class="k-key">"streetAddress"</span><span class="k-pun">:</span> <span class="k-str">"Rua Exemplo, 100"</span><span class="k-pun">,</span>
+        <span class="k-key">"addressLocality"</span><span class="k-pun">:</span> <span class="k-str">"Bauru"</span><span class="k-pun">,</span>
+        <span class="k-key">"addressRegion"</span><span class="k-pun">:</span> <span class="k-str">"SP"</span>
+      <span class="k-pun">}</span><span class="k-pun">,</span>
+      <span class="k-key">"openingHours"</span><span class="k-pun">:</span> <span class="k-pun">[</span><span class="k-str">"Mo-Fr 08:00-18:00"</span><span class="k-pun">,</span> <span class="k-str">"Sa 08:00-12:00"</span><span class="k-pun">]</span><span class="k-pun">,</span>
+      <span class="k-key">"sameAs"</span><span class="k-pun">:</span> <span class="k-pun">[</span><span class="k-url">"https://maps.google.com/?cid=0000000000"</span><span class="k-pun">]</span>
+    <span class="k-pun">}</span><span class="k-pun">,</span>
+    <span class="k-pun">{</span>
+      <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"Article"</span><span class="k-pun">,</span>
+      <span class="k-key">"headline"</span><span class="k-pun">:</span> <span class="k-str">"Bruxismo: sintomas, placa e quando procurar um dentista"</span><span class="k-pun">,</span>
+      <span class="k-key">"author"</span><span class="k-pun">:</span> <span class="k-pun">{</span>
+        <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"Person"</span><span class="k-pun">,</span>
+        <span class="k-key">"name"</span><span class="k-pun">:</span> <span class="k-str">"Dra. Ana Exemplo"</span><span class="k-pun">,</span>
+        <span class="k-key">"jobTitle"</span><span class="k-pun">:</span> <span class="k-str">"Cirurgiã-dentista, CRO-SP 00000"</span>
+      <span class="k-pun">}</span><span class="k-pun">,</span>
+      <span class="k-key">"publisher"</span><span class="k-pun">:</span> <span class="k-pun">{</span> <span class="k-kw">"@id"</span><span class="k-pun">:</span> <span class="k-url">"https://clinicaexemplo.com.br/#clinica"</span> <span class="k-pun">}</span><span class="k-pun">,</span>
+      <span class="k-key">"datePublished"</span><span class="k-pun">:</span> <span class="k-str">"2026-11-28"</span>
+    <span class="k-pun">}</span><span class="k-pun">,</span>
+    <span class="k-pun">{</span>
+      <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"BreadcrumbList"</span><span class="k-pun">,</span>
+      <span class="k-key">"itemListElement"</span><span class="k-pun">:</span> <span class="k-pun">[</span>
+        <span class="k-pun">{</span> <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"ListItem"</span><span class="k-pun">,</span> <span class="k-key">"position"</span><span class="k-pun">:</span> <span class="k-num">1</span><span class="k-pun">,</span> <span class="k-key">"name"</span><span class="k-pun">:</span> <span class="k-str">"Guia"</span><span class="k-pun">,</span>
+          <span class="k-key">"item"</span><span class="k-pun">:</span> <span class="k-url">"https://clinicaexemplo.com.br/guia/"</span> <span class="k-pun">}</span><span class="k-pun">,</span>
+        <span class="k-pun">{</span> <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"ListItem"</span><span class="k-pun">,</span> <span class="k-key">"position"</span><span class="k-pun">:</span> <span class="k-num">2</span><span class="k-pun">,</span> <span class="k-key">"name"</span><span class="k-pun">:</span> <span class="k-str">"Bruxismo"</span> <span class="k-pun">}</span>
+      <span class="k-pun">]</span>
+    <span class="k-pun">}</span><span class="k-pun">,</span>
+    <span class="k-pun">{</span>
+      <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"FAQPage"</span><span class="k-pun">,</span>
+      <span class="k-key">"mainEntity"</span><span class="k-pun">:</span> <span class="k-pun">[</span><span class="k-pun">{</span>
+        <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"Question"</span><span class="k-pun">,</span>
+        <span class="k-key">"name"</span><span class="k-pun">:</span> <span class="k-str">"A placa de bruxismo resolve?"</span><span class="k-pun">,</span>
+        <span class="k-key">"acceptedAnswer"</span><span class="k-pun">:</span> <span class="k-pun">{</span> <span class="k-kw">"@type"</span><span class="k-pun">:</span> <span class="k-str">"Answer"</span><span class="k-pun">,</span>
+          <span class="k-key">"text"</span><span class="k-pun">:</span> <span class="k-str">"Ela protege os dentes; a causa é tratada na avaliação."</span> <span class="k-pun">}</span>
+      <span class="k-pun">}</span><span class="k-pun">]</span>
+    <span class="k-pun">}</span>
+  <span class="k-pun">]</span>
+<span class="k-pun">}</span></code></pre></div><!--/IDE--></div>
+          <ol class="ide-notes sr-only" aria-label="O que as linhas de schema.json fazem">
+            <li data-line="5"><span>Linha 5: </span>Diz ao Google que isto é um consultório odontológico, não um blog qualquer.</li>
+            <li data-line="15"><span>Linha 15: </span>Horário em formato que robô entende. Ajuda a responder “abre sábado?”.</li>
+            <li data-line="16"><span>Linha 16: </span>Liga o site ao perfil oficial no Google: a IA confere que a empresa existe.</li>
+            <li data-line="24"><span>Linha 24: </span>Autoria com registro profissional: em tema de saúde, confiança pesa mais.</li>
+            <li data-quiet data-line="38"><span>Linha 38: </span>Perguntas iguais às que estão visíveis na página. Nada escondido do leitor.</li>
+          </ol>
+        </div>
+        <div class="ide-panel" role="tabpanel" id="p-txt" aria-labelledby="t-txt" data-lang="robots.txt" data-typed="4,6,9,14,16">
+          <div class="code-scroll" tabindex="0" role="region" aria-label="Código de exemplo: robots.txt"><!--IDE:robots.txt--><div class="code-in"><div class="gut" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23</div><pre class="code"><code><span class="k-com"># robots.txt · clinicaexemplo.com.br</span>
+
+<span class="k-com"># Busca e respostas com IA: liberado</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">Googlebot</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">Bingbot</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">OAI-SearchBot</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">ChatGPT-User</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">Claude-SearchBot</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">PerplexityBot</span>
+<span class="k-kw">Allow</span><span class="k-pun">: </span><span class="k-str">/</span>
+<span class="k-kw">Disallow</span><span class="k-pun">: </span><span class="k-str">/area-do-paciente/</span>
+
+<span class="k-com"># Treino de modelos de IA: decisão do dono do site</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">GPTBot</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">ClaudeBot</span>
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">Google-Extended</span>
+<span class="k-kw">Allow</span><span class="k-pun">: </span><span class="k-str">/</span>
+<span class="k-kw">Disallow</span><span class="k-pun">: </span><span class="k-str">/area-do-paciente/</span>
+
+<span class="k-kw">User-agent</span><span class="k-pun">: </span><span class="k-ua">*</span>
+<span class="k-kw">Disallow</span><span class="k-pun">: </span><span class="k-str">/area-do-paciente/</span>
+
+<span class="k-kw">Sitemap</span><span class="k-pun">: </span><span class="k-url">https://clinicaexemplo.com.br/sitemap.xml</span></code></pre></div><!--/IDE--></div>
+          <ol class="ide-notes sr-only" aria-label="O que as linhas de robots.txt fazem">
+            <li data-line="4"><span>Linha 4: </span>O mesmo robô alimenta a busca e a Visão geral criada por IA do Google.</li>
+            <li data-line="6"><span>Linha 6: </span>Libera a busca do ChatGPT para mostrar e citar o seu site.</li>
+            <li data-line="11"><span>Linha 11: </span>robots.txt não é cadeado: área do paciente se protege com login.</li>
+            <li data-line="16"><span>Linha 16: </span>Só treino e respostas do Gemini fora da Busca. Não tira o site da IA do Google.</li>
+          </ol>
+        </div>
+        <div class="ide-panel" role="tabpanel" id="p-xml" aria-labelledby="t-xml" data-lang="XML" data-typed="4,5,8">
+          <div class="code-scroll" tabindex="0" role="region" aria-label="Código de exemplo: sitemap.xml"><!--IDE:sitemap.xml--><div class="code-in"><div class="gut" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</div><pre class="code"><code><span class="k-tag">&lt;?xml</span> <span class="k-attr">version</span><span class="k-pun">=</span><span class="k-str">"1.0"</span> <span class="k-attr">encoding</span><span class="k-pun">=</span><span class="k-str">"UTF-8"</span><span class="k-tag">?&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;urlset</span> <span class="k-attr">xmlns</span><span class="k-pun">=</span><span class="k-str">"http://www.sitemaps.org/schemas/sitemap/0.9"</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;url</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;loc</span><span class="k-tag">&gt;</span><span class="k-url">https://clinicaexemplo.com.br/</span><span class="k-tag">&lt;/loc</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;lastmod</span><span class="k-tag">&gt;</span><span class="k-num">2026-11-20</span><span class="k-tag">&lt;/lastmod</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;/url</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;url</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;loc</span><span class="k-tag">&gt;</span><span class="k-url">https://clinicaexemplo.com.br/tratamentos/bruxismo</span><span class="k-tag">&lt;/loc</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;lastmod</span><span class="k-tag">&gt;</span><span class="k-num">2026-11-28</span><span class="k-tag">&lt;/lastmod</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;/url</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;url</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;loc</span><span class="k-tag">&gt;</span><span class="k-url">https://clinicaexemplo.com.br/guia/bruxismo</span><span class="k-tag">&lt;/loc</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;lastmod</span><span class="k-tag">&gt;</span><span class="k-num">2026-11-28</span><span class="k-tag">&lt;/lastmod</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;/url</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;url</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;loc</span><span class="k-tag">&gt;</span><span class="k-url">https://clinicaexemplo.com.br/contato</span><span class="k-tag">&lt;/loc</span><span class="k-tag">&gt;</span><span class="k-txt">
+    </span><span class="k-tag">&lt;lastmod</span><span class="k-tag">&gt;</span><span class="k-num">2026-10-02</span><span class="k-tag">&lt;/lastmod</span><span class="k-tag">&gt;</span><span class="k-txt">
+  </span><span class="k-tag">&lt;/url</span><span class="k-tag">&gt;</span><span class="k-txt">
+</span><span class="k-tag">&lt;/urlset</span><span class="k-tag">&gt;</span></code></pre></div><!--/IDE--></div>
+          <ol class="ide-notes sr-only" aria-label="O que as linhas de sitemap.xml fazem">
+            <li data-quiet data-line="4"><span>Linha 4: </span>A lista das páginas que você quer no Google, com o endereço oficial.</li>
+            <li data-line="5"><span>Linha 5: </span>Data real da última mudança. O Google usa; changefreq e priority ele ignora.</li>
+          </ol>
+        </div>
+        <div class="ide-panel" role="tabpanel" id="p-md" aria-labelledby="t-md" data-lang="Markdown" data-typed="1,3">
+          <div class="code-scroll" tabindex="0" role="region" aria-label="Código de exemplo: llms.txt"><!--IDE:llms.txt--><div class="code-in"><div class="gut" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</div><pre class="code"><code><span class="k-kw"># Clínica Exemplo</span>
+
+<span class="k-com">&gt; Clínica odontológica em Bauru/SP. Bruxismo, implantes e clareamento.</span>
+<span class="k-com">&gt; Atende de segunda a sábado; agendamento pelo WhatsApp.</span>
+
+<span class="k-kw">## Páginas principais</span>
+
+<span class="k-pun">- [</span><span class="k-str">Tratamento de bruxismo</span><span class="k-pun">](</span><span class="k-url">https://clinicaexemplo.com.br/tratamentos/bruxismo</span><span class="k-pun">)</span><span class="k-txt">: avaliação e placa</span>
+<span class="k-pun">- [</span><span class="k-str">Guia: bruxismo</span><span class="k-pun">](</span><span class="k-url">https://clinicaexemplo.com.br/guia/bruxismo</span><span class="k-pun">)</span><span class="k-txt">: sintomas e quando procurar</span>
+<span class="k-pun">- [</span><span class="k-str">Contato</span><span class="k-pun">](</span><span class="k-url">https://clinicaexemplo.com.br/contato</span><span class="k-pun">)</span><span class="k-txt">: endereço, horário e WhatsApp</span></code></pre></div><!--/IDE--></div>
+          <ol class="ide-notes sr-only" aria-label="O que as linhas de llms.txt fazem">
+            <li data-line="1"><span>Linha 1: </span>llms.txt é uma proposta de 2024, não um padrão. O Google diz que não usa.</li>
+            <li data-quiet data-line="8"><span>Linha 8: </span>Resumo das páginas em texto puro. Se algum robô ler, já está pronto.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="ide-foot" aria-hidden="true"><span>UTF-8</span><span>LF</span><span class="ide-lang">HTML</span><span class="ide-pos">Ln 25, Col 8</span><span class="ide-ok">✓ 0 problemas</span></div>
+    </div>
+
+    <div class="ide-out" role="region" aria-label="Resultado do exemplo (prévia ilustrativa)">
+      <div class="out-head"><span>Resultado</span><em>prévia ilustrativa</em></div>
+      <div class="out-stage">
+        <p class="out-wait" aria-hidden="true">O resultado de cada arquivo aparece aqui.</p>
+
+        <div class="out" data-for="p-html">
+          <div class="out-card">
+            <span class="out-label">Como pode aparecer na busca</span>
+            <div class="serp-site"><span class="fav" aria-hidden="true">CE</span><span><b>Clínica Exemplo</b><small>clinicaexemplo.com.br › guia › bruxismo</small></span></div>
+            <p class="serp-title">Bruxismo em Bauru: sintomas e tratamento | Clínica Exemplo</p>
+            <p class="serp-desc">Range os dentes dormindo? Veja os sintomas, quando a placa resolve e como agendar avaliação em Bauru/SP.</p>
+          </div>
+          <div class="out-card wa">
+            <span class="out-label">O link mandado no WhatsApp</span>
+            <div class="wa-bubble">
+              <div class="wa-prev">
+                <div class="wa-img" aria-hidden="true">og-bruxismo.jpg · 1200 × 630</div>
+                <div class="wa-txt"><b>Bruxismo: quando a placa resolve</b><span>Guia da Clínica Exemplo, Bauru/SP.</span><small>clinicaexemplo.com.br</small></div>
+              </div>
+              <div class="wa-link">clinicaexemplo.com.br/guia/bruxismo</div>
+              <span class="wa-time">10:42 ✓✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="out" data-for="p-json">
+          <div class="out-card">
+            <span class="out-label">O que o robô entende da página</span>
+            <dl class="kv">
+              <dt>Tipo</dt><dd>Dentista (Dentist)</dd>
+              <dt>Empresa</dt><dd>Clínica Exemplo, Bauru/SP</dd>
+              <dt>Horário</dt><dd>Seg a sex, 8h às 18h · sáb, 8h às 12h</dd>
+              <dt>Perfil oficial</dt><dd>Google Maps</dd>
+              <dt>Autora</dt><dd>Dra. Ana Exemplo, CRO-SP 00000</dd>
+              <dt>Caminho</dt><dd>Guia › Bruxismo</dd>
+              <dt>Perguntas</dt><dd>1 pergunta frequente marcada</dd>
+            </dl>
+            <p class="out-foot">Dados estruturados ajudam o Google a entender a página. Não garantem destaque visual no resultado.</p>
+          </div>
+        </div>
+
+        <div class="out" data-for="p-txt">
+          <div class="out-card">
+            <span class="out-label">Quem pode ler o site</span>
+            <ul class="bots">
+              <li><span>Googlebot<small>Busca e IA do Google</small></span><span class="chip ok">liberado</span></li>
+              <li><span>Bingbot<small>Bing e Copilot</small></span><span class="chip ok">liberado</span></li>
+              <li><span>OAI-SearchBot e ChatGPT-User<small>Busca do ChatGPT</small></span><span class="chip ok">liberado</span></li>
+              <li><span>Claude-SearchBot e PerplexityBot<small>Busca do Claude e do Perplexity</small></span><span class="chip ok">liberado</span></li>
+              <li><span>GPTBot, ClaudeBot e Google-Extended<small>Treino de modelos</small></span><span class="chip dec">decisão do cliente</span></li>
+              <li><span>/area-do-paciente/<small>Protegida por login</small></span><span class="chip no">fora da busca</span></li>
+            </ul>
+            <p class="out-foot">Conferido também no firewall da hospedagem: liberar no robots.txt não adianta se o CDN barra o robô.</p>
+          </div>
+        </div>
+
+        <div class="out" data-for="p-xml">
+          <div class="out-card">
+            <span class="out-label">Search Console · Sitemaps</span>
+            <dl class="kv">
+              <dt>Arquivo</dt><dd>sitemap.xml</dd>
+              <dt>Status</dt><dd><span class="chip ok">processado</span></dd>
+              <dt>Páginas</dt><dd>4 encontradas</dd>
+              <dt>Enviado em</dt><dd>28/11/2026</dd>
+            </dl>
+            <p class="out-foot">O mesmo sitemap vai para o Bing Webmaster Tools, que alimenta o Copilot.</p>
+          </div>
+        </div>
+
+        <div class="out" data-for="p-md">
+          <div class="out-card">
+            <span class="out-label">llms.txt, com honestidade</span>
+            <div class="chips"><span class="chip info">proposta (llmstxt.org)</span><span class="chip dec">não é padrão oficial</span><span class="chip no">Google: não usa</span></div>
+            <p class="out-foot">Entra como extra opcional. O que faz uma IA citar o site é o resto: página indexada, resposta clara e empresa confirmável.</p>
+          </div>
+          <div class="out-card">
+            <span class="out-label">Tudo junto: a IA citando o site</span>
+            <p class="ai-q">Dentista para bruxismo em Bauru que atende sábado?</p>
+            <p class="ai-a">A Clínica Exemplo, em Bauru, trata bruxismo com avaliação e placa sob medida e atende aos sábados, das 8h às 12h.<sup>1</sup></p>
+            <span class="ai-src">1 · clinicaexemplo.com.br/guia/bruxismo</span>
+            <p class="out-foot">Ilustração. Nenhuma IA garante citação: o trabalho aumenta a chance, e a gente mede.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ide-fx" aria-hidden="true">
+      <div class="mx"><div class="my"><div class="mcur"><svg viewBox="0 0 22 27"><path d="M2 2v20.5l5.6-5.2 3.7 8.2 3.6-1.6-3.7-8.1H19z" fill="#fff" stroke="#0a0c11" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="mring"></span></div></div></div>
+      <div class="tip"><b>←</b><span class="tip-tx"></span></div>
+    </div>
+  </div>
+
+  <div class="ide-ctrl">
+    <p class="ide-note">Clínica, endereço, telefone, registro e domínio são fictícios. As prévias são ilustrativas: ninguém controla como o Google ou uma IA vão exibir um site.</p>
+    <div class="ide-btns">
+      <button class="ide-btn" type="button" data-demo-skip hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>Pular animação</button>
+      <button class="ide-btn" type="button" data-demo-replay hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Ver de novo</button>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE É SEO -->
+<section id="o-que-e" aria-labelledby="titulo-oque">
+  <div class="section-header reveal">
+    <div class="section-tag">// O básico, sem enrolação</div>
+    <h2 class="section-title" id="titulo-oque">SEO são três trabalhos que andam juntos.</h2>
+    <p class="section-lead">SEO (otimização para mecanismos de busca) é o que faz o Google entender, confiar e mostrar o seu site para quem procura o que você vende. Na prática, são três frentes, e uma sozinha não segura as outras.</p>
+  </div>
+  <div class="wrap">
+    <div class="layers">
+      <article class="layer reveal">
+        <span class="layer-n">01 · TÉCNICO</span>
+        <h3>SEO técnico</h3>
+        <p class="q">O Google consegue entrar, ler e guardar o site?</p>
+        <p>Página rápida no celular, endereço seguro, mapa do site, robots.txt sem bloqueio acidental e um endereço oficial para cada página. Se essa base falha, o resto nem chega a ser lido.</p>
+        <ul class="tags" aria-label="Na prática"><li>Core Web Vitals</li><li>HTTPS</li><li>sitemap.xml</li><li>robots.txt</li><li>canonical</li><li>HTML sem depender de script</li></ul>
+      </article>
+      <article class="layer reveal reveal-d1">
+        <span class="layer-n">02 · ON-PAGE</span>
+        <h3>SEO on-page</h3>
+        <p class="q">Cada página diz com clareza do que trata?</p>
+        <p>Título e descrição únicos, um título principal por página, subtítulos em ordem, imagens descritas e dados estruturados contando quem é a empresa, onde fica e quando abre.</p>
+        <ul class="tags" aria-label="Na prática"><li>title</li><li>meta description</li><li>h1, h2, h3</li><li>alt</li><li>JSON-LD</li><li>Open Graph</li></ul>
+      </article>
+      <article class="layer reveal reveal-d2">
+        <span class="layer-n">03 · CONTEÚDO</span>
+        <h3>SEO de conteúdo</h3>
+        <p class="q">O site responde o que o cliente pergunta?</p>
+        <p>Uma página por serviço, com resposta direta, preço ou forma de cobrança, como funciona e as perguntas que os clientes fazem de verdade. Página que repete o concorrente não tem motivo para aparecer.</p>
+        <ul class="tags" aria-label="Na prática"><li>intenção de busca</li><li>serviço + cidade</li><li>FAQ real</li><li>autoria</li><li>links internos</li></ul>
+      </article>
+    </div>
+    <p class="note-box reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Negócio local?</strong> O Perfil da Empresa no Google, as avaliações de clientes e o mesmo nome, endereço e telefone em todo lugar pesam tanto quanto o site. Isso entra no trabalho.</span></p>
+  </div>
+</section>
+
+<!-- SEO PARA IA -->
+<section class="ai-section" id="seo-para-ia" aria-labelledby="titulo-ia">
+  <div class="section-header reveal">
+    <div class="section-tag">// SEO para IA (GEO e AEO)</div>
+    <h2 class="section-title" id="titulo-ia">Como as IAs encontram, leem e citam um site.</h2>
+    <p class="section-lead">GEO e AEO são os nomes da moda para aparecer em respostas geradas por IA. O Google trata isso como SEO: a Visão geral criada por IA e o Modo IA usam os mesmos sistemas de ranqueamento e qualidade da busca comum. O que muda é o jeito de montar a resposta.</p>
+  </div>
+  <div class="wrap">
+    <div class="how">
+      <ol class="steps reveal">
+        <li><h3>A pergunta vira várias buscas.</h3><p>Quando alguém pergunta “dentista para bruxismo em Bauru que atende sábado”, o sistema faz buscas relacionadas: sintomas, preço, horário, quem atende perto. O Google chama isso de <em>query fan-out</em>.</p></li>
+        <li><h3>Só entra página indexada e liberada para trecho.</h3><p>Para cada busca, ele recupera páginas que já estão no índice e podem aparecer com trecho. Página com <code>noindex</code>, <code>nosnippet</code> ou bloqueada no robots.txt fica de fora.</p></li>
+        <li><h3>A resposta cita quem sustenta cada parte.</h3><p>A IA escreve a resposta e coloca links para as páginas que confirmam cada trecho. Ganha a página que responde melhor aquele pedaço da pergunta, e ela nem sempre é a primeira colocada da busca comum.</p></li>
+      </ol>
+      <div class="fan reveal reveal-d1" aria-hidden="true">
+        <p class="fan-label">Uma pergunta, várias buscas</p>
+        <p class="fan-q">Dentista para bruxismo em Bauru que atende sábado?</p>
+        <svg class="fan-lines" viewBox="0 0 400 56" preserveAspectRatio="none"><defs><linearGradient id="fanGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00aaff" stop-opacity=".8"/><stop offset="1" stop-color="#00aaff" stop-opacity=".15"/></linearGradient></defs><path d="M200 0 C200 30 100 26 100 56"/><path d="M200 0 C200 30 300 26 300 56"/><path d="M200 0 C200 20 60 40 50 56"/><path d="M200 0 C200 20 340 40 350 56"/></svg>
+        <div class="fan-subs"><span>sintomas de bruxismo</span><span>placa de bruxismo preço</span><span>dentista Bauru sábado</span><span>bruxismo tem cura</span></div>
+        <span class="fan-arrow"></span>
+        <div class="fan-ans">A Clínica Exemplo, em Bauru, trata bruxismo com placa sob medida e atende aos sábados de manhã.<sup>1</sup><small>1 · clinicaexemplo.com.br/guia/bruxismo · ilustração</small></div>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">Cada IA tem a sua porta de entrada.</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <caption class="sr-only">De onde cada assistente de IA tira os sites e o que o dono do site controla</caption>
+        <thead><tr><th scope="col">Onde a resposta aparece</th><th scope="col">De onde vem o site</th><th scope="col">O que você controla</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Visão geral criada por IA e Modo IA (Google)</th><td data-label="De onde vem o site">Índice do Google, rastreado pelo Googlebot</td><td data-label="O que você controla">Indexação, <code>nosnippet</code> e o controle de IA generativa no Search Console. O Google-Extended não mexe aqui.</td></tr>
+          <tr><th scope="row">Gemini</th><td data-label="De onde vem o site">Sistemas e índice do Google</td><td data-label="O que você controla">O Google-Extended decide se o conteúdo pode treinar o Gemini e embasar as respostas dele fora da Busca.</td></tr>
+          <tr><th scope="row">ChatGPT com busca</th><td data-label="De onde vem o site">Robô OAI-SearchBot e páginas abertas a pedido do usuário (ChatGPT-User)</td><td data-label="O que você controla">Liberar o OAI-SearchBot no robots.txt. O GPTBot é outro robô e só coleta para treino.</td></tr>
+          <tr><th scope="row">Copilot (Microsoft)</th><td data-label="De onde vem o site">Índice do Bing</td><td data-label="O que você controla">Bing Webmaster Tools, que também mostra quando o site é citado.</td></tr>
+          <tr><th scope="row">Perplexity</th><td data-label="De onde vem o site">Robô PerplexityBot</td><td data-label="O que você controla">Liberar o PerplexityBot no robots.txt e no firewall da hospedagem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="duo">
+      <div class="mini yes reveal">
+        <h3>O que faz diferença</h3>
+        <ul>
+          <li><strong>Página indexada e rápida</strong>, com o conteúdo no HTML: muitos robôs de IA não executam JavaScript.</li>
+          <li><strong>Resposta direta no começo</strong> de cada página, com preço, prazo e como funciona.</li>
+          <li><strong>Experiência e dado próprio</strong>: o que só você sabe sobre o seu serviço.</li>
+          <li><strong>Empresa confirmável</strong>: Perfil no Google, avaliações reais e os mesmos dados em todo lugar.</li>
+          <li><strong>Robôs de busca de IA liberados</strong> no robots.txt e no firewall da hospedagem.</li>
+        </ul>
+      </div>
+      <div class="mini myth reveal reveal-d1">
+        <h3>O que o Google diz que você pode ignorar</h3>
+        <ul>
+          <li><strong>llms.txt e “marcação especial para IA”</strong>: o Google diz que não usa.</li>
+          <li><strong>Picotar o texto</strong> em pedacinhos para a IA: não existe tamanho ideal.</li>
+          <li><strong>Uma página para cada variação</strong> de palavra-chave: a IA entende sinônimo e intenção.</li>
+          <li><strong>Menções e avaliações falsas</strong>: não ajudam e ainda trazem risco.</li>
+          <li><strong>Dados estruturados como requisito para IA</strong>: não são. Continuam úteis para os resultados ricos da busca.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="reach reveal"><strong>Permissão não é alcance.</strong> Liberar um robô no robots.txt não adianta se o firewall da hospedagem ou o CDN bloqueia a visita dele. Eu testo o site com a identificação de cada robô e confiro se a página chega inteira.</p>
+    <p class="sources">Fontes: Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">recursos de IA e o seu site</a> e <a href="https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers" target="_blank" rel="noopener noreferrer">robôs do Google</a>; OpenAI, <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener noreferrer">robôs da OpenAI</a>; <a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">proposta llms.txt</a>. Conferido em dezembro de 2026.</p>
+  </div>
+</section>
+
+<!-- O QUE EU ENTREGO -->
+<section id="entrega" aria-labelledby="titulo-entrega">
+  <div class="section-header reveal">
+    <div class="section-tag">// O que eu entrego</div>
+    <h2 class="section-title" id="titulo-entrega">Tudo o que vai para o seu site, em lista.</h2>
+    <p class="section-lead">Sem pacote misterioso. É isto que fica instalado, conferido e documentado.</p>
+  </div>
+  <div class="wrap deliver">
+    <div class="dgroup reveal">
+      <h3>Base técnica</h3>
+      <ul>
+        <li>HTML semântico, um h1 por página e títulos em ordem</li>
+        <li>Site rápido no celular, medido no Lighthouse e nos Core Web Vitals</li>
+        <li>HTTPS, canonical e endereços limpos</li>
+        <li>sitemap.xml enviado e robots.txt revisado</li>
+        <li>Imagens leves com alt, srcset e dimensões</li>
+      </ul>
+    </div>
+    <div class="dgroup reveal reveal-d1">
+      <h3>Página e conteúdo</h3>
+      <ul>
+        <li>Title e description únicos, escritos para gerar clique</li>
+        <li>Uma página por serviço, com resposta direta e perguntas reais</li>
+        <li>Open Graph para o link sair bonito no WhatsApp</li>
+        <li>Links internos entre serviços, guias e contato</li>
+        <li>hreflang só se houver versão em outro idioma</li>
+      </ul>
+    </div>
+    <div class="dgroup reveal reveal-d2">
+      <h3>Pronto para IA</h3>
+      <ul>
+        <li>JSON-LD coerente: empresa, serviço, artigo, FAQ e breadcrumb</li>
+        <li>Robôs de busca de IA liberados e testados contra bloqueio do CDN</li>
+        <li>Decisão registrada sobre os robôs de treino</li>
+        <li>Nome, endereço e telefone iguais no site, no Google e no seu nicho</li>
+        <li>llms.txt como extra, sem vender como solução</li>
+      </ul>
+    </div>
+    <div class="dgroup reveal reveal-d3">
+      <h3>Lançamento e medição</h3>
+      <ul>
+        <li>Google Search Console verificado, com sitemap e pedido de indexação</li>
+        <li>Bing Webmaster Tools, que alimenta o Copilot</li>
+        <li>Perfil da Empresa no Google revisado, para negócio local</li>
+        <li>Analytics com os cliques no WhatsApp, sem dado pessoal</li>
+        <li>Painel mensal: em que perguntas a IA cita você e onde cita o concorrente</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" aria-labelledby="titulo-processo" style="background:var(--bg-elevated)">
+  <div class="section-header reveal">
+    <div class="section-tag">// Como funciona</div>
+    <h2 class="section-title" id="titulo-processo">Do diagnóstico à medição.</h2>
+  </div>
+  <div class="wrap">
+    <ol class="process">
+      <li class="reveal"><h3>Diagnóstico</h3><p>Vejo como o site está no Google, o que as IAs respondem hoje sobre o seu ramo na sua cidade e quem elas citam.</p></li>
+      <li class="reveal reveal-d1"><h3>Construção</h3><p>Arrumo a base técnica, escrevo ou reescrevo as páginas e instalo os dados estruturados.</p></li>
+      <li class="reveal reveal-d2"><h3>Lançamento</h3><p>Search Console, Bing, Perfil da Empresa e robôs conferidos, com pedido de indexação feito.</p></li>
+      <li class="reveal reveal-d3"><h3>Medição</h3><p>Todo mês, as mesmas perguntas nas mesmas IAs, com print e data. Você vê o que mudou.</p></li>
+    </ol>
+    <div class="promise reveal">
+      <div class="ok"><h3>O que eu prometo</h3><p>Base técnica limpa, conteúdo que responde o seu cliente e tudo seguindo a documentação oficial, medido mês a mês e explicado em português claro.</p></div>
+      <div class="nope"><h3>O que ninguém pode prometer com honestidade</h3><p>Primeiro lugar no Google, aparecer na resposta de uma IA ou prazo garantido. O próprio Google avisa que nem a indexação é garantida. Quem promete isso está vendendo sorte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (o mesmo texto está no JSON-LD FAQPage do <head>) -->
+<section id="faq" aria-labelledby="titulo-faq">
+  <div class="section-header center reveal">
+    <div class="section-tag">// Perguntas frequentes</div>
+    <h2 class="section-title" id="titulo-faq">O que todo mundo pergunta sobre SEO e IA.</h2>
+  </div>
+  <div class="faq">
+    <details class="reveal"><summary><h3>Você garante primeiro lugar no Google?</h3></summary><div class="ans"><p>Não, e desconfie de quem garante. A posição depende do algoritmo, da concorrência e do histórico do site. Eu garanto o trabalho: base técnica correta, conteúdo que responde o cliente e relatório mensal mostrando a evolução.</p></div></details>
+    <details class="reveal"><summary><h3>O que é SEO para IA, GEO ou AEO?</h3></summary><div class="ans"><p>São nomes para o trabalho de aparecer nas respostas geradas por IA, como a Visão geral criada por IA e o Modo IA do Google, o ChatGPT, o Gemini, o Copilot e o Perplexity. O Google trata isso como SEO: as mesmas regras de indexação e qualidade valem para a busca comum e para a IA. A diferença está em escrever páginas que respondem perguntas específicas e em liberar os robôs certos.</p></div></details>
+    <details class="reveal"><summary><h3>Preciso de um arquivo llms.txt?</h3></summary><div class="ans"><p>Não é obrigatório. O llms.txt é uma proposta de 2024, não um padrão oficial, e o Google diz que não usa. Como custa poucos minutos, posso incluir como extra, mas não vendo como solução para aparecer em IA.</p></div></details>
+    <details class="reveal"><summary><h3>Bloquear os robôs de IA protege o meu conteúdo?</h3></summary><div class="ans"><p>Depende do robô. GPTBot e ClaudeBot coletam conteúdo para treinar modelos; OAI-SearchBot e PerplexityBot buscam páginas para citar nas respostas. Dá para bloquear o treino e liberar a busca. O Google-Extended não tira o site da Visão geral criada por IA: isso se controla no Search Console. E bloquear o Googlebot tira o site do Google inteiro.</p></div></details>
+    <details class="reveal"><summary><h3>Dá para colocar estrelinhas de avaliação no resultado do Google?</h3></summary><div class="ans"><p>Não com avaliações que a própria empresa publica sobre si mesma: nesse caso o Google não mostra estrelas. As estrelas de um negócio local aparecem no Perfil da Empresa no Google, vindas de avaliações reais de clientes. Por isso o trabalho inclui um jeito simples de pedir avaliação depois do atendimento.</p></div></details>
+    <details class="reveal"><summary><h3>Quanto tempo leva para aparecer?</h3></summary><div class="ans"><p>Uma página nova costuma ser indexada em dias ou semanas, depois do envio ao Search Console. Subir de posição numa busca concorrida leva meses. Nas respostas de IA não existe prazo: por isso eu meço todo mês e mostro o que mudou.</p></div></details>
+    <details class="reveal"><summary><h3>Meu site já existe. Dá para fazer SEO nele?</h3></summary><div class="ans"><p>Dá. Começo por uma auditoria: indexação, velocidade, títulos, dados estruturados, robots.txt e o que as IAs respondem hoje sobre o seu negócio. Depois corrijo por ordem de impacto. Se o site não tiver conserto barato, eu digo.</p></div></details>
+    <details class="reveal"><summary><h3>Como vou saber se está funcionando?</h3></summary><div class="ans"><p>Pelo Search Console, que mostra buscas e cliques no Google e, num relatório próprio, as aparições na Visão geral criada por IA e no Modo IA. Pelo Bing Webmaster Tools, que mostra quando o Copilot cita o site. Pelo analytics, que conta os contatos que chegaram. E por um painel com as mesmas perguntas feitas às IAs todo mês.</p></div></details>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="cta-section" id="contato" aria-labelledby="titulo-contato">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="cta-box reveal">
+    <div class="section-tag">// Próximo passo</div>
+    <h2 id="titulo-contato">Quer saber o que o Google e as IAs enxergam no seu site hoje?</h2>
+    <p>Me chama no WhatsApp com o endereço do site e a cidade onde você atende. A gente conversa sobre o que falta para ele ser encontrado e o que vale fazer primeiro.</p>
+    <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pela%20p%C3%A1gina%20de%20SEO%20e%20quero%20entender%20como%20meu%20site%20pode%20aparecer%20no%20Google%20e%20nas%20IAs" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" data-umami-event="whatsapp-seo" data-umami-event-posicao="contato"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg> Chamar no WhatsApp</a>
+    <p class="cta-links">Quer ver antes o que eu já fiz? <a href="index.html#projetos">Projetos</a> · <a href="blog.html">Textos sobre copy e IA</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="index.html#projetos">Projetos</a><a href="blog.html">Blog</a><a href="seo.html" aria-current="page">SEO &amp; IA</a><a href="#contato">Contato</a></nav>
+  © 2026 Richard Barbosa · Serviços Digitais. Todos os direitos reservados.
+</footer>
+
+<a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pela%20p%C3%A1gina%20de%20SEO%20e%20quero%20entender%20como%20meu%20site%20pode%20aparecer%20no%20Google%20e%20nas%20IAs" target="_blank" rel="noopener noreferrer" class="whatsapp-float" data-umami-event="whatsapp-seo" data-umami-event-posicao="flutuante" aria-label="Falar com Richard Barbosa no WhatsApp"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg></a>
+
+<script defer src="js/seo-demo.js?v=1"></script>
+<script>
+// Nav: não some, só fica mais transparente
+var navEl=document.querySelector('.site-nav');
+window.addEventListener('scroll',function(){navEl.classList.toggle('scrolled',window.scrollY>80)},{passive:true});
+// Menu mobile (o mesmo da home)
+function toggleNav(btn){
+  var open=navEl.classList.toggle('nav-open');
+  btn.setAttribute('aria-expanded',open);
+  btn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+}
+document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){
+  navEl.classList.remove('nav-open');
+  var b=navEl.querySelector('.nav-toggle');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menu');
+})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navEl.classList.contains('nav-open'))toggleNav(navEl.querySelector('.nav-toggle'))});
+(function(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('visible')});return;}
+  // Seções aparecem ao entrar na tela
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+  // Efeitos de fundo fora da tela ficam pausados
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})},{rootMargin:'150px 0px'});
+  document.querySelectorAll('.hero-fx,.fan').forEach(function(el){io.observe(el)});
+})();
+// Se o script da demo não carregou (bloqueio, erro de rede), o código aparece inteiro e estático
+window.addEventListener('load',function(){if(!window.__seoDemo)document.documentElement.classList.remove('demo-js')});
+</script>
+</body>
+</html>
