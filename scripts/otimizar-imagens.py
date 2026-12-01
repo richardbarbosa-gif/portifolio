@@ -12,7 +12,7 @@ e decodificava o print inteiro (760 × ~7 mil px ≈ 17 MB de memória por card)
 o recorte só em (hover:none); com mouse continua o print inteiro (rolagem no hover intacta).
 
 Uso:  python3 scripts/otimizar-imagens.py <pasta-com-originais> <pasta-de-saída> [chave ...]
-      (as duas com a mesma estrutura do site: paginas/, fotos/, blog/)
+      (as duas com a mesma estrutura do site: paginas/, fotos/, blog/, sistemas/)
       chave = gera só esses grupos (ex.: paginas-topo fotos-perfil); sem chave = todos.
 Saída: <saída>/otimizadas/<pasta>/<nome>-<largura>.jpg (recorte: <nome>-topo-<largura>.jpg)
        + relatório de qualidade (SSIM).
@@ -35,6 +35,13 @@ ALVOS = {
     "fotos-perfil": (["perfil"], [400]),
     "blog": (["natal", "chatgpt1", "chatgpt2", "house", "sandler", "2026", "carnaval", "2026p2",
               "ringue", "rendaextra"], [400, 760]),
+    # Carrossel de sistemas (telas horizontais). Card 16:10 com altura fixa: 448 px no desktop, 368 no tablet,
+    # 288 no celular → 520 cobre o 1x, 960 o 2x/celular; 1920 no lightbox (até 1000 px @2x) e no Opções (zoom 1,5 no card).
+    "sistemas": (["claro", "opcoes", "sincor"], [520, 960, 1920]),
+    # Polatto CRM: print do dono em 1x (1365 × 607, 2,25:1) → card mais largo (630 px desktop); 1365 = original recodificado.
+    "sistemas-largo": (["polatto-crm"], [720, 1365]),
+    # Versão celular da Claro dentro do mockup de telefone (tela de ~100 px no card, ~230 px no lightbox).
+    "sistemas-celular": (["claro-celular"], [240, 480]),
 }
 # Recorte do topo dos prints (ver docstring): mesma redução da versão inteira, cortada em altura = largura × 0,65
 # (a janela do card é 16:10 = 0,625; a folga garante que nada falte embaixo).

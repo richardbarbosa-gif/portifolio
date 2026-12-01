@@ -117,11 +117,11 @@
 
 <!-- Imagens: o site usa as versões leves de otimizadas/ (srcset = o navegador escolhe a largura certa).
      1) Versão leve faltando (ex.: print novo ainda sem otimizar) → cai no original (data-orig), nada quebra.
-     2) Nem o original existe → card de página mostra placeholder em vez de ícone quebrado.
+     2) Nem o original existe → card de página ou de sistema mostra placeholder em vez de ícone quebrado.
      0) Recorte do topo (celular, <picture>) faltando → tira o <source> e volta pro print inteiro do srcset.
      Fica no <head> pra capturar o erro mesmo das imagens que falham antes do script do rodapé rodar. -->
 <script>
-document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;var p=t.parentNode;if(p&&p.tagName==='PICTURE'&&p.querySelector('source')){[].forEach.call(p.querySelectorAll('source'),function(s){p.removeChild(s);});return;}var o=t.getAttribute('data-orig');if(o&&t.getAttribute('src')!==o){t.removeAttribute('srcset');t.src=o;return;}if(t.closest){var c=t.closest('.page-card');if(c)c.classList.add('is-missing');}},true);
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;var p=t.parentNode;if(p&&p.tagName==='PICTURE'&&p.querySelector('source')){[].forEach.call(p.querySelectorAll('source'),function(s){p.removeChild(s);});return;}var o=t.getAttribute('data-orig');if(o&&t.getAttribute('src')!==o){t.removeAttribute('srcset');t.src=o;return;}if(t.closest){var c=t.closest('.page-card,.sys-card');if(c)c.classList.add('is-missing');}},true);
 </script>
 
 <!-- Analytics (Umami Cloud, sem cookie): defer = não bloqueia a pintura. data-domains = só conta em richarddev.com.br
@@ -516,10 +516,10 @@ section{padding:6rem 2.5rem}
 .showcase-track-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),rgba(7,8,10,0))}
 .showcase-track-wrap::after{right:0;background:linear-gradient(270deg,var(--bg),rgba(7,8,10,0))}
 
-/* Carrossel de projetos: esquerda → direita (oposto ao carrossel de páginas logo acima) */
+/* Carrossel de projetos: direita → esquerda (oposto ao carrossel de sistemas logo acima) */
 .showcase-track{display:flex;gap:1.5rem;width:max-content;animation:showcaseScroll 45s linear infinite;will-change:transform}
 .showcase-track:hover{animation-play-state:paused}
-@keyframes showcaseScroll{0%{transform:translateX(calc(-50% - 0.75rem))}100%{transform:translateX(0)}}
+@keyframes showcaseScroll{0%{transform:translateX(0)}100%{transform:translateX(calc(-50% - 0.75rem))}}
 
 .showcase-card{flex-shrink:0;width:320px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .5s cubic-bezier(.16,1,.3,1);position:relative}
 .showcase-card:hover{border-color:rgba(0,255,102,.2);transform:translateY(-8px) scale(1.02);box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 40px rgba(0,255,102,.06)}
@@ -585,6 +585,85 @@ section{padding:6rem 2.5rem}
 .page-card.is-missing .page-viewport::before{content:'print em breve';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.06),transparent 70%)}
 
 /* ============================
+   CARROSSEL DE SISTEMAS — telas horizontais (login/início) de sistemas, portais e apps
+   Gira esquerda → direita, entre o de páginas (←) e o de projetos (←). O card é uma janela de app com altura
+   fixa (--sys-h) e largura pela proporção do print (--ar): telas 16:10 e o Polatto (2,25:1) ficam alinhados.
+   ============================ */
+.sys-block{--sys-h:280px;--sys-gap:2rem;position:relative;isolation:isolate;margin:1.4rem 0 3.4rem;padding:3.4rem 0 2rem;background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+/* Fundo de prancheta: grade fina + brilho azul no topo. Estático (a máscara não é recalculada por quadro) */
+.sys-block::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 55% at 50% 0%,rgba(0,170,255,.08),transparent 70%),linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 50% 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 50% 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 85% at 50% 35%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 70% 85% at 50% 35%,#000 25%,transparent 78%)}
+.sys-header{margin-bottom:2.2rem}
+.sys-header h3{font-family:'Outfit',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:.7rem}
+/* Teto de largura: com 4 telas, o conjunto (~2100 px) precisa ser mais largo que a área visível para o loop não abrir buraco */
+.sys-wrap{max-width:2040px;margin:0 auto}
+.sys-wrap::before{background:linear-gradient(90deg,var(--bg-card),rgba(14,16,21,0))}
+.sys-wrap::after{background:linear-gradient(270deg,var(--bg-card),rgba(14,16,21,0))}
+.sys-track{display:flex;align-items:flex-start;gap:var(--sys-gap);width:max-content;padding:.9rem 0 1.6rem;animation:sysScroll 42s linear infinite;will-change:transform}
+.sys-track:hover,.sys-track:focus-within{animation-play-state:paused}
+@keyframes sysScroll{0%{transform:translateX(calc(-50% - var(--sys-gap) / 2))}100%{transform:translateX(0)}}
+
+.sys-card{--accent:var(--neon-green);--ar:1.6;--ph:calc(var(--sys-h) * .8);position:relative;flex-shrink:0;width:calc(var(--sys-h) * var(--ar));display:block;color:var(--text);text-decoration:none;cursor:zoom-in;border-radius:16px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sys-card:focus-visible{outline:none}
+.sys-stage{position:relative}
+.sys-frame{position:relative;border-radius:14px;overflow:hidden;background:#0a0c10;border:1px solid var(--border);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .55s}
+.sys-frame::before{content:'';position:absolute;top:0;left:22%;right:22%;height:1px;z-index:3;background:var(--accent);box-shadow:0 0 14px var(--accent);opacity:.55;transition:left .5s,right .5s,height .5s,opacity .5s}
+.sys-url::before{display:none}
+.sys-url svg,.sys-lb-fig .page-url svg{flex:none;width:10px;height:10px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sys-viewport{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:var(--bg-elevated)}
+.sys-viewport img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(var(--zoom,1));transition:transform 1s cubic-bezier(.16,1,.3,1)}
+/* Sombra discreta embaixo (leitura da pílula "Ver tela") + reflexo de vidro que atravessa a tela no hover */
+.sys-viewport::before{content:'';position:absolute;inset:auto 0 0 0;z-index:1;height:30%;background:linear-gradient(transparent,rgba(7,8,10,.4));pointer-events:none}
+.sys-viewport::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.1) 49%,transparent 60%);transform:translateX(-110%)}
+.sys-card .page-cta{z-index:2}
+/* No toque não existe hover: a pílula vira só o ícone, no canto, sem cobrir a tela */
+@media (hover:none){.sys-card .page-cta,.sys-card:hover .page-cta,.sys-card:focus-visible .page-cta{opacity:1;left:.6rem;bottom:.6rem;padding:.42rem;gap:0;font-size:0;transform:none}.sys-card .page-cta svg{width:13px;height:13px}}
+.sys-card:hover .page-cta,.sys-card:focus-visible .page-cta{opacity:1;transform:translate(-50%,0)}
+.sys-card:hover .page-dots i:nth-child(1){background:var(--neon-red);box-shadow:0 0 6px var(--neon-red)}
+.sys-card:hover .page-dots i:nth-child(2){background:var(--neon-yellow);box-shadow:0 0 6px var(--neon-yellow)}
+.sys-card:hover .page-dots i:nth-child(3){background:var(--neon-green);box-shadow:0 0 6px var(--neon-green)}
+.sys-card:focus-visible .sys-frame{transform:translateY(-6px);outline:2px solid var(--accent);outline-offset:3px;border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.sys-card:active .sys-frame{transform:scale(.985);transition-duration:.12s}
+
+/* Telefone com a versão celular, por cima da tela do computador (só nos apps que têm as duas) */
+.sys-phone{position:absolute;z-index:4;right:-10px;bottom:calc(var(--ph) * -.11);height:var(--ph);aspect-ratio:.48;padding:calc(var(--ph) * .018);border-radius:calc(var(--ph) * .1);background:linear-gradient(150deg,#3a404d,#11141a 30%,#06070a 70%,#22262f);box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07),0 0 34px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.sys-phone::before{content:'';position:absolute;right:-2px;top:24%;width:2px;height:13%;border-radius:0 2px 2px 0;background:#2a2f39}
+.sys-phone::after{content:'';position:absolute;z-index:1;top:calc(var(--ph) * .036);left:50%;width:30%;height:calc(var(--ph) * .03);border-radius:99px;background:#000;transform:translateX(-50%)}
+.sys-phone-screen{display:block;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--ph) * .085);background:#fff}
+.sys-phone-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+
+.sys-meta{display:flex;flex-direction:column;gap:.25rem;padding:1rem .3rem 0}
+.sys-card.has-phone .sys-meta{padding-right:calc(var(--ph) * .48 + .4rem)}
+.sys-name{font-family:'Outfit',sans-serif;font-size:1.02rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.sys-type{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sys-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem;list-style:none}
+.sys-tags li{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:50px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.03em;color:var(--text-dim);white-space:nowrap}
+.sys-tags .is-status{color:var(--neon-yellow);border-color:rgba(255,234,0,.22);background:rgba(255,234,0,.05)}
+.sys-tags .is-status::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.sys-card.is-missing .sys-viewport img{opacity:0}
+.sys-card.is-missing .sys-viewport::before{content:'tela em breve';inset:0;height:auto;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);background:radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.06),transparent 70%)}
+
+/* Efeitos de hover só com mouse (no toque o :hover "gruda" depois do toque) */
+@media (hover:hover) and (pointer:fine){
+  .sys-card:hover .sys-frame{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 26px 56px rgba(0,0,0,.55),0 0 40px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .sys-card:hover .sys-frame::before{left:8%;right:8%;height:2px;opacity:1}
+  .sys-card:hover .sys-viewport img{transform:scale(calc(var(--zoom,1) * 1.035))}
+  .sys-card:hover .sys-viewport::after{transform:translateX(110%);transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+  .sys-card:hover .sys-phone{transform:translateY(-14px) rotate(-2deg)}
+}
+.sys-card:focus-visible .sys-phone{transform:translateY(-14px) rotate(-2deg)}
+/* Movimento reduzido: este carrossel para e vira uma fileira que se arrasta/rola com o dedo, o mouse ou o Tab */
+@media (prefers-reduced-motion:reduce){
+  .sys-track{animation:none;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:max(1.2rem,6vw);scroll-padding-inline:max(1.2rem,6vw);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+  .sys-track>.sys-card{scroll-snap-align:start}
+  .sys-track>.sys-card[aria-hidden="true"]{display:none}
+  .sys-frame,.sys-viewport img,.sys-phone{transition:none}
+  .sys-card:hover .sys-frame,.sys-card:focus-visible .sys-frame{transform:none}
+  .sys-card:hover .sys-viewport img{transform:scale(var(--zoom,1))}
+  .sys-viewport::after{display:none}
+  .sys-card:hover .sys-phone,.sys-card:focus-visible .sys-phone{transform:none}
+}
+
+/* ============================
    LIGHTBOX — página inteira (dialog nativo: foco preso, Esc e fundo inerte de graça)
    ============================ */
 html.lb-lock{overflow:hidden;scrollbar-gutter:stable}
@@ -630,6 +709,34 @@ html.lb-lock{overflow:hidden;scrollbar-gutter:stable}
 .lb-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lb-prev{left:1.4rem}.lb-next{right:1.4rem}
 .lb-hint{text-align:center;margin-top:1.4rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--text-dim)}
+/* Variação para os sistemas: a tela é horizontal, então cabe inteira na janela (sem rolagem); legenda embaixo, ou ao lado em tela larga */
+.lightbox--sys .lb-stage{display:flex;flex-direction:column;align-items:center;padding:1.6rem 5.5rem}
+.sys-lb-fig{--ar:1.6;--accent:var(--neon-green);width:min(1100px,100%);margin:auto 0}
+.sys-lb-box{position:relative;container-type:inline-size;width:min(100%,calc((100dvh - 19rem) * var(--ar)));margin:0 auto}
+.sys-lb-fig .lb-frame{max-width:none;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px color-mix(in srgb,var(--accent) 12%,transparent)}
+.sys-lb-fig .lb-chrome .page-url{gap:.45rem}
+.sys-lb-fig .lb-chrome .page-url::before{display:none}
+.sys-lb-shot{position:relative;aspect-ratio:var(--ar);background:var(--bg-elevated)}
+.sys-lb-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.sys-lb-shot.is-loading img{opacity:0}
+.sys-lb-shot.is-loading::after{content:'';position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2px solid rgba(255,255,255,.1);border-top-color:var(--accent);animation:lbSpin .8s linear infinite}
+.sys-lb-shot.is-error img{display:none}
+.sys-lb-shot.is-error::before{content:'Tela ainda não enviada.';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.06em;color:var(--text-dim)}
+.lightbox:has(.sys-lb-shot.is-error) .lb-open{visibility:hidden}
+.sys-lb-fig .sys-phone{--ph:calc(100cqw / var(--ar) * .66);right:3.5%;bottom:-5%}
+.sys-lb-cap{display:grid;align-content:start;gap:.5rem;width:min(100%,calc((100dvh - 19rem) * var(--ar)));margin:1.5rem auto 0}
+.sys-lb-fig.has-phone .sys-lb-cap{margin-top:2.6rem}
+.sys-lb-type{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.sys-lb-desc{font-family:'Outfit',sans-serif;font-size:1rem;line-height:1.6;color:var(--text-body)}
+.sys-lb-cap .sys-tags{margin-top:.15rem}
+.sys-lb-cap .lb-hint{margin-top:.6rem;text-align:left}
+/* Tela larga e baixa (notebook/monitor): legenda vira coluna ao lado, e a tela usa toda a altura disponível */
+@media (min-width:1100px) and (min-aspect-ratio:4/3){
+  .sys-lb-fig{display:flex;align-items:flex-end;gap:2.6rem;width:auto;max-width:100%}
+  .sys-lb-box{flex:0 1 auto;width:min(1000px,calc(100vw - 11rem - 17rem - 2.6rem),calc((100dvh - 11rem) * var(--ar)))}
+  .sys-lb-cap,.sys-lb-fig.has-phone .sys-lb-cap{flex:0 0 17rem;width:auto;margin:0 0 .2rem;padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.08)}
+}
+@media(prefers-reduced-motion:reduce){.lightbox--sys[open] .lb-stage{animation:none}}
 
 /* CASES — PREMIUM CARDS + MODAL */
 #projetos{position:relative;overflow:hidden;background:var(--bg-elevated)}
@@ -898,9 +1005,10 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
   .email-modal-header,.email-modal-body{padding-left:1.5rem;padding-right:1.5rem}
   .showcase-card{width:260px}
   .showcase-track{gap:1rem}
-  @keyframes showcaseScroll{0%{transform:translateX(calc(-50% - 0.5rem))}100%{transform:translateX(0)}}
+  @keyframes showcaseScroll{0%{transform:translateX(0)}100%{transform:translateX(calc(-50% - 0.5rem))}}
   .page-card{width:300px}
   .pages-track{gap:1rem}
+  .sys-block{--sys-h:230px;--sys-gap:1.25rem;margin:1rem 0 2.6rem;padding:2.8rem 0 1.4rem}
   @keyframes pagesScroll{0%{transform:translateX(0)}100%{transform:translateX(calc(-50% - 0.5rem))}}
   .lb-bar{padding:.7rem 1rem;gap:.7rem}
   .lb-open span{display:none}
@@ -911,6 +1019,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
   /* celular: o CTA desce pra zona do polegar, entre as setas (a barra fica só com nº, título, abrir e fechar) */
   .lb-cta{position:fixed;z-index:2;bottom:1.2rem;left:50%;transform:translateX(-50%);height:48px;padding:0 1.15rem 0 1rem;font-size:.82rem;background:rgba(9,30,18,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .lb-cta:hover{background:rgba(14,48,28,.95)}
+  .lightbox--sys .lb-stage{padding:1rem .75rem 6.5rem}
   .projects-grid{grid-template-columns:1fr}
   .project-featured{grid-column:span 1}
   .project-featured .project-thumb{min-height:250px}
@@ -935,6 +1044,8 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
   .about-cases{grid-template-columns:1fr}
   .showcase-card{width:220px}
   .page-card{width:264px}
+  .sys-block{--sys-h:180px}
+  .sys-header{padding:0 1.2rem}
   .showcase-section{padding:3.5rem 0}
 }
 </style>
@@ -1436,6 +1547,124 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 
     </div>
   </div>
+
+  <!-- CARROSSEL DE SISTEMAS (telas de login/início) — gira esquerda → direita, oposto aos vizinhos; clique abre a tela grande (#sysLightbox).
+       Originais em sistemas/ (.png), versões leves em otimizadas/sistemas/ (scripts/otimizar-imagens.py, grupos sistemas*).
+       Para trocar/adicionar: edite os 2 conjuntos iguais (data-index na ordem, mesmo style no par). Descrição do lightbox = data-desc do conjunto 1. -->
+  <section class="sys-block" aria-labelledby="titulo-sistemas">
+    <div class="showcase-header sys-header reveal">
+      <div class="section-tag">// Sistemas</div>
+      <h3 id="titulo-sistemas">Sistemas, Portais e Aplicativos</h3>
+      <p>Do CRM ao portal, sistemas sob medida com acesso seguro. Clique em uma tela para ver em tamanho grande.</p>
+    </div>
+    <div class="showcase-track-wrap sys-wrap">
+      <div class="sys-track">
+
+      <!-- CONJUNTO 1 (ORIGINAL — 4 SISTEMAS) -->
+      <a class="sys-card" href="sistemas/polatto-crm.png" data-index="0" data-case="polatto-crm" style="--accent:var(--neon-blue);--ar:2.25" aria-label="Ver tela em tamanho grande: Polatto CRM" data-desc="CRM de vendas multiempresa: funil visual com o próximo passo de cada negócio, propostas em PDF com a identidade da empresa, metas, ranking e relatórios do time em tempo real.">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>polatto-crm/login</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/polatto-crm-720.jpg" srcset="otimizadas/sistemas/polatto-crm-720.jpg 720w, otimizadas/sistemas/polatto-crm-1365.jpg 1365w" sizes="(max-width:480px) 405px, (max-width:768px) 518px, 630px" width="720" height="320" data-orig="sistemas/polatto-crm.png" alt="Tela de login do Polatto CRM: à esquerda o título “Do primeiro contato ao contrato assinado” e os recursos do sistema; à direita o formulário “Acesse sua conta”" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Polatto CRM</span><span class="sys-type">SaaS · CRM de vendas</span><ul class="sys-tags"><li>React</li><li>Supabase</li></ul></div>
+      </a>
+      <a class="sys-card has-phone" href="sistemas/claro.png" data-index="1" data-case="claro" style="--accent:var(--neon-red)" aria-label="Ver tela em tamanho grande: Claro · Ofensores de Visita Técnica" data-desc="Painel interno de ofensores de visita técnica das operações dos DDDs 14 e 18. Os dados são criptografados (AES-256) e só são abertos no navegador de quem acessa, no computador ou no celular.">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>ofensores-vt/login</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/claro-520.jpg" srcset="otimizadas/sistemas/claro-520.jpg 520w, otimizadas/sistemas/claro-960.jpg 960w, otimizadas/sistemas/claro-1920.jpg 1920w" sizes="(max-width:480px) 288px, (max-width:768px) 368px, 448px" width="520" height="325" data-orig="sistemas/claro.png" alt="Tela de login do painel Ofensores de Visita Técnica da Claro, com a arte da campanha à esquerda e o formulário de acesso à direita; à frente, a mesma tela na versão de celular" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+          <span class="sys-phone" aria-hidden="true"><span class="sys-phone-screen"><img src="otimizadas/sistemas/claro-celular-240.jpg" srcset="otimizadas/sistemas/claro-celular-240.jpg 240w, otimizadas/sistemas/claro-celular-480.jpg 480w" sizes="(max-width:480px) 64px, (max-width:768px) 82px, 100px" width="240" height="519" data-orig="sistemas/claro-celular.png" alt="" loading="lazy" decoding="async"></span></span>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Claro · Ofensores de Visita Técnica</span><span class="sys-type">Painel interno · Login seguro</span><ul class="sys-tags"><li>JavaScript</li><li>AES-256</li></ul></div>
+      </a>
+      <a class="sys-card" href="sistemas/opcoes.png" data-index="2" data-case="opcoes" style="--accent:var(--neon-green);--zoom:1.5" aria-label="Ver tela em tamanho grande: Radar de Opções" data-desc="Ferramenta de análise de opções: cenário macro, gráfico, volatilidade e estratégias num só lugar. Acesso restrito, com tentativas de login limitadas e registradas.">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>radar-de-opcoes/login</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/opcoes-520.jpg" srcset="otimizadas/sistemas/opcoes-520.jpg 520w, otimizadas/sistemas/opcoes-960.jpg 960w, otimizadas/sistemas/opcoes-1920.jpg 1920w" sizes="(max-width:480px) 432px, (max-width:768px) 552px, 672px" width="520" height="325" data-orig="sistemas/opcoes.png" alt="Tela de login do Radar de Opções, sistema de análise com as áreas Macro, Gráfico, Volatilidade e Estratégias, em tema escuro com o botão Entrar dourado" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Radar de Opções</span><span class="sys-type">Sistema web · Acesso restrito</span><ul class="sys-tags"><li>Node.js</li></ul></div>
+      </a>
+      <a class="sys-card" href="sistemas/sincor.png" data-index="3" data-case="sincor" style="--accent:var(--neon-yellow)" aria-label="Ver tela em tamanho grande: Sincor SC" data-desc="Portal do Sindicato dos Corretores de Seguros de Santa Catarina, que completa 65 anos: benefícios, eventos, notícias, revistas, Sincor SC TV e área do associado.">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>sincor-sc</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/sincor-520.jpg" srcset="otimizadas/sistemas/sincor-520.jpg 520w, otimizadas/sistemas/sincor-960.jpg 960w, otimizadas/sistemas/sincor-1920.jpg 1920w" sizes="(max-width:480px) 288px, (max-width:768px) 368px, 448px" width="520" height="325" data-orig="sistemas/sincor.png" alt="Página inicial do portal Sincor SC: cabeçalho com o selo de 65 anos, busca, Área do Associado e botão Associe-se, faixa de empresas parceiras e o banner das revistas do Sincor SC" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Sincor SC</span><span class="sys-type">Portal institucional</span><ul class="sys-tags"><li>Tailwind CSS</li><li class="is-status">Em construção</li></ul></div>
+      </a>
+
+      <!-- CONJUNTO 2 (DUPLICADO PARA O LOOP PERFEITO — fora do Tab e dos leitores de tela) -->
+      <a class="sys-card" href="sistemas/polatto-crm.png" data-index="0" data-case="polatto-crm" style="--accent:var(--neon-blue);--ar:2.25" aria-hidden="true" tabindex="-1">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>polatto-crm/login</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/polatto-crm-720.jpg" srcset="otimizadas/sistemas/polatto-crm-720.jpg 720w, otimizadas/sistemas/polatto-crm-1365.jpg 1365w" sizes="(max-width:480px) 405px, (max-width:768px) 518px, 630px" width="720" height="320" data-orig="sistemas/polatto-crm.png" alt="" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Polatto CRM</span><span class="sys-type">SaaS · CRM de vendas</span><ul class="sys-tags"><li>React</li><li>Supabase</li></ul></div>
+      </a>
+      <a class="sys-card has-phone" href="sistemas/claro.png" data-index="1" data-case="claro" style="--accent:var(--neon-red)" aria-hidden="true" tabindex="-1">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>ofensores-vt/login</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/claro-520.jpg" srcset="otimizadas/sistemas/claro-520.jpg 520w, otimizadas/sistemas/claro-960.jpg 960w, otimizadas/sistemas/claro-1920.jpg 1920w" sizes="(max-width:480px) 288px, (max-width:768px) 368px, 448px" width="520" height="325" data-orig="sistemas/claro.png" alt="" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+          <span class="sys-phone" aria-hidden="true"><span class="sys-phone-screen"><img src="otimizadas/sistemas/claro-celular-240.jpg" srcset="otimizadas/sistemas/claro-celular-240.jpg 240w, otimizadas/sistemas/claro-celular-480.jpg 480w" sizes="(max-width:480px) 64px, (max-width:768px) 82px, 100px" width="240" height="519" data-orig="sistemas/claro-celular.png" alt="" loading="lazy" decoding="async"></span></span>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Claro · Ofensores de Visita Técnica</span><span class="sys-type">Painel interno · Login seguro</span><ul class="sys-tags"><li>JavaScript</li><li>AES-256</li></ul></div>
+      </a>
+      <a class="sys-card" href="sistemas/opcoes.png" data-index="2" data-case="opcoes" style="--accent:var(--neon-green);--zoom:1.5" aria-hidden="true" tabindex="-1">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>radar-de-opcoes/login</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/opcoes-520.jpg" srcset="otimizadas/sistemas/opcoes-520.jpg 520w, otimizadas/sistemas/opcoes-960.jpg 960w, otimizadas/sistemas/opcoes-1920.jpg 1920w" sizes="(max-width:480px) 432px, (max-width:768px) 552px, 672px" width="520" height="325" data-orig="sistemas/opcoes.png" alt="" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Radar de Opções</span><span class="sys-type">Sistema web · Acesso restrito</span><ul class="sys-tags"><li>Node.js</li></ul></div>
+      </a>
+      <a class="sys-card" href="sistemas/sincor.png" data-index="3" data-case="sincor" style="--accent:var(--neon-yellow)" aria-hidden="true" tabindex="-1">
+        <div class="sys-stage">
+          <div class="sys-frame">
+            <div class="page-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url sys-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>sincor-sc</span></div>
+            <div class="sys-viewport">
+              <img src="otimizadas/sistemas/sincor-520.jpg" srcset="otimizadas/sistemas/sincor-520.jpg 520w, otimizadas/sistemas/sincor-960.jpg 960w, otimizadas/sistemas/sincor-1920.jpg 1920w" sizes="(max-width:480px) 288px, (max-width:768px) 368px, 448px" width="520" height="325" data-orig="sistemas/sincor.png" alt="" loading="lazy" decoding="async">
+              <span class="page-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Ver tela inteira</span>
+            </div>
+          </div>
+        </div>
+        <div class="sys-meta"><span class="sys-name">Sincor SC</span><span class="sys-type">Portal institucional</span><ul class="sys-tags"><li>Tailwind CSS</li><li class="is-status">Em construção</li></ul></div>
+      </a>
+
+      </div>
+    </div>
+  </section>
 
   <div class="showcase-track-wrap">
     <div class="showcase-track">
@@ -1959,6 +2188,31 @@ ov.forEach(function(o){
   <button class="lb-nav lb-next" type="button" data-lb-step="1" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
 </dialog>
 
+<!-- LIGHTBOX: TELA DO SISTEMA (carrossel de sistemas) — mesma família do de páginas, preenchido pelo JS a partir dos cards -->
+<dialog class="lightbox lightbox--sys" id="sysLightbox" aria-labelledby="sysLbTitle">
+  <div class="lb-bar">
+    <span class="lb-count" id="sysLbCount">01 / 04</span>
+    <h2 class="lb-title" id="sysLbTitle">Sistema</h2>
+    <a class="lb-open" id="sysLbOpen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Tamanho original</span></a>
+    <a class="cta-wa lb-cta" id="sysLbCta" href="https://wa.me/5514991374928" target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp-sistema" data-umami-event-case=""><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg><span>Quero um sistema assim</span><span class="cta-arr" aria-hidden="true">→</span></a>
+    <button class="lb-close" type="button" data-lb-close aria-label="Fechar">✕</button>
+  </div>
+  <div class="lb-stage" id="sysLbStage">
+    <figure class="sys-lb-fig" id="sysLbFig">
+      <div class="sys-lb-box">
+        <div class="lb-frame">
+          <div class="lb-chrome"><span class="page-dots"><i></i><i></i><i></i></span><span class="page-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span id="sysLbUrl"></span></span></div>
+          <div class="sys-lb-shot" id="sysLbShot"><img id="sysLbImg" alt="" decoding="async"></div>
+        </div>
+        <span class="sys-phone" id="sysLbPhone" aria-hidden="true" hidden><span class="sys-phone-screen"><img id="sysLbPhoneImg" alt="" decoding="async"></span></span>
+      </div>
+      <figcaption class="sys-lb-cap"><span class="sys-lb-type" id="sysLbType"></span><span class="sys-lb-desc" id="sysLbDesc"></span><ul class="sys-tags" id="sysLbTags"></ul><span class="lb-hint">Deslize ou use ← → para trocar · Esc fecha</span></figcaption>
+    </figure>
+  </div>
+  <button class="lb-nav lb-prev" type="button" data-lb-step="-1" aria-label="Sistema anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <button class="lb-nav lb-next" type="button" data-lb-step="1" aria-label="Próximo sistema"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+</dialog>
+
 <script>
 // Scroll Reveal Observer
 const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
@@ -2152,6 +2406,116 @@ document.querySelectorAll('.case-card[onclick]').forEach(c=>{
   stage.addEventListener('scroll',updateProgress,{passive:true});
 
   // Swipe horizontal no celular troca de projeto (vertical continua rolando a página)
+  let tx=0,ty=0;
+  stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);
+  },{passive:true});
+})();
+
+// Lightbox dos sistemas (carrossel do meio): lê tudo dos cards do conjunto 1; textos entram por textContent
+(function(){
+  const lb=document.getElementById('sysLightbox');
+  const trackEl=document.querySelector('.sys-track');
+  if(!lb||!trackEl||typeof lb.showModal!=='function')return; // sem <dialog>: o link abre o PNG direto
+
+  const items=[...trackEl.querySelectorAll('.sys-card:not([aria-hidden])')].map(c=>{
+    const im=c.querySelector('.sys-viewport img'),ph=c.querySelector('.sys-phone img');
+    return{
+      src:c.getAttribute('href'),key:c.dataset.case,
+      title:c.querySelector('.sys-name').textContent.trim(),
+      url:c.querySelector('.sys-url').textContent.trim(),
+      type:c.querySelector('.sys-type').textContent.trim(),
+      desc:c.dataset.desc||'',
+      tags:[...c.querySelectorAll('.sys-tags li')].map(li=>({t:li.textContent.trim(),status:li.classList.contains('is-status')})),
+      ar:c.style.getPropertyValue('--ar').trim()||'1.6',
+      accent:c.style.getPropertyValue('--accent').trim(),
+      srcset:im.getAttribute('srcset'),small:im.getAttribute('src'),alt:im.getAttribute('alt'),
+      phone:ph?{srcset:ph.getAttribute('srcset'),src:ph.getAttribute('src'),orig:ph.getAttribute('data-orig')}:null
+    };
+  });
+  const $=id=>document.getElementById(id);
+  const stage=$('sysLbStage'),fig=$('sysLbFig'),shot=$('sysLbShot'),img=$('sysLbImg'),phone=$('sysLbPhone'),pimg=$('sysLbPhoneImg');
+  const pad=n=>String(n).padStart(2,'0');
+  let idx=0,lastFocus=null;
+
+  function render(){
+    const it=items[idx];
+    fig.style.setProperty('--ar',it.ar);
+    if(it.accent)fig.style.setProperty('--accent',it.accent);else fig.style.removeProperty('--accent');
+    fig.classList.toggle('has-phone',!!it.phone);
+    shot.classList.remove('is-error');
+    shot.classList.add('is-loading');
+    img.dataset.k=it.key;
+    // Versão leve (srcset, até 1920 px) → se faltar, cai no PNG original → se nem ele existir, aviso
+    img.onload=()=>{if(img.dataset.k===it.key)shot.classList.remove('is-loading');};
+    img.onerror=()=>{
+      if(img.dataset.k!==it.key)return;
+      if(img.getAttribute('src')!==it.src){img.removeAttribute('srcset');img.src=it.src;return;}
+      shot.classList.remove('is-loading');shot.classList.add('is-error');
+    };
+    img.alt=it.alt;
+    img.sizes='(max-width:768px) 94vw, min(1100px, 80vw)';
+    img.srcset=it.srcset;
+    img.src=it.small;
+    if(img.complete&&img.naturalWidth)img.onload();
+    phone.hidden=!it.phone;
+    if(it.phone){
+      pimg.onerror=()=>{if(pimg.getAttribute('src')!==it.phone.orig){pimg.removeAttribute('srcset');pimg.src=it.phone.orig;}};
+      pimg.sizes='(max-width:768px) 90px, 240px';pimg.srcset=it.phone.srcset;pimg.src=it.phone.src;
+    }else{pimg.removeAttribute('srcset');pimg.removeAttribute('src');}
+    $('sysLbTitle').textContent=it.title;
+    $('sysLbCount').textContent=pad(idx+1)+' / '+pad(items.length);
+    $('sysLbUrl').textContent=it.url;
+    $('sysLbType').textContent=it.type;
+    $('sysLbDesc').textContent=it.desc;
+    $('sysLbTags').replaceChildren(...it.tags.map(t=>{const li=document.createElement('li');li.textContent=t.t;if(t.status)li.className='is-status';return li;}));
+    $('sysLbOpen').href=it.src;
+    // CTA cita o projeto atual: href e atributo do Umami trocam junto (o Umami lê o atributo na hora do clique)
+    const cta=$('sysLbCta');
+    cta.href='https://wa.me/5514991374928?text='+encodeURIComponent('Oi, Richard! Vi o projeto '+it.title+' no seu portfólio e quero um sistema assim para o meu negócio.');
+    cta.setAttribute('data-umami-event-case',it.key);
+    cta.setAttribute('aria-label','Quero um sistema assim — falar com o Richard no WhatsApp sobre o projeto '+it.title+' (abre em nova aba)');
+    stage.scrollTop=0;
+  }
+  function open(i){
+    idx=i;
+    // Safari não foca link no clique: sem foco útil, devolve ao card do conjunto 1 (a duplicata é aria-hidden)
+    const ae=document.activeElement;
+    lastFocus=ae&&ae!==document.body&&!ae.closest('[aria-hidden="true"]')?ae:trackEl.querySelector('.sys-card:not([aria-hidden])[data-index="'+i+'"]');
+    render();
+    document.documentElement.classList.add('lb-lock');
+    lb.showModal();
+    lb.querySelector('.lb-close').focus();
+    track('abrir-sistema',{case:items[idx].key});
+  }
+  function step(d){idx=(idx+d+items.length)%items.length;render();}
+
+  trackEl.addEventListener('click',e=>{
+    const card=e.target.closest('.sys-card');
+    // Ctrl/Cmd/Shift/botão do meio = comportamento normal do link (abre o PNG em nova aba)
+    if(!card||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    open(+card.dataset.index||0);
+  });
+  lb.addEventListener('click',e=>{
+    if(e.target.closest('[data-lb-close]')||e.target===lb||e.target===stage){lb.close();return;}
+    const s=e.target.closest('[data-lb-step]');
+    if(s)step(+s.dataset.lbStep);
+  });
+  lb.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  });
+  lb.addEventListener('close',()=>{
+    if(lb.open)return; // fechou e reabriu no mesmo instante: não mexe na tela nova
+    document.documentElement.classList.remove('lb-lock');
+    img.removeAttribute('srcset');img.removeAttribute('src');
+    pimg.removeAttribute('srcset');pimg.removeAttribute('src');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+  });
+  // Swipe horizontal no celular troca de sistema
   let tx=0,ty=0;
   stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
   stage.addEventListener('touchend',e=>{
