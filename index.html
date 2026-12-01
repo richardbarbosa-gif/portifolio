@@ -963,7 +963,9 @@ html.lb-lock{overflow:hidden;scrollbar-gutter:stable}
 .contact-detail{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-dim);letter-spacing:.02em;margin-top:.15rem}
 .contact-card .arrow{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--text-dim);transition:all .3s}.contact-card:hover .arrow{color:var(--green);transform:translateX(4px)}
 
-footer{padding:2rem;text-align:center;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);letter-spacing:.05em}
+footer{padding:2rem 2rem calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);letter-spacing:.05em}
+.footer-copy{margin:0;line-height:1.8}.footer-copy span{white-space:nowrap}
+@media(max-width:768px){footer{padding:2.2rem 1.25rem calc(6.2rem + env(safe-area-inset-bottom,0px))}.footer-copy span{display:block;white-space:normal}}
 .whatsapp-float{position:fixed;bottom:2rem;right:2rem;z-index:99;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s;text-decoration:none}
 .whatsapp-float:hover{transform:scale(1.08);box-shadow:0 6px 30px rgba(37,211,102,.5)}.whatsapp-float svg{width:30px;height:30px;fill:#fff}
 
@@ -2034,7 +2036,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 
 </main>
 
-<footer>© 2026 Richard Barbosa — Serviços Digitais. Todos os direitos reservados.</footer>
+<footer><p class="footer-copy"><span>© 2026 Richard Barbosa — Serviços Digitais.</span> <span>Todos os direitos reservados.</span></p></footer>
 <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pelo%20seu%20portf%C3%B3lio" target="_blank" rel="noopener noreferrer" class="whatsapp-float" data-umami-event="whatsapp-flutuante" aria-label="Falar com Richard Barbosa no WhatsApp"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg></a>
 
 <!-- ==========================================

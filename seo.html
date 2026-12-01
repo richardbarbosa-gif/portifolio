@@ -577,11 +577,15 @@ pre.code code{font:inherit}
 .cta-box{position:relative;max-width:760px;margin:0 auto}
 .cta-box h2{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;letter-spacing:-.025em;line-height:1.15;margin:.4rem 0 1rem}
 .cta-box p{color:var(--text-body);font-size:1.05rem;line-height:1.8;max-width:620px;margin:0 auto 2rem}
-.cta-links{margin-top:1.6rem;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.92rem;color:var(--text-dim)}
-.cta-links a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.cta-links{margin:2rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.85rem;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.92rem;color:var(--text-dim)}
+.cta-links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.cta-links a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;border:1px solid rgba(0,255,102,.28);border-radius:999px;color:var(--green);text-decoration:none;background:rgba(0,255,102,.04);transition:border-color .25s,background .25s}
+@media(hover:hover) and (pointer:fine){.cta-links a:hover{border-color:rgba(0,255,102,.6);background:rgba(0,255,102,.09)}}
+.cta-links a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 
 footer{padding:2.2rem 2rem calc(2.2rem + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);letter-spacing:.05em}
-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:1rem}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:1.1rem}
+.footer-copy{margin:0;line-height:1.8}.footer-copy span{white-space:nowrap}
 footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 @media(hover:hover) and (pointer:fine){footer nav a:hover,.crumbs a:hover{color:var(--green)}}
 .whatsapp-float{position:fixed;bottom:calc(2rem + env(safe-area-inset-bottom,0px));right:calc(2rem + env(safe-area-inset-right,0px));z-index:99;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
@@ -616,7 +620,11 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
   section{padding:4.5rem 1.2rem}
   .seo-hero{padding:7.5rem 1.2rem 3.5rem}
   .demo-section{padding:2rem 1rem 4.5rem}
-  .cta-section{padding:5rem 1.2rem}
+  .cta-section{padding:4.5rem 1.25rem 3.5rem}
+  footer{padding:2.4rem 1.25rem calc(6.2rem + env(safe-area-inset-bottom,0px))}
+  footer nav{gap:.55rem;margin-bottom:1.5rem}
+  footer nav a{padding:.55rem .95rem;border:1px solid var(--border);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  .footer-copy span{display:block;white-space:normal}
   .duo,.promise{grid-template-columns:1fr}
   .promise>div+div{border-left:0;border-top:1px solid var(--border)}
   .beam{width:220px}
@@ -1327,7 +1335,7 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
     <h2 id="titulo-contato">Quer saber o que o Google e as IAs enxergam no seu site hoje?</h2>
     <p>Me chama no WhatsApp com o endereço do site e a cidade onde você atende. A gente conversa sobre o que falta para ele ser encontrado e o que vale fazer primeiro.</p>
     <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pela%20p%C3%A1gina%20de%20SEO%20e%20quero%20entender%20como%20meu%20site%20pode%20aparecer%20no%20Google%20e%20nas%20IAs" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" data-umami-event="whatsapp-seo" data-umami-event-posicao="contato"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg> Chamar no WhatsApp</a>
-    <p class="cta-links">Quer ver antes o que eu já fiz? <a href="index.html#projetos">Projetos</a> · <a href="blog.html">Textos sobre copy e IA</a></p>
+    <div class="cta-links"><span>Quer ver antes o que eu já fiz?</span><span class="cta-links-row"><a href="index.html#projetos">Projetos</a><a href="blog.html">Textos sobre copy e IA</a></span></div>
   </div>
 </section>
 
@@ -1335,7 +1343,7 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 
 <footer>
   <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="index.html#projetos">Projetos</a><a href="blog.html">Blog</a><a href="seo.html" aria-current="page">SEO &amp; IA</a><a href="#contato">Contato</a></nav>
-  © 2026 Richard Barbosa · Serviços Digitais. Todos os direitos reservados.
+  <p class="footer-copy"><span>© 2026 Richard Barbosa · Serviços Digitais.</span> <span>Todos os direitos reservados.</span></p>
 </footer>
 
 <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pela%20p%C3%A1gina%20de%20SEO%20e%20quero%20entender%20como%20meu%20site%20pode%20aparecer%20no%20Google%20e%20nas%20IAs" target="_blank" rel="noopener noreferrer" class="whatsapp-float" data-umami-event="whatsapp-seo" data-umami-event-posicao="flutuante" aria-label="Falar com Richard Barbosa no WhatsApp"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg></a>
