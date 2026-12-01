@@ -434,6 +434,24 @@ pre.code code{font:inherit}
 .ai-a{font-size:.82rem;line-height:1.55;color:#dbe2ec}
 .ai-a sup{color:var(--seo);font-weight:700}
 .ai-src{display:inline-flex;align-items:center;gap:.45rem;margin-top:.6rem;padding:.3rem .65rem;border-radius:50px;background:rgba(0,170,255,.1);border:1px solid rgba(0,170,255,.3);font-family:'JetBrains Mono',monospace;font-size:.64rem;color:#bfe6ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Esqueleto do resultado (só durante a demo, classe .live): cada item com data-fill começa como barra com brilho
+   passando e aparece, com um destaque rápido, quando a linha dele entra no editor. Só transform/opacity. */
+.sk{display:none}
+.live [data-fill]{position:relative}
+.live [data-fill] .sk{display:block;position:absolute;inset:0;overflow:hidden;border-radius:6px;pointer-events:none;background:linear-gradient(180deg,transparent 18%,#1a2030 18%,#1a2030 82%,transparent 82%) 0 0/100% var(--sl,1.4em);transition:opacity .4s}
+.live [data-fill] .sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 20%,rgba(130,200,255,.1) 50%,transparent 80%);transform:translateX(-100%);animation:shim 1.7s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.live [data-fill] .fv{opacity:0;transition:opacity .45s var(--ease)}
+.live [data-fill].in .fv{opacity:1}
+.live [data-fill].in .sk{opacity:0}
+.live [data-fill].in .sk::after{animation:none}
+.live [data-fill].in::after{content:'';position:absolute;inset:-3px -5px;border-radius:8px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,170,255,.65),0 0 18px rgba(0,170,255,.35);opacity:0;animation:flash 1.2s ease-out}
+@keyframes flash{15%{opacity:1}100%{opacity:0}}
+.live .chip .sk,.live .ai-src .sk{background:#1a2030;border-radius:50px}
+.live .fav .sk{background:#1a2030;border-radius:50%}
+.live .wa-img .sk{background:#12303d;border-radius:0}
+.serp-title{--sl:1.3em}.serp-desc{--sl:1.5em}.ai-a{--sl:1.55em}.ai-q{--sl:1.45em}.wa-txt span{--sl:1.35em}
+@media (prefers-reduced-motion: reduce){.live [data-fill] .sk::after,.live [data-fill].in::after{animation:none}}
 .ide-ctrl{max-width:1240px;margin:1.1rem auto 0;display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
 .ide-note{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text-dim);max-width:680px;line-height:1.7}
 .ide-btns{display:flex;gap:.6rem;flex-wrap:wrap}
@@ -1014,21 +1032,22 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
       <div class="out-stage">
         <p class="out-wait" aria-hidden="true">O resultado de cada arquivo aparece aqui.</p>
 
+        <!-- data-fill="N": durante a demo, o item começa como esqueleto e aparece quando a linha N do arquivo termina de ser digitada -->
         <div class="out" data-for="p-html">
           <div class="out-card">
             <span class="out-label">Como pode aparecer na busca</span>
-            <div class="serp-site"><span class="fav" aria-hidden="true">CE</span><span><b>Clínica Exemplo</b><small>clinicaexemplo.com.br › guia › bruxismo</small></span></div>
-            <p class="serp-title">Bruxismo em Bauru: sintomas e tratamento | Clínica Exemplo</p>
-            <p class="serp-desc">Range os dentes dormindo? Veja os sintomas, quando a placa resolve e como agendar avaliação em Bauru/SP.</p>
+            <div class="serp-site"><span class="fav" aria-hidden="true" data-fill="6">CE</span><span><b data-fill="6">Clínica Exemplo</b><small data-fill="8">clinicaexemplo.com.br › guia › bruxismo</small></span></div>
+            <p class="serp-title" data-fill="6">Bruxismo em Bauru: sintomas e tratamento | Clínica Exemplo</p>
+            <p class="serp-desc" data-fill="7">Range os dentes dormindo? Veja os sintomas, quando a placa resolve e como agendar avaliação em Bauru/SP.</p>
           </div>
           <div class="out-card wa">
             <span class="out-label">O link mandado no WhatsApp</span>
             <div class="wa-bubble">
               <div class="wa-prev">
-                <div class="wa-img" aria-hidden="true">og-bruxismo.jpg · 1200 × 630</div>
-                <div class="wa-txt"><b>Bruxismo: quando a placa resolve</b><span>Guia da Clínica Exemplo, Bauru/SP.</span><small>clinicaexemplo.com.br</small></div>
+                <div class="wa-img" aria-hidden="true" data-fill="11">og-bruxismo.jpg · 1200 × 630</div>
+                <div class="wa-txt"><b data-fill="9">Bruxismo: quando a placa resolve</b><span data-fill="10">Guia da Clínica Exemplo, Bauru/SP.</span><small data-fill="8">clinicaexemplo.com.br</small></div>
               </div>
-              <div class="wa-link">clinicaexemplo.com.br/guia/bruxismo</div>
+              <div class="wa-link" data-fill="8">clinicaexemplo.com.br/guia/bruxismo</div>
               <span class="wa-time">10:42 ✓✓</span>
             </div>
           </div>
@@ -1038,13 +1057,13 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
           <div class="out-card">
             <span class="out-label">O que o robô entende da página</span>
             <dl class="kv">
-              <dt>Tipo</dt><dd>Dentista (Dentist)</dd>
-              <dt>Empresa</dt><dd>Clínica Exemplo, Bauru/SP</dd>
-              <dt>Horário</dt><dd>Seg a sex, 8h às 18h · sáb, 8h às 12h</dd>
-              <dt>Perfil oficial</dt><dd>Google Maps</dd>
-              <dt>Autora</dt><dd>Dra. Ana Exemplo, CRO-SP 00000</dd>
-              <dt>Caminho</dt><dd>Guia › Bruxismo</dd>
-              <dt>Perguntas</dt><dd>1 pergunta frequente marcada</dd>
+              <dt>Tipo</dt><dd data-fill="5">Dentista (Dentist)</dd>
+              <dt>Empresa</dt><dd data-fill="13">Clínica Exemplo, Bauru/SP</dd>
+              <dt>Horário</dt><dd data-fill="15">Seg a sex, 8h às 18h · sáb, 8h às 12h</dd>
+              <dt>Perfil oficial</dt><dd data-fill="16">Google Maps</dd>
+              <dt>Autora</dt><dd data-fill="24">Dra. Ana Exemplo, CRO-SP 00000</dd>
+              <dt>Caminho</dt><dd data-fill="34">Guia › Bruxismo</dd>
+              <dt>Perguntas</dt><dd data-fill="43">1 pergunta frequente marcada</dd>
             </dl>
             <p class="out-foot">Dados estruturados ajudam o Google a entender a página. Não garantem destaque visual no resultado.</p>
           </div>
@@ -1054,12 +1073,12 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
           <div class="out-card">
             <span class="out-label">Quem pode ler o site</span>
             <ul class="bots">
-              <li><span>Googlebot<small>Busca e IA do Google</small></span><span class="chip ok">liberado</span></li>
-              <li><span>Bingbot<small>Bing e Copilot</small></span><span class="chip ok">liberado</span></li>
-              <li><span>OAI-SearchBot e ChatGPT-User<small>Busca do ChatGPT</small></span><span class="chip ok">liberado</span></li>
-              <li><span>Claude-SearchBot e PerplexityBot<small>Busca do Claude e do Perplexity</small></span><span class="chip ok">liberado</span></li>
-              <li><span>GPTBot, ClaudeBot e Google-Extended<small>Treino de modelos</small></span><span class="chip dec">decisão do cliente</span></li>
-              <li><span>/area-do-paciente/<small>Protegida por login</small></span><span class="chip no">fora da busca</span></li>
+              <li><span data-fill="4">Googlebot<small>Busca e IA do Google</small></span><span class="chip ok" data-fill="10">liberado</span></li>
+              <li><span data-fill="5">Bingbot<small>Bing e Copilot</small></span><span class="chip ok" data-fill="10">liberado</span></li>
+              <li><span data-fill="7">OAI-SearchBot e ChatGPT-User<small>Busca do ChatGPT</small></span><span class="chip ok" data-fill="10">liberado</span></li>
+              <li><span data-fill="9">Claude-SearchBot e PerplexityBot<small>Busca do Claude e do Perplexity</small></span><span class="chip ok" data-fill="10">liberado</span></li>
+              <li><span data-fill="16">GPTBot, ClaudeBot e Google-Extended<small>Treino de modelos</small></span><span class="chip dec" data-fill="17">decisão do cliente</span></li>
+              <li><span data-fill="11">/area-do-paciente/<small>Protegida por login</small></span><span class="chip no" data-fill="11">fora da busca</span></li>
             </ul>
             <p class="out-foot">Conferido também no firewall da hospedagem: liberar no robots.txt não adianta se o CDN barra o robô.</p>
           </div>
@@ -1069,10 +1088,10 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
           <div class="out-card">
             <span class="out-label">Search Console · Sitemaps</span>
             <dl class="kv">
-              <dt>Arquivo</dt><dd>sitemap.xml</dd>
-              <dt>Status</dt><dd><span class="chip ok">processado</span></dd>
-              <dt>Páginas</dt><dd>4 encontradas</dd>
-              <dt>Enviado em</dt><dd>28/11/2026</dd>
+              <dt>Arquivo</dt><dd data-fill="2">sitemap.xml</dd>
+              <dt>Páginas</dt><dd data-fill="19">4 encontradas</dd>
+              <dt>Status</dt><dd data-fill="19"><span class="chip ok">processado</span></dd>
+              <dt>Enviado em</dt><dd data-fill="19">28/11/2026</dd>
             </dl>
             <p class="out-foot">O mesmo sitemap vai para o Bing Webmaster Tools, que alimenta o Copilot.</p>
           </div>
@@ -1081,14 +1100,14 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
         <div class="out" data-for="p-md">
           <div class="out-card">
             <span class="out-label">llms.txt, com honestidade</span>
-            <div class="chips"><span class="chip info">proposta (llmstxt.org)</span><span class="chip dec">não é padrão oficial</span><span class="chip no">Google: não usa</span></div>
+            <div class="chips"><span class="chip info" data-fill="1">proposta (llmstxt.org)</span><span class="chip dec" data-fill="1">não é padrão oficial</span><span class="chip no" data-fill="1">Google: não usa</span></div>
             <p class="out-foot">Entra como extra opcional. O que faz uma IA citar o site é o resto: página indexada, resposta clara e empresa confirmável.</p>
           </div>
           <div class="out-card">
             <span class="out-label">Tudo junto: a IA citando o site</span>
-            <p class="ai-q">Dentista para bruxismo em Bauru que atende sábado?</p>
-            <p class="ai-a">A Clínica Exemplo, em Bauru, trata bruxismo com avaliação e placa sob medida e atende aos sábados, das 8h às 12h.<sup>1</sup></p>
-            <span class="ai-src">1 · clinicaexemplo.com.br/guia/bruxismo</span>
+            <p class="ai-q" data-fill="4">Dentista para bruxismo em Bauru que atende sábado?</p>
+            <p class="ai-a" data-fill="10">A Clínica Exemplo, em Bauru, trata bruxismo com avaliação e placa sob medida e atende aos sábados, das 8h às 12h.<sup>1</sup></p>
+            <span class="ai-src" data-fill="10">1 · clinicaexemplo.com.br/guia/bruxismo</span>
             <p class="out-foot">Ilustração. Nenhuma IA garante citação: o trabalho aumenta a chance, e a gente mede.</p>
           </div>
         </div>

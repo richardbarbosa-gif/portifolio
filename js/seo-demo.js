@@ -37,6 +37,17 @@
       lang: pn.getAttribute('data-lang')
     };
   });
+  // esqueleto do resultado: o conteúdo de cada item vai para .fv e ganha uma barra .sk por cima
+  var FL = outs.map(function (o) {
+    return $$('[data-fill]', o).map(function (el) {
+      var v = document.createElement('span'), k = document.createElement('i');
+      v.className = 'fv'; while (el.firstChild) v.appendChild(el.firstChild);
+      k.className = 'sk'; k.setAttribute('aria-hidden', 'true');
+      el.appendChild(v); el.appendChild(k); return el;
+    });
+  });
+  function live(i, on) { outs[i].classList.toggle('live', on); FL[i].forEach(function (el) { el.classList.remove('in'); }); }
+  function fill(i, n) { FL[i].forEach(function (el) { if (+el.getAttribute('data-fill') === n) el.classList.add('in'); }); }
   var total = P.reduce(function (a, p) { return a + p.lines.length; }, 0), done = 0, cur = 0;
 
   // onde começa a digitação de uma linha: o editor completa a tag ou a chave, a pessoa digita o valor
@@ -145,6 +156,8 @@
   async function point(p, n) {
     var s = p.lines[n.l], col = Math.min(from(s) + 2, Math.max(0, s.length - 1));
     metrics(p); followY(p, n.l);
+    // tela estreita: em vez de rolar o código para o lado, aponta o começo da linha
+    if (GW + col * CH > p.sc.clientWidth - 60) col = Math.max(0, s.join('').search(/\S/)) + 1;
     var cx = GW + col * CH;
     if (cx > p.sc.scrollLeft + p.sc.clientWidth - 80 || cx < p.sc.scrollLeft + GW) p.sc.scrollLeft = Math.max(0, cx - p.sc.clientWidth * 0.35);
     await wait(260);
@@ -164,6 +177,7 @@
     var name = tabs[p.i].lastChild.textContent.trim();
     show(p.i); metrics(p);
     p.sc.scrollTop = 0; p.sc.scrollLeft = 0; at(p, 0, 0);
+    live(p.i, true); showOut(p.i); // o resultado nasce como esqueleto e vai se preenchendo
     setStat('digitando · ' + name);
     await wait(420);
     for (var l = 0; l < p.lines.length; l++) {
@@ -188,6 +202,7 @@
         if (p.sc.scrollLeft) p.sc.scrollLeft = 0;
         at(p, l, len); await wait(rnd(28, 70)); // linha que o editor completa sozinho
       }
+      fill(p.i, l + 1);
       done++; prog.style.transform = 'scaleX(' + (done / total).toFixed(3) + ')';
       for (var j = 0; j < p.notes.length; j++) if (p.notes[j].l === l && !p.notes[j].q) { await point(p, p.notes[j]); setStat('digitando · ' + name); }
     }
@@ -206,13 +221,13 @@
     if (a.r > lb.r || a.l < lb.l) { list.scrollTo({ left: tb.offsetLeft - 24, behavior: 'smooth' }); await wait(420); a = box(tb); }
     await moveTo(a.l + a.w * 0.42, a.t + a.h * 0.62);
     await click();
-    showOut(-1);
     if (touch) hideMouse();
   }
 
   function reset() {
     done = 0; prog.style.transform = 'scaleX(0)';
     P.forEach(function (p) { at(p, 0, 0); p.sc.scrollTop = 0; p.sc.scrollLeft = 0; });
+    outs.forEach(function (o, i) { live(i, false); });
     showOut(-1); hideTip(); hideMouse(); show(0);
     tabs[0].parentNode.scrollLeft = 0;
     wrap.classList.remove('is-static', 'is-done');
@@ -229,6 +244,7 @@
     setPlaying(false);
     wrap.classList.add('is-static', 'is-done'); wrap.classList.remove('is-typing');
     prog.style.transform = 'scaleX(1)'; hideTip(); hideMouse();
+    outs.forEach(function (o) { o.classList.remove('live'); });
     setStat(natural ? 'concluído' : 'código completo');
     showOut(cur); bSkip.hidden = true; bReplay.hidden = false; bReplay.classList.add('hot');
     var last = P[cur]; posEl.textContent = 'Ln ' + last.lines.length + ', Col ' + (last.lines[last.lines.length - 1].length + 1);
@@ -275,7 +291,7 @@
   var started = false, inView = false;
   function update() { setPlaying(running() && inView && !document.hidden); }
   P.forEach(function (p) { at(p, 0, 0); });
-  setStat('pronto');
+  setStat('pronto'); live(0, true); showOut(0); // esqueleto à vista desde o começo
   bSkip.hidden = false;
   bSkip.addEventListener('click', function () { if (!running()) return; cancel(); finish(false); });
   bReplay.addEventListener('click', function () {
