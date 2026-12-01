@@ -225,11 +225,6 @@ button{font:inherit;color:inherit}
 .hero-fx{position:absolute;inset:0 0 auto;height:1040px;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
 :is(.hero-fx,.sec-fx) .spot{position:absolute;left:50%;top:-180px;width:1200px;height:760px;margin-left:-600px;background:radial-gradient(ellipse 48% 46% at 50% 34%,rgba(0,170,255,.13),rgba(0,170,255,.05) 42%,rgba(0,255,102,.02) 62%,transparent 74%)}
 .hero-fx .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,170,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,170,255,.035) 1px,transparent 1px);background-size:60px 60px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent);mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent)}
-.beam{position:absolute;top:-12%;width:300px;height:130%;transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 5%,rgba(0,0,0,.5) 40%,transparent 72%);mask-image:linear-gradient(180deg,#000 5%,rgba(0,0,0,.5) 40%,transparent 72%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sway 16s ease-in-out infinite alternate;will-change:transform}
-.beam.b1{left:calc(50% - 470px);--r:-26deg;background:linear-gradient(90deg,transparent 8%,rgba(0,170,255,.07) 40%,rgba(150,225,255,.13) 50%,rgba(0,170,255,.07) 60%,transparent 92%)}
-.beam.b2{left:calc(50% + 170px);--r:26deg;animation-delay:-8s;background:linear-gradient(90deg,transparent 8%,rgba(0,255,102,.05) 40%,rgba(170,255,210,.09) 50%,rgba(0,255,102,.05) 60%,transparent 92%)}
-.beam.b3{left:calc(50% - 150px);--r:0deg;width:300px;opacity:.7;animation-duration:22s;background:linear-gradient(90deg,transparent 10%,rgba(183,0,255,.04) 42%,rgba(220,170,255,.07) 50%,rgba(183,0,255,.04) 58%,transparent 90%)}
-@keyframes sway{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
 :is(.hero-fx,.sec-fx) .orb{position:absolute;animation:float 16s ease-in-out infinite}
 :is(.hero-fx,.sec-fx) .orb::before{content:'';position:absolute;inset:-265px;background:var(--orb)}
 :is(.hero-fx,.sec-fx) .orb-1{width:450px;height:450px;top:-8%;right:6%;--orb:radial-gradient(circle,rgba(0,255,102,.0345) 0,rgba(0,255,102,.0341) 7px,rgba(0,255,102,.0341) 20px,rgba(0,255,102,.033) 44px,rgba(0,255,102,.0301) 82px,rgba(0,255,102,.0258) 120px,rgba(0,255,102,.0119) 229px,rgba(0,255,102,.0083) 263px,rgba(0,255,102,.0054) 298px,rgba(0,255,102,.0032) 334px,rgba(0,255,102,.0017) 372px,rgba(0,255,102,.0008) 408px,rgba(0,255,102,0) 477px)}
@@ -596,7 +591,7 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .seo-hero h1 .accent,.beam,:is(.hero-fx,.sec-fx) .orb,.data-pulse,.mb-node::after,.fan-subs span{animation:none}
+  .seo-hero h1 .accent,:is(.hero-fx,.sec-fx) .orb,.data-pulse,.mb-node::after,.fan-subs span{animation:none}
   .data-pulse{display:none}
 }
 
@@ -627,8 +622,6 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
   .footer-copy span{display:block;white-space:normal}
   .duo,.promise{grid-template-columns:1fr}
   .promise>div+div{border-left:0;border-top:1px solid var(--border)}
-  .beam{width:220px}
-  .beam.b1{left:calc(50% - 300px)}.beam.b2{left:calc(50% + 80px)}.beam.b3{display:none}
   .mb-hero .track-v{display:none}
   /* tabela vira cartões */
   .tbl thead{display:none}
@@ -704,7 +697,6 @@ footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
   <div class="hero-fx" aria-hidden="true">
     <div class="spot"></div>
     <div class="grid-lines"></div>
-    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
     <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
     <div class="motherboard-container mb-hero">
       <div class="data-track track-h" style="top:24%;color:var(--neon-blue)">
