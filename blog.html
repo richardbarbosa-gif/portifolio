@@ -56,6 +56,9 @@
 @font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7Iw.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Outfit';font-style:normal;font-weight:300 900;font-display:swap;src:url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqQ4E.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Outfit';font-style:normal;font-weight:300 900;font-display:swap;src:url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Fonte reserva medida contra a Outfit (larguras reais dos títulos do site): normal 99,3%, negrito 97,8% com a Arial Bold de verdade.
+   Mantém a mesma quebra de linha enquanto a Outfit baixa: o texto não pula quando ela chega (CLS). */
+@font-face{font-family:'Outfit Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Helvetica');font-weight:100 550;size-adjust:99.3%;ascent-override:100.7%;descent-override:26.18%;line-gap-override:0%}@font-face{font-family:'Outfit Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Helvetica Bold');font-weight:551 1000;size-adjust:97.8%;ascent-override:102.25%;descent-override:26.58%;line-gap-override:0%}
 </style>
 
 <!-- Dados estruturados (JSON-LD) -->
@@ -136,14 +139,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* NAV — mesmo comportamento da home: não some, fica mais transparente */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(7,8,10,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:all .3s}
 nav.scrolled{background:rgba(7,8,10,.6);border-bottom-color:rgba(30,34,45,.4)}
-.nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;color:var(--text)}.nav-logo span{color:var(--green)}
+.nav-logo{font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;color:var(--text)}.nav-logo span{color:var(--green)}
 .nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:var(--text-dim);text-decoration:none;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .3s}.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .3s}.nav-links a:hover,.nav-links a.active{color:var(--green)}
 
 /* HERO BLOG */
 .blog-hero{padding:10rem 2.5rem 4rem;text-align:center;position:relative}
 .blog-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:400px;background:radial-gradient(ellipse 60% 50% at 50% 20%,rgba(0,255,102,.06),transparent);pointer-events:none}
-.blog-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.03em;margin-bottom:1rem;position:relative}
+.blog-hero h1{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.03em;margin-bottom:1rem;position:relative}
 /* "persuasão" em vermelho neon + prata passando — mesmo efeito do "dá resultado." da home, na cor da Copy.
    Base = vermelho sólido com brilho (qualquer navegador); o degradê animado só entra onde o recorte no texto funciona,
    pra nunca virar um retângulo colorido atrás da palavra em navegador antigo. */
@@ -161,7 +164,7 @@ nav.scrolled{background:rgba(7,8,10,.6);border-bottom-color:rgba(30,34,45,.4)}
   }
 }
 @keyframes neonFlow{from{background-position:250% 0}to{background-position:-250% 0}}
-.blog-hero p{font-family:'Outfit',sans-serif;font-size:1.1rem;color:var(--text-dim);max-width:600px;margin:0 auto;position:relative}
+.blog-hero p{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.1rem;color:var(--text-dim);max-width:600px;margin:0 auto;position:relative}
 
 /* ============================
    CIRCUITOS DE FUNDO — versão leve do efeito "placa-mãe" da home, em 3 trechos:
@@ -212,7 +215,6 @@ nav.scrolled{background:rgba(7,8,10,.6);border-bottom-color:rgba(30,34,45,.4)}
 .anim-off,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
 html.lite nav{backdrop-filter:none!important;background:rgba(7,8,10,.96)!important}
 html.lite .modal-overlay{backdrop-filter:none;background:rgba(0,0,0,.94)}
-html.lite .blog-hero h1 .accent{animation:none}
 html.lite .mb-node::after{animation:none;opacity:.6}
 html.lite .data-pulse{box-shadow:0 0 6px currentColor;will-change:auto}
 html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
@@ -234,9 +236,9 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 .tag-mindset{color:var(--neon-yellow);border-color:rgba(255,234,0,.2);background:rgba(255,234,0,.05)}
 .tag-mercado{color:var(--neon-purple);border-color:rgba(183,0,255,.25);background:rgba(183,0,255,.06)}
 .tag-carreira{color:var(--neon-green);border-color:rgba(0,255,102,.2);background:rgba(0,255,102,.05)}
-.blog-card-title{font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.5rem;line-height:1.35;letter-spacing:-.01em}
+.blog-card-title{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.5rem;line-height:1.35;letter-spacing:-.01em}
 .blog-card-excerpt{font-size:.88rem;color:var(--text-dim);line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.blog-card-read{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;color:var(--green);letter-spacing:.04em;text-transform:uppercase;transition:gap .3s}
+.blog-card-read{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:.78rem;font-weight:600;color:var(--green);letter-spacing:.04em;text-transform:uppercase;transition:gap .3s}
 .blog-card:hover .blog-card-read{gap:.7rem}
 
 /* MODAL */
@@ -244,12 +246,12 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 .modal-overlay.active{opacity:1;visibility:visible}
 .modal-content{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;max-width:800px;width:100%;margin:4rem auto;position:relative;overflow:hidden;transform:translateY(30px);transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .modal-overlay.active .modal-content{transform:translateY(0)}
-.modal-close{position:absolute;top:1.2rem;right:1.2rem;z-index:10;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-dim);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;font-family:'Outfit',sans-serif}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;z-index:10;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-dim);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;font-family:'Outfit','Outfit Fallback',sans-serif}
 .modal-close:hover{background:rgba(255,255,255,.12);color:var(--text);border-color:rgba(255,255,255,.15)}
 .modal-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--bg-elevated)}
 .modal-body{padding:2.5rem 3rem 3rem}
 .modal-tag{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;display:inline-block;padding:.25rem .7rem;border-radius:50px;border:1px solid}
-.modal-title{font-family:'Outfit',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem;line-height:1.2}
+.modal-title{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem;line-height:1.2}
 .modal-text{color:var(--text-body);font-size:1.02rem;line-height:2}
 .modal-text p{margin-bottom:1.3rem}
 .modal-text strong,.modal-text b{color:var(--text);font-weight:600}
@@ -258,7 +260,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 .modal-text ul,.modal-text ol{margin:1rem 0 1.5rem 1.5rem;color:var(--text-body)}
 .modal-text li{margin-bottom:.6rem}
 .modal-author{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem}
-.modal-author-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem}
+.modal-author-name{font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:700;font-size:.9rem}
 .modal-author-role{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text-dim)}
 
 /* FOOTER */

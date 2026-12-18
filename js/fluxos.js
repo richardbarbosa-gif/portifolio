@@ -10,6 +10,8 @@
    ========================================================================== */
 (function(){
 'use strict';
+// Navegador antigo (Chrome < 86, Safari < 14) não tem replaceChildren: sem isto o botão Executar travava.
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);this.append.apply(this,arguments)};
 const NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)'),CANCEL={};
 function h(t,a,p,x){const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
 function s(t,a,p,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}

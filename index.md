@@ -72,7 +72,7 @@ A maioria das empresas ainda copia dados de um lugar para outro manualmente. Com
 
 Ferramentas: n8n, Make, APIs de IA, e-mail, Supabase, webhooks.
 
-Página completa, com quando usar n8n, Make, Python ou IA e quatro fluxos de exemplo rodando: [Automações](https://richarddev.com.br/automacoes.html).
+Página completa, com quando usar n8n, Make, Python ou IA e quatro fluxos de exemplo rodando, além de tarefas agendadas no Claude Cowork, no ChatGPT Work e no Gemini: [Automações](https://richarddev.com.br/automacoes.html).
 
 ## Copywriting
 

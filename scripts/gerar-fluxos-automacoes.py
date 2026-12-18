@@ -6,8 +6,9 @@ script monta o SVG. O resultado vai estático no HTML: aparece sem JavaScript, n
 Google/IA leem o texto ao redor normalmente (o desenho é decorativo, aria-hidden).
 
 Animação: SMIL (<animate>, <animateMotion>), suportado no Chrome, Safari e Firefox. Todas as peças usam
-o mesmo ciclo (dur = T), então ficam sincronizadas sem script. O JS da página só pausa o SVG fora da
-tela e, com "reduzir movimento", congela no estado final.
+o mesmo ciclo (dur = T), então ficam sincronizadas sem script (sem JS, o ciclo repete sozinho).
+Com JS, a página roda UMA execução quando a tela aparece, para no "Sucesso" (data-still) e o <button>
+real posto sobre o botão desenhado roda de novo. Com "reduzir movimento", começa parado no fim.
 
 Uso:  python3 scripts/gerar-fluxos-automacoes.py   (reescreve os trechos entre <!--GEN:x--> e <!--/GEN:x-->)
 """
@@ -33,8 +34,10 @@ IC = {
     "bolt": "M13 2L4 14h7l-1 8 9-12h-7z",
     "cart": "M3 4h2.5l2.2 11h10.6L20.5 7H7M9.5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
     "doc": "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+    "flask": "M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3M7.4 15h9.2",
+    "play": "M8 5.5v13l10.5-6.5z",
 }
-FILLED = {"bolt"}
+FILLED = {"bolt", "play"}
 
 FONT = "Outfit,'Outfit Fallback',Arial,sans-serif"
 
@@ -83,6 +86,30 @@ class TL:
                 f'keyTimes="{kt}"><mpath href="#{path_id}"/></animateMotion>')
 
 
+def run_button(tl, R, btn, color, ic, t_done, label_idle="Executar de novo"):
+    """Botão desenhado no canvas (o clique é de um <button> HTML posto exatamente em cima, ver wrap()).
+    Enquanto roda: apagado e "Executando…"; ao terminar: aceso e pronto para rodar de novo."""
+    x, y, w, h = btn
+    cy = y + h / 2
+    tx = x + 34
+    return (f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{f(h / 2)}" fill="{color}" opacity=".55">'
+            f'{tl.anim("opacity", [(0, .55), (t_done, .55), (t_done + .15, 1), (R, 1), (R + .2, .55)])}</rect>'
+            f'{icon(ic, x + 19, cy, 14, "#fff", 2)}'
+            f'<text x="{tx}" y="{f(cy + 4.3)}" font-size="12.5" font-weight="700" fill="#fff">{tl.show(0, t_done, .1)}Executando…</text>'
+            f'<text x="{tx}" y="{f(cy + 4.3)}" font-size="12.5" font-weight="700" fill="#fff" opacity="0">{tl.show(t_done, R)}{label_idle}</text></g>')
+
+
+def wrap(svg, vb, btn, label):
+    """SVG + <button> real sobre o botão desenhado (posição em % do viewBox: acompanha qualquer largura)."""
+    W, H = vb
+    x, y, w, h = btn
+    pad = 4
+    st = (f"left:{f((x - pad) / W * 100)}%;top:{f((y - pad) / H * 100)}%;"
+          f"width:{f((w + 2 * pad) / W * 100)}%;height:{f((h + 2 * pad) / H * 100)}%")
+    return (f'<div class="flow-box">{svg}<button type="button" class="flow-run" style="{st}" '
+            f'aria-label="{label}" data-umami-event="executar-fluxo-automacoes"></button></div>')
+
+
 # ======================================================================================
 # n8n — "Atendimento com IA no WhatsApp"
 # ======================================================================================
@@ -121,7 +148,7 @@ LAYOUT_H = dict(
            ("e3", "if", "r1", "crm", "l", "sim"), ("e4", "crm", "r", "out", "l", None),
            ("e5", "if", "r2", "sheet", "l", "não")],
     subs=[("model", 186), ("mem", 236), ("tool", 286)],
-    status=(18, 20),
+    status=(18, 20), btn=(360, 276, 150, 32),
 )
 LAYOUT_V = dict(
     vb=(360, 640), lab="right",
@@ -132,7 +159,7 @@ LAYOUT_V = dict(
            ("e3", "if", "b", "crm", "t", "sim"), ("e4", "crm", "b", "out", "t", None),
            ("e5", "if", "r2", "sheet", "t", "não")],
     subs=[("model", 128), ("mem", 196), ("tool", 264)],
-    status=(18, 18),
+    status=(18, 18), btn=(192, 15, 150, 32),
 )
 
 
@@ -297,6 +324,7 @@ def n8n_svg(L, pid):
              f'<g opacity="0">{tl.show(DONE_AT, R)}<rect x="{sx}" y="{sy}" width="164" height="26" rx="13" fill="rgba(58,196,125,.12)" stroke="rgba(58,196,125,.45)"/>'
              f'{icon("check", sx + 15, sy + 13, 12, C["ok"], 2.6)}'
              f'<text x="{sx + 26}" y="{sy + 17}" fill="#8fe6b6">Sucesso · em 1,9 s</text></g></g>')
+    o.append(run_button(tl, R, L["btn"], "#ff6d5a", "flask", DONE_AT))
     o.append("</svg>")
     return "".join(o)
 
@@ -307,6 +335,8 @@ def n8n_svg(L, pid):
 MK = dict(bg="#f1f1f6", dot="rgba(40,40,90,.09)", t="#272733", ts="#6e6e82", line="#c7c7d6", run="#6d28d9", ok="#1f9d55")
 MK_T = 9.0
 MK_RESET = 8.1
+MK_VB = (500, 340)
+MK_BTN = (16, 294, 148, 32)
 
 
 def make_svg(pid):
@@ -380,11 +410,8 @@ def make_svg(pid):
     for (cx, cy, r, col, ic, lab, sub, _edge, run) in br:
         o.append(module(cx, cy, r, col, ic, lab, sub, run))
 
-    # botão "Executar uma vez" (como o Run once do Make)
-    o.append(f'<g><rect x="16" y="{H - 46}" width="148" height="32" rx="16" fill="{C["run"]}">'
-             f'{tl.anim("opacity", [(0, 1), (.15, 1), (.3, .55), (.5, 1)])}</rect>'
-             f'<path d="M34 {H - 36}l9 6-9 6z" fill="#fff"/>'
-             f'<text x="50" y="{H - 25}" font-size="12.5" font-weight="700" fill="#fff">Executar uma vez</text></g>')
+    # botão "Executar uma vez" (como o Run once do Make): agora clicável de verdade
+    o.append(run_button(tl, R, MK_BTN, C["run"], "play", 5.4))
     o.append(f'<g opacity="0">{tl.show(5.4, R)}<text x="{W - 16}" y="{H - 25}" font-size="11.5" font-weight="600" fill="{C["ok"]}" text-anchor="end">✓ 5 operações · 1,4 s</text></g>')
     o.append("</svg>")
     return "".join(o)
@@ -392,9 +419,9 @@ def make_svg(pid):
 
 def main():
     blocks = {
-        "n8n-h": n8n_svg(LAYOUT_H, "nh"),
-        "n8n-v": n8n_svg(LAYOUT_V, "nv"),
-        "make": make_svg("mk"),
+        "n8n-h": wrap(n8n_svg(LAYOUT_H, "nh"), LAYOUT_H["vb"], LAYOUT_H["btn"], "Executar o fluxo do n8n de novo"),
+        "n8n-v": wrap(n8n_svg(LAYOUT_V, "nv"), LAYOUT_V["vb"], LAYOUT_V["btn"], "Executar o fluxo do n8n de novo"),
+        "make": wrap(make_svg("mk"), MK_VB, MK_BTN, "Executar o cenário do Make de novo"),
     }
     html = PAGE.read_text(encoding="utf-8")
     for k, svg in blocks.items():
