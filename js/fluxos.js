@@ -80,11 +80,11 @@ const N8N={
   {id:'wh',t:'trigger',ic:'in',c:'#ff6d5a',l:'Webhook',s:'novo lead',ch:'sem copiar dados à mão',tg:'Webhook',d:[92,166],m:[130,44],dur:420,
    run:(x,c)=>{const L=c.lead;c.out={nome:L[0],email:mail(L[0]),telefone:tel(),empresa:L[1],mensagem:L[5],origem:L[4]};
     return {out:{headers:{'content-type':'application/json','user-agent':'form-site/2.3'},body:c.out},ms:rint(3,9),log:`recebeu lead: ${L[0]} (${L[1]})`}}},
-  {id:'ai',t:'agent',ic:'spark',c:'#a78bfa',l:'IA — enriquece dados',s:'Agente de IA',ch:'sem pesquisar a empresa',tg:'IA',d:[306,166],m:[130,164],dur:1750,
+  {id:'ai',t:'agent',ic:'spark',c:'#a78bfa',l:'IA enriquece dados',s:'Agente de IA',ch:'sem pesquisar a empresa',tg:'IA',d:[306,166],m:[130,164],dur:1750,
    run:(x,c)=>{const L=c.lead,o=c.out,sc=c.score,q=sc>=70;
-    const out={nome:o.nome,email:o.email,empresa:L[1],segmento:L[2],funcionarios:L[3],porte:L[3]>20?'pequena (21–50)':'micro (até 20)',intencao:sc>=85?'alta':sc>=70?'média':'baixa',score:sc,resumo:`${L[2]}, ${L[3]} funcionários. Pediu: ${L[5].toLowerCase()}`};
+    const out={nome:o.nome,email:o.email,empresa:L[1],segmento:L[2],funcionarios:L[3],porte:L[3]>20?'pequena (21 a 50)':'micro (até 20)',intencao:sc>=85?'alta':sc>=70?'média':'baixa',score:sc,resumo:`${L[2]}, ${L[3]} funcionários. Pediu: ${L[5].toLowerCase()}`};
     return {out,ms:rint(1100,1900),pre:`consultou a ferramenta Busca empresa: "${L[1]}"`,log:`enriqueceu: ${L[2]} · ${L[3]} funcionários · score ${sc}`,
-     subs:{m1:{i:{tarefa:'Enriquecer e pontuar o lead (0–100)',lead:o.nome},o:{tokens_entrada:rint(640,920),tokens_saida:rint(140,240),score:sc}},
+     subs:{m1:{i:{tarefa:'Enriquecer e pontuar o lead (0 a 100)',lead:o.nome},o:{tokens_entrada:rint(640,920),tokens_saida:rint(140,240),score:sc}},
            m2:{i:{sessao:'lead-'+slug(o.nome)},o:{mensagens_anteriores:q?2:0,ultimo_contato:q?'há 3 dias':null}},
            m3:{i:{consulta:L[1]},o:{site:slug(L[1]).replace(/\./g,'')+'.exemplo.com.br',segmento:L[2],funcionarios:L[3]}}}}}},
   {id:'m1',t:'sub',ic:'chip',c:'#c4b5fd',l:'Modelo de IA',s:'chat',pl:'Modelo',d:[206,312],m:[312,104]},
@@ -94,9 +94,9 @@ const N8N={
    run:x=>{const q=x.score>=70;return {out:Object.assign({},x,{classe:q?'quente':'frio'}),port:q?0:1,ms:rint(1,4),log:`score ${x.score} → saída "${q?'quente':'frio'}"`}}},
   {id:'crm',ic:'crm',c:'#fb923c',l:'CRM',s:'cria negócio',ch:'sem cadastrar no CRM',tg:'CRM',d:[722,76],m:[52,410],
    run:(x,c)=>{c.neg='NEG-'+rint(4100,4999);c.vend=pick(['Carlos','Fernanda','Diego']);
-    return {out:{negocio_id:c.neg,titulo:`${x.empresa} — automação`,etapa:'Lead quente',responsavel:c.vend,valor_estimado:brl(rint(24,72)*100),origem:c.out.origem},ms:rint(220,420),log:`negócio ${c.neg} criado · etapa "Lead quente"`}}},
+    return {out:{negocio_id:c.neg,titulo:`Automação para ${x.empresa}`,etapa:'Lead quente',responsavel:c.vend,valor_estimado:brl(rint(24,72)*100),origem:c.out.origem},ms:rint(220,420),log:`negócio ${c.neg} criado · etapa "Lead quente"`}}},
   {id:'wa',ic:'chat',c:'#4ade80',l:'WhatsApp',s:'avisa vendedor',ch:'vendedor avisado na hora',tg:'WhatsApp',d:[896,76],m:[52,530],
-   run:(x,c)=>({out:{para:c.vend+' (vendas)',mensagem:`Lead quente: ${c.out.nome} — ${c.out.empresa} (score ${c.score}). Ligar em até 5 min. ${x.negocio_id}`,status:'enviada'},ms:rint(280,520),log:`${c.vend} avisado: ligar em até 5 min`})},
+   run:(x,c)=>({out:{para:c.vend+' (vendas)',mensagem:`Lead quente: ${c.out.nome} (${c.out.empresa}), score ${c.score}. Ligar em até 5 min. ${x.negocio_id}`,status:'enviada'},ms:rint(280,520),log:`${c.vend} avisado: ligar em até 5 min`})},
   {id:'em',ic:'mail',c:'#60a5fa',l:'E-mail',s:'nutrição',ch:'nutrição enviada sozinha',tg:'E-mail',d:[722,288],m:[212,410],
    run:x=>({out:{para:x.email,assunto:`${first(x.nome)}, 3 automações que liberam 10 h por semana`,modelo:'nutricao-01',status:'enviado'},ms:rint(300,560),log:`nutrição enviada para ${x.email}`})},
   {id:'fu',ic:'cal',c:'#f472b6',l:'Agenda retorno',s:'em 3 dias',ch:'retorno já na agenda',tg:'Agenda',d:[896,288],m:[212,530],
@@ -273,7 +273,7 @@ function draw(F){
    s('circle',{cx:m.p.x,cy:m.p.y,r:V?8:9.5},fg);icon(fg,'funnel',m.p.x,m.p.y,V?10:12);
    s('text',{x:m.x,y:m.y,'text-anchor':m.an},fg,e.fl);E.f[key]=fg}
   E.e[key]=o});
- D.nodes.forEach(n=>{const g=geo(F,n),G=s('g',{class:'fx-n fx-'+(n.t||'node'),tabindex:'0',role:'button','data-id':n.id,'aria-label':`${n.l}${n.s?' — '+n.s:''}. Ver dados do nó`},gn);
+ D.nodes.forEach(n=>{const g=geo(F,n),G=s('g',{class:'fx-n fx-'+(n.t||'node'),tabindex:'0',role:'button','data-id':n.id,'aria-label':`${n.l}${n.s?', '+n.s:''}. Ver dados do nó`},gn);
   if(n.c)G.style.setProperty('--c',n.c);(n8?drawN8n:drawMake)(F,n,g,G,V);E.n[n.id]=G});
  E.pk=s('g',{class:'fx-pk'},svg);s('circle',{r:n8?10:11,class:'fx-pkh'},E.pk);s('circle',{r:n8?4.5:5.5,class:'fx-pkc'},E.pk);
  paintAll(F);if(F.cta)ctaOn(F,false)}
@@ -352,11 +352,11 @@ function jv(v,pre,ind){const pad='  '.repeat(ind),t=(x,c)=>{if(c)h('span',{class
  else t(typeof v==='string'?JSON.stringify(v):String(v),typeof v==='string'?'s':typeof v==='number'?'n':'b')}
 function inspect(F,id){const E=F.els,prev=F.sel;F.sel=id||null;if(prev&&prev!==id)paintN(F,prev);if(id)paintN(F,id);
  const body=E.ib;body.replaceChildren();
- if(!id){h('p',{class:'fx-hint'},body,'Clique em qualquer nó do fluxo para ver o JSON que entrou e saiu dele — exatamente como no editor.');E.it.textContent='Dados do nó';return}
+ if(!id){h('p',{class:'fx-hint'},body,'Clique em qualquer nó do fluxo para ver o JSON que entrou e saiu dele, exatamente como no editor.');E.it.textContent='Dados do nó';return}
  const n=F.def.N[id],io=F.io[id],D=F.def;E.it.textContent=n.l;
  const head=h('p',{class:'fx-it'},body,n.s?n.s:n.l);
  if(!io){h('small',{},head,F.busy?'aguardando…':'não executou');
-  h('p',{class:'fx-hint'},body,F.busy?'Este nó ainda vai executar — acompanhe o fluxo.':(D.theme==='n8n'?'Nesta rodada o lead seguiu pelo outro caminho do Classifica. Execute de novo: cada rodada traz um lead diferente.':'Nenhum pedido passou pelo filtro desta rota nesta rodada. Execute de novo para outros pedidos.'));return}
+  h('p',{class:'fx-hint'},body,F.busy?'Este nó ainda vai executar. Acompanhe o fluxo.':(D.theme==='n8n'?'Nesta rodada o lead seguiu pelo outro caminho do Classifica. Execute de novo: cada rodada traz um lead diferente.':'Nenhum pedido passou pelo filtro desta rota nesta rodada. Execute de novo para outros pedidos.'));return}
  const data=F.mode==='i'?io.i:io.o,cnt=data.filter(x=>x!=null).length;
  h('small',{},head,`${cnt} ${D.units[cnt===1?0:1]}${io.ms?' · '+secs(io.ms):''}`);
  if(F.mode==='i'&&(n.t==='trigger')){h('p',{class:'fx-hint'},body,'Gatilho: é ele que inicia o fluxo, então não recebe entrada. Veja a saída.');return}
@@ -374,7 +374,7 @@ function build(D,box){
  const act=h('span',{class:'fx-act','aria-hidden':'true'},bar,D.theme==='make'?'Imediato':'Ativo');h('i',{},act);
  E.state=h('span',{class:'fx-state'},bar,'Pronto');
  E.sv=h('div',{class:'fx-sv'},cv);
- const href=WA+encodeURIComponent(D.cta.msg),aria=D.cta.btn+' — falar com o Richard no WhatsApp (abre em nova aba)',
+ const href=WA+encodeURIComponent(D.cta.msg),aria=D.cta.btn+': falar com o Richard no WhatsApp (abre em nova aba)',
   wa=(o,cls)=>h('a',{class:cls,href,target:'_blank',rel:'noopener noreferrer','aria-label':aria,'data-umami-event':'whatsapp-fluxo','data-umami-event-case':D.key,'data-umami-event-origem':o});
  E.ctaA=wa('no','fx-ctaa');E.ctaA.hidden=true;
  const hv=(k,v)=>{F[k]=v;if(E.cta)E.cta.g.classList.toggle(k==='hov'?'is-hover':'is-focus',v)};

@@ -1,4 +1,4 @@
-# richarddev.com.br — portfólio de Richard Barbosa
+# richarddev.com.br: portfólio de Richard Barbosa
 
 Cópia completa do site publicado na Hostinger (site estático, LiteSpeed + CDN da Hostinger).
 
@@ -7,7 +7,7 @@ Cópia completa do site publicado na Hostinger (site estático, LiteSpeed + CDN 
 | `index.html` | Home (serviços, quem sou, projetos, automações, copy, contato) |
 | `automacoes.html` | Página de Automações (n8n, Make, Python e IA), com quatro fluxos de exemplo animados |
 | `seo.html` | Página de SEO e SEO para IA |
-| `blog.html` | Blog — A Engenharia da Persuasão |
+| `blog.html` | Blog: A Engenharia da Persuasão |
 | `privacidade.html`, `termos.html` | Política de Privacidade (LGPD) e Termos de Uso |
 | `index.md` | Versão em Markdown da home, para agentes de IA (servida também em `/` quando o pedido traz `Accept: text/markdown`) |
 | `llms.txt` | Resumo do site para IAs, com links para as páginas principais |

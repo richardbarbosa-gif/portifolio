@@ -1,4 +1,4 @@
-# Richard Barbosa — Sites, Sistemas e Automações
+# Richard Barbosa: Sites, Sistemas e Automações
 
 > Eu construo, escrevo e automatizo o que dá resultado. Programação, copy e automações: um sistema completo, do zero ao funcionando.
 
@@ -91,4 +91,4 @@ Tem um projeto, uma ideia ou um problema digital para resolver? Escolha o canal:
 
 ---
 
-[Política de Privacidade](https://richarddev.com.br/privacidade.html) · [Termos de Uso](https://richarddev.com.br/termos.html) · © 2026 Richard Barbosa — Serviços Digitais.
+[Política de Privacidade](https://richarddev.com.br/privacidade.html) · [Termos de Uso](https://richarddev.com.br/termos.html) · © 2026 Richard Barbosa · Serviços Digitais.

@@ -1,4 +1,4 @@
-# Richard Barbosa — Serviços Digitais
+# Richard Barbosa · Serviços Digitais
 
 > Desenvolvedor, copywriter e especialista em automações com IA, de Bauru e Jaú (SP), que atende empresas de todo o Brasil. Cria sites, landing pages, sistemas e CRMs sob medida (React, Supabase, PostgreSQL), escreve a copy das páginas e monta automações com n8n, Make e APIs de IA, do zero ao funcionando.
 
@@ -12,7 +12,7 @@ Contato: WhatsApp +55 14 99137-4928 · e-mail richardbarbosa28@gmail.com · Link
 - [Início](https://richarddev.com.br/): a mesma página em HTML, com a galeria de projetos
 - [Automações](https://richarddev.com.br/automacoes.html): automação de processos com n8n, Make, Python e IA (ChatGPT, Claude e Gemini) para atendimento, vendas, financeiro e relatórios, com quatro fluxos de exemplo rodando
 - [SEO e SEO para IA](https://richarddev.com.br/seo.html): SEO técnico, conteúdo e dados estruturados para o site ser encontrado no Google e citado por IAs como ChatGPT e Gemini
-- [Blog — A Engenharia da Persuasão](https://richarddev.com.br/blog.html): textos sobre copywriting, IA, vendas e mercado
+- [Blog: A Engenharia da Persuasão](https://richarddev.com.br/blog.html): textos sobre copywriting, IA, vendas e mercado
 
 ## Serviços
 

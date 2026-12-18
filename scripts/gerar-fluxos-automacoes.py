@@ -317,7 +317,7 @@ def make_svg(pid):
     o = []
     o.append(f'<svg class="flow-svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="{pid}-t" '
              f'xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">')
-    o.append(f'<title id="{pid}-t">Cenário de exemplo no Make: venda aprovada no checkout, roteador e três caminhos — '
+    o.append(f'<title id="{pid}-t">Cenário de exemplo no Make: venda aprovada no checkout, roteador e três caminhos: '
              f'registrar na planilha, enviar o acesso por e-mail e emitir a nota fiscal.</title>')
     o.append(f'<defs><pattern id="{pid}-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.2" fill="{C["dot"]}"/></pattern></defs>')
     o.append(f'<rect width="{W}" height="{H}" fill="url(#{pid}-dots)"/>')
