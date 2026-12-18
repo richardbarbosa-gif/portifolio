@@ -10,6 +10,7 @@ Contato: WhatsApp +55 14 99137-4928 · e-mail richardbarbosa28@gmail.com · Link
 
 - [Início (versão em Markdown)](https://richarddev.com.br/index.md): serviços, quem é o Richard, projetos, automações, copy e contato, em texto limpo
 - [Início](https://richarddev.com.br/): a mesma página em HTML, com a galeria de projetos
+- [Automações](https://richarddev.com.br/automacoes.html): automação de processos com n8n, Make, Python e IA (ChatGPT, Claude e Gemini) para atendimento, vendas, financeiro e relatórios, com quatro fluxos de exemplo rodando
 - [SEO e SEO para IA](https://richarddev.com.br/seo.html): SEO técnico, conteúdo e dados estruturados para o site ser encontrado no Google e citado por IAs como ChatGPT e Gemini
 - [Blog — A Engenharia da Persuasão](https://richarddev.com.br/blog.html): textos sobre copywriting, IA, vendas e mercado
 
@@ -19,7 +20,7 @@ Contato: WhatsApp +55 14 99137-4928 · e-mail richardbarbosa28@gmail.com · Link
 - [Copywriting](https://richarddev.com.br/index.md): headlines, páginas de vendas, e-mails e artigos com foco em conversão
 - [Vendas](https://richarddev.com.br/index.md): funis, páginas de vendas e estratégia de conversão com dados reais
 - [Marketing e SEO](https://richarddev.com.br/seo.html): SEO, conteúdo orgânico e estratégia de canal sem depender de anúncios
-- [Automações](https://richarddev.com.br/index.md): fluxos em n8n e Make que capturam o lead, qualificam com IA e entregam no CRM e no WhatsApp
+- [Automações](https://richarddev.com.br/automacoes.html): fluxos em n8n, Make e Python que capturam o lead, qualificam com IA e entregam no CRM e no WhatsApp
 
 ## Contato e confiança
 

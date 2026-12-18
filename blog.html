@@ -272,7 +272,7 @@ nav a, nav ul{position:relative;z-index:101}
   .blog-hero h1 .accent{animation:none}
 }
 
-/* RESPONSIVE — só 2 links na nav: mantém visíveis no mobile em vez de esconder */
+/* RESPONSIVE — links visíveis até 560 px; abaixo disso, menu sanduíche (4 links não cabem ao lado do logo) */
 @media(max-width:768px){
   .blog-grid{grid-template-columns:1fr;padding:2rem 1.2rem 4rem}
   nav{padding:.9rem 1.2rem}
@@ -283,7 +283,18 @@ nav a, nav ul{position:relative;z-index:101}
   .mb-hero .track-v{display:none} /* no celular as verticais passariam atrás do texto */
 }
 @media(max-width:480px){.blog-hero h1{font-size:1.8rem}}
-@media(max-width:400px){.nav-links{gap:.95rem}} /* 3 links no menu: folga entre o logo e o 1º link em telas de 360 px */
+/* Menu sanduíche (o mesmo da home e do SEO) só onde os 4 links não cabem ao lado do logo */
+.nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .3s}
+nav.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.nav-open .nav-toggle span:nth-child(2){opacity:0}
+nav.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:560px){
+  .nav-toggle{display:flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,8,10,.97);border-bottom:1px solid var(--border);padding:.5rem 0 1rem}
+  nav.nav-open .nav-links{display:flex}
+  .nav-links a{display:block;padding:.9rem 1.5rem;font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -294,8 +305,10 @@ nav a, nav ul{position:relative;z-index:101}
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="blog.html" class="active" aria-current="page">Blog</a></li>
+    <li><a href="automacoes.html">Automações</a></li>
     <li><a href="seo.html">SEO &amp; IA</a></li>
   </ul>
+  <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleNav(this)"><span></span><span></span><span></span></button>
 </nav>
 
 <main>
@@ -777,6 +790,17 @@ nav a, nav ul{position:relative;z-index:101}
 <footer>© 2026 Richard Barbosa — Serviços Digitais. Todos os direitos reservados.<br><a href="privacidade.html" rel="privacy-policy" class="footer-legal">Política de Privacidade</a> · <a href="termos.html" rel="terms-of-service" class="footer-legal">Termos de Uso</a></footer>
 
 <script>
+// Menu sanduíche (celular)
+function toggleNav(btn){
+  const nav=btn.closest('nav'),open=nav.classList.toggle('nav-open');
+  btn.setAttribute('aria-expanded',open);
+  btn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  const nav=a.closest('nav'),b=nav.querySelector('.nav-toggle');
+  nav.classList.remove('nav-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menu');
+}));
+document.addEventListener('keydown',e=>{const nav=document.querySelector('nav.nav-open');if(e.key==='Escape'&&nav)toggleNav(nav.querySelector('.nav-toggle'))});
 let lastFocusedCard=null;
 function openModal(id){
   lastFocusedCard=document.activeElement;

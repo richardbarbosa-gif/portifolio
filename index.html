@@ -869,6 +869,8 @@ html.lb-lock{overflow:hidden;scrollbar-gutter:stable}
 .auto-visual{padding:2.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);position:relative;overflow:hidden}
 .auto-visual::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--purple),var(--blue))}
 .flow-diagram{display:flex;flex-direction:column;gap:1rem}
+.auto-visual-link{position:absolute;inset:0;z-index:2;border-radius:inherit}/* o desenho inteiro leva à página de automações, sem mudar o visual */
+.auto-visual-link:focus-visible{outline:2px solid var(--green);outline-offset:-4px}
 .flow-node{display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;transition:all .3s}
 .flow-node:hover{border-color:rgba(0,255,102,.2)}
 .flow-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -1086,7 +1088,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
   <ul class="nav-links">
     <li><a href="#sobre">Quem sou</a></li>
     <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#automacoes">Automações</a></li>
+    <li><a href="automacoes.html" data-umami-event="abrir-automacoes" data-umami-event-origem="menu">Automações</a></li>
     <li><a href="blog.html">Copy</a></li>
     <li><a href="seo.html">SEO &amp; IA</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -1988,7 +1990,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 <section id="automacoes" class="auto-section" aria-labelledby="titulo-automacoes">
   <div class="section-header reveal"><div class="section-tag">// Automações</div><h2 class="section-title" id="titulo-automacoes">Menos trabalho manual.<br>Mais resultado automático.</h2></div>
   <div class="auto-grid">
-    <div class="auto-visual reveal"><div class="flow-diagram">
+    <div class="auto-visual reveal"><a class="auto-visual-link" href="automacoes.html" aria-label="Ver as automações rodando: n8n, Make, Python e IA" data-umami-event="abrir-automacoes" data-umami-event-origem="fluxo-home"></a><div class="flow-diagram">
 
       <div class="flow-node animated-node"><div class="flow-icon trigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div><div class="flow-label">Trigger</div><div class="flow-sub">Novo lead no formulário</div></div></div>
       <div class="flow-arrow animated-arrow">↓</div>
@@ -2021,6 +2023,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
         <a href="https://wa.me/5514991374928?text=Oi%20Richard,%20quero%20falar%20sobre%20automa%C3%A7%C3%B5es" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" data-umami-event="whatsapp-automacoes" style="font-size:.82rem;padding:.75rem 1.8rem;">
           <svg style="width:18px;height:18px;fill:currentColor" aria-hidden="true"><use href="#whatsapp-icon"/></svg> Discutir uma Automação
         </a>
+        <a href="automacoes.html" class="btn-ghost" data-umami-event="abrir-automacoes" data-umami-event-origem="secao-home" style="font-size:.82rem;padding:.75rem 1.8rem;">Ver n8n, Make, Python e IA rodando →</a>
       </div>
 
     </div>
@@ -2054,7 +2057,7 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 </main>
 
 <footer>
-  <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="blog.html">Blog</a><a href="seo.html">SEO &amp; IA</a><a href="privacidade.html" rel="privacy-policy">Política de Privacidade</a><a href="termos.html" rel="terms-of-service">Termos de Uso</a></nav>
+  <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="automacoes.html">Automações</a><a href="blog.html">Blog</a><a href="seo.html">SEO &amp; IA</a><a href="privacidade.html" rel="privacy-policy">Política de Privacidade</a><a href="termos.html" rel="terms-of-service">Termos de Uso</a></nav>
   <p class="footer-copy"><span>© 2026 Richard Barbosa — Serviços Digitais.</span> <span>Todos os direitos reservados.</span></p>
 </footer>
 <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pelo%20seu%20portf%C3%B3lio" target="_blank" rel="noopener noreferrer" class="whatsapp-float" data-umami-event="whatsapp-flutuante" aria-label="Falar com Richard Barbosa no WhatsApp"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg></a>
