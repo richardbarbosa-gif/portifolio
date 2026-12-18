@@ -1,0 +1,33 @@
+# Richard Barbosa — Serviços Digitais
+
+> Desenvolvedor, copywriter e especialista em automações com IA, de Bauru e Jaú (SP), que atende empresas de todo o Brasil. Cria sites, landing pages, sistemas e CRMs sob medida (React, Supabase, PostgreSQL), escreve a copy das páginas e monta automações com n8n, Make e APIs de IA, do zero ao funcionando.
+
+Atendimento remoto para todo o Brasil (reunião por vídeo, entregas por etapas, suporte direto no WhatsApp) e presencial na região de Bauru e Jaú, interior de São Paulo. O mesmo profissional faz o código, o texto e a automação: o foco é o ponto onde a maioria dos projetos digitais quebra, a fronteira entre essas disciplinas.
+
+Contato: WhatsApp +55 14 99137-4928 · e-mail richardbarbosa28@gmail.com · LinkedIn https://www.linkedin.com/in/richardbarbosa28/
+
+## Páginas principais
+
+- [Início (versão em Markdown)](https://richarddev.com.br/index.md): serviços, quem é o Richard, projetos, automações, copy e contato, em texto limpo
+- [Início](https://richarddev.com.br/): a mesma página em HTML, com a galeria de projetos
+- [SEO e SEO para IA](https://richarddev.com.br/seo.html): SEO técnico, conteúdo e dados estruturados para o site ser encontrado no Google e citado por IAs como ChatGPT e Gemini
+- [Blog — A Engenharia da Persuasão](https://richarddev.com.br/blog.html): textos sobre copywriting, IA, vendas e mercado
+
+## Serviços
+
+- [Programação](https://richarddev.com.br/index.md): sites, sistemas e SaaS do zero com React, Supabase e código próprio, sem template
+- [Copywriting](https://richarddev.com.br/index.md): headlines, páginas de vendas, e-mails e artigos com foco em conversão
+- [Vendas](https://richarddev.com.br/index.md): funis, páginas de vendas e estratégia de conversão com dados reais
+- [Marketing e SEO](https://richarddev.com.br/seo.html): SEO, conteúdo orgânico e estratégia de canal sem depender de anúncios
+- [Automações](https://richarddev.com.br/index.md): fluxos em n8n e Make que capturam o lead, qualificam com IA e entregam no CRM e no WhatsApp
+
+## Contato e confiança
+
+- [Contato](https://richarddev.com.br/#contato): WhatsApp, e-mail, LinkedIn e perfil com depoimentos
+- [Depoimentos de clientes (O Novo Mercado)](https://omercadodetrabalho.com/profissionais/richard): avaliações de quem já contratou
+- [Política de Privacidade](https://richarddev.com.br/privacidade.html): quais dados o site trata e por quê (LGPD)
+- [Termos de Uso](https://richarddev.com.br/termos.html): regras de uso do site e do seu conteúdo
+
+## Optional
+
+- [Sitemap](https://richarddev.com.br/sitemap.xml): lista de páginas do site

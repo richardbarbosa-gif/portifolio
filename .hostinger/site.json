@@ -2,6 +2,7 @@
   "domain": "richarddev.com.br",
   "username": "u203058587",
   "type": "static",
-  "deploy": "Enviar só os arquivos alterados (upload individual). NÃO usar deploy de pacote/Git: paginas/, fotos/, blog/, otimizadas/ e o google3c546aa75b0dad1e.html existem só no servidor e seriam apagados.",
-  "imagens": "Originais ficam em paginas/, fotos/ e blog/ (intocados). As versões leves usadas pelo site ficam em otimizadas/, geradas por scripts/otimizar-imagens.py. Print novo sem versão leve continua funcionando (cai no original via data-orig), só fica mais pesado até ser otimizado."
+  "deploy": "Enviar só os arquivos alterados. Desde 2026-12-18 o repositório é a cópia completa do site publicado (inclui paginas/, fotos/, blog/, sistemas/, otimizadas/ e o google3c546aa75b0dad1e.html). Mesmo assim, não usar deploy de pacote/Git que apague a pasta: o .htaccess e o arquivo de verificação do Google precisam continuar no servidor. Antes de publicar, guardar cópia em ~/backups/ (fora do public_html) e limpar o cache (hosting_cache_clear) depois.",
+  "imagens": "Originais ficam em paginas/, fotos/ e blog/ (intocados). As versões leves usadas pelo site ficam em otimizadas/, geradas por scripts/otimizar-imagens.py. Print novo sem versão leve continua funcionando (cai no original via data-orig), só fica mais pesado até ser otimizado.",
+  "ia": "Prontidão para agentes: llms.txt, index.md (versão Markdown da home, servida a quem pede Accept: text/markdown via .htaccess), cabeçalho Link, Content-Signal no robots.txt e schema Organization. Ao mudar o conteúdo da home, atualizar index.md e llms.txt juntos. O .htaccess foi testado no LiteSpeed da Hostinger: aspas simples no Header Link e charset do .txt via Header set Content-Type."
 }

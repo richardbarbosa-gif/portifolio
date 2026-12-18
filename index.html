@@ -11,6 +11,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://richarddev.com.br/">
+<link rel="alternate" type="text/markdown" href="https://richarddev.com.br/index.md" title="Versão em Markdown para IAs">
 <!-- Ajuste o domínio do canonical/OG se publicar em outro endereço -->
 
 <!-- Open Graph (WhatsApp / redes) -->
@@ -81,12 +82,25 @@
       "address": { "@type": "PostalAddress", "addressRegion": "SP", "addressCountry": "BR" }
     },
     {
-      "@type": "ProfessionalService",
+      "@type": ["ProfessionalService", "Organization"],
       "@id": "https://richarddev.com.br/#servicos",
       "name": "Richard Barbosa — Serviços Digitais",
+      "description": "Desenvolvimento de sites, sistemas e CRMs sob medida, copywriting, SEO e automações com n8n, Make e IA, de Bauru e Jaú (SP) para empresas de todo o Brasil.",
       "url": "https://richarddev.com.br/",
+      "logo": "https://richarddev.com.br/otimizadas/fotos/logo-800.jpg",
       "image": "https://richarddev.com.br/fotos/capa.png",
+      "email": "richardbarbosa28@gmail.com",
       "telephone": "+55-14-99137-4928",
+      "sameAs": ["https://www.linkedin.com/in/richardbarbosa28/", "https://omercadodetrabalho.com/profissionais/richard"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+55-14-99137-4928",
+        "email": "richardbarbosa28@gmail.com",
+        "url": "https://wa.me/5514991374928",
+        "areaServed": "BR",
+        "availableLanguage": "pt-BR"
+      },
       "priceRange": "$$",
       "areaServed": [
         { "@type": "City", "name": "Bauru" },
@@ -965,7 +979,10 @@ html.lb-lock{overflow:hidden;scrollbar-gutter:stable}
 
 footer{padding:2rem 2rem calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);letter-spacing:.05em}
 .footer-copy{margin:0;line-height:1.8}.footer-copy span{white-space:nowrap}
-@media(max-width:768px){footer{padding:2.2rem 1.25rem calc(6.2rem + env(safe-area-inset-bottom,0px))}.footer-copy span{display:block;white-space:normal}}
+footer nav{position:static;z-index:auto;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;transition:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:1.1rem}
+footer nav a{color:var(--text-dim);text-decoration:none;padding:.35rem 0}
+@media(hover:hover) and (pointer:fine){footer nav a:hover{color:var(--green)}}
+@media(max-width:768px){footer{padding:2.2rem 1.25rem calc(6.2rem + env(safe-area-inset-bottom,0px))}.footer-copy span{display:block;white-space:normal}footer nav{padding:0;gap:.55rem;margin-bottom:1.5rem}footer nav a{padding:.55rem .95rem;border:1px solid var(--border);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}}
 .whatsapp-float{position:fixed;bottom:2rem;right:2rem;z-index:99;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s;text-decoration:none}
 .whatsapp-float:hover{transform:scale(1.08);box-shadow:0 6px 30px rgba(37,211,102,.5)}.whatsapp-float svg{width:30px;height:30px;fill:#fff}
 
@@ -2036,7 +2053,10 @@ html.lite .data-pulse::after{box-shadow:0 0 6px 2px currentColor}
 
 </main>
 
-<footer><p class="footer-copy"><span>© 2026 Richard Barbosa — Serviços Digitais.</span> <span>Todos os direitos reservados.</span></p></footer>
+<footer>
+  <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="blog.html">Blog</a><a href="seo.html">SEO &amp; IA</a><a href="privacidade.html" rel="privacy-policy">Política de Privacidade</a><a href="termos.html" rel="terms-of-service">Termos de Uso</a></nav>
+  <p class="footer-copy"><span>© 2026 Richard Barbosa — Serviços Digitais.</span> <span>Todos os direitos reservados.</span></p>
+</footer>
 <a href="https://wa.me/5514991374928?text=Oi%20Richard%2C%20vim%20pelo%20seu%20portf%C3%B3lio" target="_blank" rel="noopener noreferrer" class="whatsapp-float" data-umami-event="whatsapp-flutuante" aria-label="Falar com Richard Barbosa no WhatsApp"><svg aria-hidden="true"><use href="#whatsapp-icon"/></svg></a>
 
 <!-- ==========================================

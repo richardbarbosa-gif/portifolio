@@ -1,0 +1,26 @@
+# richarddev.com.br (LiteSpeed / Hostinger)
+# Prontidão para agentes de IA: llms.txt, versão Markdown da home e cabeçalho Link.
+# Testado no servidor real (pasta de teste) antes de publicar na raiz.
+
+# Markdown com acentuação correta
+AddType "text/markdown; charset=utf-8" .md
+
+# Negociação de conteúdo: só quem pede Markdown (agentes de IA) recebe index.md na home.
+# Navegadores nunca mandam "Accept: text/markdown", então visitantes continuam recebendo o HTML.
+RewriteEngine On
+RewriteBase /
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(index\.html)?$ index.md [L]
+
+<IfModule mod_headers.c>
+  # llms.txt e robots.txt com acentuação correta (AddType/AddCharset não valem para .txt neste servidor)
+  <FilesMatch "^(llms|robots)\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "^index\.(html|md)$">
+    # Vary: Accept impede que um cache entregue o Markdown para quem pediu HTML (e vice-versa)
+    Header merge Vary Accept
+    # Aspas simples por fora: o LiteSpeed não remove barras de \" e o cabeçalho sairia inválido
+    Header set Link '<https://richarddev.com.br/llms.txt>; rel="describedby"; type="text/plain", <https://richarddev.com.br/index.md>; rel="alternate"; type="text/markdown"'
+  </FilesMatch>
+</IfModule>

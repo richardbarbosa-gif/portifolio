@@ -1,4 +1,7 @@
+# Content Signals (https://contentsignals.org): o que robôs podem fazer com o conteúdo deste site.
+# search = aparecer em buscadores · ai-input = ser usado/citado em respostas de IA · ai-train = treinar modelos de IA
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://richarddev.com.br/sitemap.xml
