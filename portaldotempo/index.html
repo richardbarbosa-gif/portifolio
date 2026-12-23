@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal do Tempo</title>
+<meta name="claude:search" content="Portal de notícias retrô com a edição de 18 de julho de 1994, o dia seguinte ao tetracampeonato do Brasil nos Estados Unidos: manchete com a torcida nas ruas, placar e pênaltis da final, campanha da seleção, Plano Real, Fórmula 1, eleição, cultura, TV de tubo em 3D com plantão animado, classificados e arquivo de outras edições dos anos 90. Parece um portal de notícias com fotos em retícula de jornal impresso.">
+<meta name="description" content="Edição de 18 de julho de 1994: é tetra. Placar da final, pênaltis, campanha da seleção, Plano Real, eleição e cultura dos anos 90, num portal de notícias retrô.">
+<meta name="theme-color" content="#C8201A">
+<meta property="og:title" content="Portal do Tempo · Edição de 18 de julho de 1994">
+<meta property="og:description" content="É tetra! O noticiário do dia seguinte à final da Copa de 1994, num portal de notícias retrô.">
+<meta property="og:image" content="https://richarddev.com.br/portaldotempo/img/torcida.webp">
+<link rel="canonical" href="https://richarddev.com.br/portaldotempo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Portal do Tempo","description":"Portal de retrospectiva dos anos 90: notícias, objetos e memória da década."}
+</script>
+<style>
+/* Portal do Tempo v3: edição de 18 de julho de 1994.
+   Papel de jornal, tinta preta, vermelho de manchete e o verde e amarelo
+   reservado para a Copa. O escuro aparece só na faixa da TV. */
+:root{
+  color-scheme:light;
+  --papel:#FBFAF7; --papel2:#EFECE5; --tinta:#111; --tinta2:#4A4740; --fio:#D6D1C6;
+  --vermelho:#C8201A; --vermelho2:#9B140F; --azul:#0D1B3D; --azul2:#16285A;
+  --amarelo:#F5C400; --verde:#0B7A3B;
+  --tit:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --rot:"Big Shoulders Text","Arial Narrow",sans-serif;
+  --txt:"Source Serif 4",Georgia,serif;
+  --w:1240px;
+}
+:root[data-theme=dark]{color-scheme:dark;--papel:#16140F;--papel2:#221F18;--tinta:#F2EEE6;--tinta2:#B9B2A4;--fio:#3A352B}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--papel:#16140F;--papel2:#221F18;--tinta:#F2EEE6;--tinta2:#B9B2A4;--fio:#3A352B}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--txt);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--tit);font-weight:900;line-height:1.02;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{width:min(var(--w),100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ed{font-family:var(--rot);font-weight:700;font-size:15px;color:var(--vermelho);display:inline-block}
+.ed--copa{color:var(--verde)}
+:root[data-theme=dark] .ed--copa{color:#4CC97A}
+.cred{font-family:var(--rot);font-size:13px;color:var(--tinta2);margin-top:6px}
+.nota{font-size:13px;color:var(--tinta2);font-style:italic}
+
+/* ---------- Barra de serviço + plantão ---------- */
+.util{background:#111;color:#E9E5DC;font-family:var(--rot);font-size:15px}
+.util .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0}
+.util span{white-space:nowrap}
+.plantao{background:var(--vermelho);color:#fff;display:flex;align-items:stretch;overflow:hidden;font-family:var(--rot);font-size:16px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.25)}
+.plantao__rot{flex:none;display:flex;align-items:center;gap:10px;background:var(--vermelho2);padding:0 20px;font-weight:700;font-size:15px;letter-spacing:.02em;position:relative;z-index:2;box-shadow:12px 0 16px -6px var(--vermelho)}
+.plantao__rot i{width:9px;height:9px;border-radius:50%;background:#fff;animation:pisca 1.2s steps(1) infinite}
+@keyframes pisca{50%{opacity:.2}}
+.plantao__vis{flex:1;overflow:hidden;padding:11px 0}
+.trilho{display:flex;width:max-content;animation:corre 90s linear infinite}
+.plantao:hover .trilho,.plantao:focus-within .trilho{animation-play-state:paused}
+.trilho span{display:inline-flex;align-items:center;gap:10px;padding:0 28px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.35)}
+.trilho time{font-weight:700;color:var(--amarelo)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ---------- Cabeçalho ---------- */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;padding:20px 0 14px;border-bottom:4px double var(--tinta)}
+.mast__esq,.mast__dir{font-family:var(--rot);font-size:15px;color:var(--tinta2);line-height:1.35}
+.mast__dir{text-align:right}
+.mast__dir b,.mast__esq b{color:var(--tinta);font-weight:700}
+.mast h1{font-size:clamp(46px,9vw,112px);letter-spacing:-.02em;line-height:.88;text-align:center}
+.mast h1 span{color:var(--vermelho)}
+.nav{position:sticky;top:0;z-index:30;background:var(--papel);border-bottom:1px solid var(--tinta)}
+.nav .w{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;font-family:var(--rot);font-weight:700;font-size:16px;text-decoration:none;padding:12px 12px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--vermelho);color:var(--vermelho)}
+.nav a.copa{color:var(--verde)}
+:root[data-theme=dark] .nav a.copa{color:#4CC97A}
+
+/* ---------- Manchete ---------- */
+.capa{position:relative;color:#fff;background:#120e09;overflow:hidden}
+.capa__foto{position:absolute;inset:0;perspective:1200px}
+.capa__foto img{width:108%;max-width:none;height:112%;object-fit:cover;margin:-4% 0 0 -4%;will-change:transform}
+.capa__foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,5,.92) 0%,rgba(10,8,5,.7) 38%,rgba(10,8,5,.1) 75%),linear-gradient(0deg,rgba(10,8,5,.85),transparent 45%)}
+.capa__vhs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.7}
+.capa .w{position:relative;z-index:2;min-height:min(78vh,700px);display:flex;flex-direction:column;justify-content:flex-end;padding:56px 0 40px}
+.capa__selo{display:inline-flex;align-items:center;gap:10px;background:var(--amarelo);color:#111;font-family:var(--rot);font-weight:700;font-size:16px;padding:6px 12px;width:max-content}
+.capa__selo i{width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.capa h2{font-size:clamp(76px,15vw,200px);line-height:.84;margin:14px 0 10px;color:var(--amarelo);text-shadow:4px 0 0 rgba(11,122,59,.65),-3px 0 0 rgba(200,32,26,.45)}
+.capa h3{font-size:clamp(26px,3.2vw,42px);max-width:22ch;margin-bottom:12px}
+.capa p{max-width:58ch;color:#E8E2D6;font-size:18px}
+.capa__tc{position:absolute;right:16px;top:16px;z-index:3;font-family:var(--rot);font-weight:700;font-size:18px;color:#fff;text-shadow:0 0 8px #000}
+.capa .cred{color:#B8B0A0}
+
+/* ---------- Placar ---------- */
+.placar{background:var(--verde);color:#fff}
+.placar .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0}
+.placar__jogo{display:flex;align-items:center;gap:18px;font-family:var(--tit);font-weight:900}
+.placar__time{font-size:30px}
+.placar__gol{font-size:56px;line-height:1;background:#111;padding:4px 14px;color:var(--amarelo)}
+.placar__info{font-family:var(--rot);font-size:16px;line-height:1.4}
+.placar__info b{font-size:20px}
+.pen{display:flex;gap:6px;flex-wrap:wrap}
+.pen div{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--rot);font-size:13px}
+.pen i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.pen .g{background:var(--amarelo);color:#111}
+.pen .x{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff}
+
+/* ---------- Destaques ---------- */
+.dest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:36px 0;border-bottom:1px solid var(--fio)}
+.card{display:flex;flex-direction:column;gap:8px}
+.card figure{margin:0;overflow:hidden;border:1px solid var(--tinta);aspect-ratio:4/3;background:var(--papel2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.card:hover img{transform:scale(1.05)}
+.card h3{font-size:26px}
+.card p{font-size:16px;color:var(--tinta2)}
+
+/* ---------- Grade principal (texto + lateral) ---------- */
+.grade{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;padding:40px 0;border-bottom:1px solid var(--fio)}
+.materia h2{font-size:clamp(34px,4.2vw,54px);margin:6px 0 12px}
+.materia .linha{font-size:20px;color:var(--tinta2);margin-bottom:18px}
+.materia figure{margin:0 0 18px}
+.materia figure img{border:1px solid var(--tinta);width:100%;aspect-ratio:16/10;object-fit:cover}
+.corpo{columns:2 260px;column-gap:28px;column-rule:1px solid var(--fio)}
+.corpo p{margin-bottom:12px;font-size:17px}
+.corpo p:first-child::first-letter{font-family:var(--tit);font-weight:900;font-size:68px;float:left;line-height:.8;padding:6px 8px 0 0;color:var(--vermelho)}
+.lateral{display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--fio);padding-left:28px}
+.box{background:var(--papel2);padding:18px}
+.box h4{font-size:24px;margin-bottom:10px}
+.camp{display:grid;gap:6px}
+.camp div{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px solid var(--fio)}
+.camp div:last-child{border:0}
+.camp small{font-family:var(--rot);color:var(--tinta2);font-size:13px}
+.camp b{font-family:var(--tit);font-weight:900;font-size:20px}
+.camp .f b{color:var(--verde)}
+:root[data-theme=dark] .camp .f b{color:#4CC97A}
+.lidas ol{margin:0;padding-left:22px;font-size:16px}
+.lidas li{padding:7px 0;border-bottom:1px solid var(--fio)}
+.lidas li:last-child{border:0}
+.lidas li::marker{font-family:var(--tit);font-weight:900;color:var(--vermelho)}
+.mini{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start}
+.mini img{border:1px solid var(--tinta);aspect-ratio:4/3;object-fit:cover}
+.mini h3{font-size:20px;margin-top:2px}
+
+/* ---------- Economia ---------- */
+.eco{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;padding:40px 0;border-bottom:1px solid var(--fio);align-items:center}
+.eco h2{font-size:clamp(32px,4vw,50px);margin:6px 0 12px}
+.eco .linha{font-size:19px;color:var(--tinta2)}
+.cambio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--tinta);border:1px solid var(--tinta);margin-top:22px}
+.cambio div{background:var(--papel);padding:14px}
+.cambio b{display:block;font-family:var(--tit);font-weight:900;font-size:34px;line-height:1}
+.cambio span{font-family:var(--rot);font-size:14px;color:var(--tinta2)}
+.eco__fotos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.eco__fotos img{border:1px solid var(--tinta);aspect-ratio:3/4;object-fit:cover;width:100%}
+.eco__fotos figure{margin:0}
+.eco__fotos figure:last-child{margin-top:40px}
+
+/* ---------- TV Portal ---------- */
+.tvp{background:radial-gradient(90% 120% at 70% 30%,var(--azul2),var(--azul) 60%,#050a18);color:#EEF2FF;padding:56px 0;position:relative;overflow:hidden}
+.tvp .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.tvp .ed{color:var(--amarelo)}
+.tvp h2{font-size:clamp(36px,4.6vw,58px);margin:8px 0 14px}
+.tvp p{color:#C6CCE6;max-width:52ch}
+.canais{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.canais button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:var(--rot);font-weight:700;font-size:16px;padding:10px 14px;min-height:44px;border-radius:2px}
+.canais button[aria-pressed=true]{background:var(--amarelo);color:#111;border-color:var(--amarelo)}
+.palco{position:relative;aspect-ratio:4/3.2;touch-action:pan-y}
+.palco canvas.gl{position:absolute;inset:0;width:100%;height:100%}
+.tv2d{position:absolute;inset:6% 8%;background:linear-gradient(160deg,#4b4033,#1e1912);border-radius:22px;padding:5%;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.tv2d canvas{width:100%;height:auto;aspect-ratio:4/3;border-radius:18px/12px;display:block;background:#000}
+.palco.gl-ok .tv2d{display:none}
+.dica{font-family:var(--rot);font-size:15px;color:#9AA6D6;margin-top:10px}
+
+/* ---------- Seções ---------- */
+.sec{padding:44px 0;border-bottom:1px solid var(--fio)}
+.sec__cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:4px solid var(--tinta);padding-top:10px;margin-bottom:24px;flex-wrap:wrap}
+.sec__cab h2{font-size:clamp(30px,3.8vw,46px)}
+.sec__cab p{color:var(--tinta2);font-size:16px}
+.edit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px}
+.edit .card{grid-column:span 2}
+.edit .card--g{grid-column:span 3}
+.edit .card--g h3{font-size:34px}
+
+/* ---------- Galeria ---------- */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(360px,80%);scroll-snap-align:start;margin:0}
+.gal img{border:1px solid var(--tinta);aspect-ratio:4/3;object-fit:cover;width:100%}
+.gal figcaption{font-size:15px;margin-top:6px}
+.ctl{display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border:1px solid var(--tinta);background:var(--papel);font-size:20px;border-radius:2px}
+.ctl button:hover{background:var(--tinta);color:var(--papel)}
+
+/* ---------- Arquivo ---------- */
+.lt{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.ano{scroll-snap-align:start;flex:0 0 min(290px,82%);border-top:6px solid var(--vermelho);background:var(--papel2);padding:18px 18px 22px}
+.ano--hoje{border-color:var(--verde)}
+.ano b{font-family:var(--tit);font-weight:900;font-size:54px;line-height:1;display:block}
+.ano h3{font-size:23px;margin:8px 0 6px}
+.ano p{font-size:15px;color:var(--tinta2)}
+
+/* ---------- Classificados ---------- */
+.class{columns:3 260px;column-gap:28px;column-rule:1px solid var(--fio)}
+.anuncio{break-inside:avoid;margin-bottom:22px;padding-bottom:18px;border-bottom:1px dashed var(--fio)}
+.anuncio h3{font-size:24px;margin-bottom:4px}
+.anuncio p{font-size:15px;color:var(--tinta2)}
+.anuncio .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.anuncio strong{font-family:var(--tit);font-weight:900;font-size:26px;color:var(--vermelho)}
+.anuncio button{background:var(--tinta);color:var(--papel);border:0;font-family:var(--rot);font-weight:700;font-size:15px;padding:10px 14px;min-height:44px;border-radius:2px}
+.anuncio button:hover{background:var(--vermelho);color:#fff}
+.anuncio button:disabled{background:var(--verde);color:#fff}
+
+/* ---------- Assinatura ---------- */
+.assina{background:var(--vermelho);color:#fff;padding:52px 0}
+.assina .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.assina h2{font-size:clamp(34px,4.8vw,58px)}
+.assina p{font-size:18px;margin-top:10px;max-width:48ch}
+.form{display:flex;gap:8px;flex-wrap:wrap}
+.form input{flex:1 1 220px;font:16px var(--txt);padding:14px;border:2px solid #fff;background:#fff;color:#111;border-radius:2px;min-height:48px}
+.form button{background:#111;color:#fff;border:0;font-family:var(--rot);font-weight:700;font-size:17px;padding:0 22px;min-height:48px;border-radius:2px}
+.ok{font-family:var(--rot);font-weight:700;font-size:17px;margin-top:10px;min-height:1.6em}
+
+/* ---------- Rodapé de jornal ---------- */
+.rod{background:#111;color:#CFC9BD;padding:44px 0 28px;font-size:15px}
+.rod__topo{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #333;padding-bottom:20px;margin-bottom:26px}
+.rod__marca{font-family:var(--tit);font-weight:900;font-size:44px;color:#fff;line-height:1}
+.rod__marca span{color:var(--vermelho)}
+.rod__ed{font-family:var(--rot);font-size:15px;text-align:right}
+.rod__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.rod h4{font-family:var(--rot);font-weight:700;font-size:15px;color:#fff;margin-bottom:10px;letter-spacing:.02em}
+.rod ul{list-style:none;margin:0;padding:0}
+.rod li{padding:4px 0}
+.rod a{text-decoration:none}
+.rod a:hover{color:var(--amarelo);text-decoration:underline}
+.rod__base{border-top:1px solid #333;margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--rot);font-size:14px;color:#8E877A}
+
+a:focus-visible,button:focus-visible,input:focus-visible,.lt:focus-visible,.gal:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.rev{opacity:0;transform:translateY(24px)}
+.sem-mov .rev{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .dest{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade,.eco,.tvp .w,.assina .w{grid-template-columns:minmax(0,1fr)}
+  .lateral{border-left:0;padding-left:0}
+  .edit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edit .card,.edit .card--g{grid-column:span 1}
+  .placar .w{grid-template-columns:minmax(0,1fr)}
+  .rod__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mast{grid-template-columns:minmax(0,1fr)}
+  .mast__esq,.mast__dir{display:none}
+}
+@media (max-width:560px){
+  .dest,.edit{grid-template-columns:minmax(0,1fr)}
+  .rod__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cambio b{font-size:26px}
+  .placar__time{font-size:24px}
+  .placar__gol{font-size:44px}
+  .util .w span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rev{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="w">
+  <span>Segunda-feira, 18 de julho de 1994</span>
+  <span>Edição digital · Ano 5 · Arquivo Portal do Tempo</span>
+</div></div>
+
+<div class="plantao" role="region" aria-label="Plantão de notícias">
+  <div class="plantao__rot"><i aria-hidden="true"></i>Plantão</div>
+  <div class="plantao__vis"><div class="trilho" id="trilho"></div></div>
+</div>
+
+<header class="w mast">
+  <div class="mast__esq"><b>Copa do Mundo 1994</b><br>Brasil é tetracampeão</div>
+  <h1>Portal do <span>Tempo</span></h1>
+  <div class="mast__dir"><b>Real, dia 18</b><br>R$ 1,00 = CR$ 2.750,00</div>
+</header>
+
+<nav class="nav" aria-label="Editorias"><div class="w">
+  <a href="#capa">Capa</a><a class="copa" href="#copa">Copa 94</a><a href="#economia">Economia</a><a href="#tv">TV Portal</a>
+  <a href="#editorias">Brasil e cultura</a><a href="#fotos">Fotos</a><a href="#arquivo">Arquivo</a><a href="#classificados">Classificados</a><a href="#assine">Assine</a>
+</div></nav>
+
+<main>
+<section class="capa" id="capa" aria-labelledby="mTit">
+  <div class="capa__foto" id="capaFoto">
+    <img src="img/torcida.webp" width="1400" height="791" alt="Torcida de verde e amarelo comemora nas ruas à noite, com bandeiras e gente em cima dos carros" fetchpriority="high" id="capaImg">
+    <canvas class="capa__vhs" id="vhs" width="320" height="180" aria-hidden="true"></canvas>
+  </div>
+  <span class="capa__tc" id="tc" aria-hidden="true">PLAY 00:00:00</span>
+  <div class="w">
+    <span class="capa__selo"><i aria-hidden="true"></i>Copa do Mundo · Pasadena, EUA</span>
+    <h2 id="mTit">É tetra!</h2>
+    <h3>Brasil vence a Itália nos pênaltis e volta a ser campeão do mundo depois de 24 anos</h3>
+    <p>Depois de 120 minutos sem gols no Rose Bowl, Taffarel defende a cobrança de Massaro, Roberto Baggio chuta por cima e Dunga ergue a taça. O país sai às ruas e não dorme.</p>
+    <p class="cred">Arte: Portal do Tempo</p>
+  </div>
+</section>
+
+<section class="placar" id="copa" aria-label="Placar da final">
+  <div class="w">
+    <div class="placar__jogo">
+      <span class="placar__time">Brasil</span>
+      <span class="placar__gol">0 × 0</span>
+      <span class="placar__time">Itália</span>
+    </div>
+    <div class="placar__info"><b>Brasil 3 × 2 nos pênaltis</b><br>Final da Copa · 17 de julho de 1994 · Rose Bowl, Pasadena · Técnico: Carlos Alberto Parreira</div>
+    <div class="pen" id="pen" aria-label="Sequência de pênaltis"></div>
+  </div>
+</section>
+
+<section class="w dest" aria-label="Destaques">
+  <article class="card rev"><figure><img src="img/familia.webp" width="800" height="603" alt="Família de camisa amarela pula de braços para cima diante da TV de tubo" loading="lazy"></figure><span class="ed ed--copa">Copa 94</span><h3>Na sala de casa, o pênalti de Baggio vira grito de 150 milhões</h3><p>Rojão, buzina e vizinho batendo panela: a final parou o país num domingo de tarde.</p></article>
+  <article class="card rev"><figure><img src="img/real.webp" width="800" height="603" alt="Mãos contando cédulas novas ao lado de uma caixa registradora antiga" loading="lazy"></figure><span class="ed">Economia</span><h3>Real completa 18 dias e o troco ainda confunde no caixa</h3><p>Desde 1º de julho, cada real vale 2.750 cruzeiros reais. A calculadora virou acessório de bolso.</p></article>
+  <article class="card rev"><figure><img src="img/corrida.webp" width="800" height="603" alt="Carro de Fórmula 1 em alta velocidade com arquibancada ao fundo" loading="lazy"></figure><span class="ed">Esporte</span><h3>Sem Senna, domingo de manhã nunca mais foi igual</h3><p>A morte do tricampeão em Ímola, em 1º de maio, ainda pesa. A seleção dedicou o título a ele.</p></article>
+  <article class="card rev"><figure><img src="img/eleicao.webp" width="800" height="603" alt="Fila de eleitores no pátio de uma escola" loading="lazy"></figure><span class="ed">Política</span><h3>Corrida presidencial esquenta rumo a 3 de outubro</h3><p>O plano econômico vira o centro da campanha. Eleitores vão às urnas de papel em menos de três meses.</p></article>
+</section>
+
+<section class="w grade" aria-label="Reportagem principal">
+  <article class="materia">
+    <span class="ed ed--copa">Copa 94 · Reportagem</span>
+    <h2>Quatro estrelas no peito: como a seleção de Parreira chegou ao tetra</h2>
+    <p class="linha">Defesa firme, Romário eleito o melhor jogador da Copa e uma decisão por pênaltis que ninguém vai esquecer.</p>
+    <figure><img src="img/figurinhas.webp" width="800" height="603" alt="Crianças sentadas na calçada trocando figurinhas do álbum da Copa" loading="lazy"><figcaption class="cred">Álbum completo, só faltava a taça. Arte: Portal do Tempo</figcaption></figure>
+    <div class="corpo">
+      <p>Foram sete jogos, cinco vitórias e dois empates até a taça. A seleção estreou contra a Rússia em 20 de junho, passou pela primeira fase sem perder e enfrentou os donos da casa nas oitavas, no dia 4 de julho, feriado nacional nos Estados Unidos.</p>
+      <p>O jogo mais tenso veio nas quartas: um 3 a 2 contra a Holanda, decidido por uma cobrança de falta de Branco. Na semifinal, outra vez a Suécia, e outra vez Romário, de cabeça, para o 1 a 0.</p>
+      <p>Na final, o calor de Pasadena e o cansaço fizeram de Brasil e Itália dois times cautelosos. O zero a zero durou a prorrogação inteira. Pela primeira vez na história, uma Copa do Mundo seria decidida nos pênaltis.</p>
+      <p>Baresi errou a primeira. Márcio Santos parou em Pagliuca. Depois, Romário, Branco e Dunga converteram, Taffarel pegou a de Massaro e Baggio mandou por cima. Naquele instante, o país inteiro se abraçou.</p>
+    </div>
+  </article>
+  <aside class="lateral" aria-label="Outras notícias">
+    <div class="box">
+      <h4>A campanha do tetra</h4>
+      <div class="camp" id="camp"></div>
+    </div>
+    <div class="box lidas">
+      <h4>Mais lidas</h4>
+      <ol>
+        <li>A sequência completa dos pênaltis da final</li>
+        <li>Como fazer a conta do Real sem errar o troco</li>
+        <li>Onde comprar a camisa da seleção com as quatro estrelas</li>
+        <li>O álbum de figurinhas que esgotou nas bancas</li>
+        <li>A homenagem da seleção a Ayrton Senna</li>
+      </ol>
+    </div>
+    <article class="mini"><img src="img/videogame.webp" width="800" height="603" alt="Adolescente jogando videogame no chão do quarto diante da TV" loading="lazy"><div><span class="ed">Tecnologia</span><h3>Videogame de 16 bits é o presente mais pedido de 1994</h3></div></article>
+    <article class="mini"><img src="img/locadora.webp" width="800" height="603" alt="Prateleiras de fitas VHS numa locadora de bairro" loading="lazy"><div><span class="ed">Cultura</span><h3>Locadora abre domingo de manhã para quem perdeu os lançamentos</h3></div></article>
+  </aside>
+</section>
+
+<section class="w eco" id="economia">
+  <div class="rev">
+    <span class="ed">Economia</span>
+    <h2>O Real chegou. Agora é aprender a contar de novo.</h2>
+    <p class="linha">A nova moeda entrou em circulação em 1º de julho. Em junho, a inflação mensal passou de 45%. Agora o desafio é fazer a etiqueta do supermercado parar de mudar.</p>
+    <div class="cambio">
+      <div><b>R$ 1,00</b><span>vale CR$ 2.750,00</span></div>
+      <div><b>1º/7</b><span>dia da troca de moeda</span></div>
+      <div><b>18</b><span>dias de Real</span></div>
+    </div>
+  </div>
+  <div class="eco__fotos">
+    <figure><img src="img/mercado.webp" width="800" height="603" alt="Funcionário remarca preços nas prateleiras do supermercado" loading="lazy"><figcaption class="cred">Remarcação, pela última vez. Arte: Portal do Tempo</figcaption></figure>
+    <figure><img src="img/telefone.webp" width="800" height="603" alt="Telefone de disco laranja sobre toalha de crochê" loading="lazy"><figcaption class="cred">A conta de telefone já chega em reais. Arte: Portal do Tempo</figcaption></figure>
+  </div>
+</section>
+
+<section class="tvp" id="tv">
+  <div class="w">
+    <div>
+      <span class="ed">TV Portal</span>
+      <h2>Liga a TV. O plantão do tetra está no ar.</h2>
+      <p>Uma TV de tubo em 3D que você gira com o mouse ou com o dedo. Troque de canal: o plantão da Copa, as barras coloridas do fim da programação e a fita de família gravada do jogo.</p>
+      <div class="canais" role="group" aria-label="Canais">
+        <button type="button" data-c="0" aria-pressed="true">Canal 3 · Plantão</button>
+        <button type="button" data-c="1" aria-pressed="false">Canal 5 · Fim da programação</button>
+        <button type="button" data-c="2" aria-pressed="false">Canal 7 · Videocassete</button>
+      </div>
+      <p class="dica">Arraste a TV para girar. O som fica desligado.</p>
+    </div>
+    <div class="palco" id="palco">
+      <canvas class="gl" id="gl" aria-label="Televisão de tubo em 3D exibindo o plantão da Copa" role="img"></canvas>
+      <div class="tv2d" aria-hidden="true"><canvas id="tela2d" width="640" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="editorias">
+  <div class="sec__cab"><h2>Brasil e cultura</h2><p>O que movia a casa, a rua e a sessão de domingo em 1994.</p></div>
+  <div class="edit">
+    <article class="card card--g rev"><figure><img src="img/cinema.webp" width="800" height="603" alt="Fila na porta de um cinema de rua iluminado à noite" loading="lazy"></figure><span class="ed">Cinema</span><h3>Fila dobra o quarteirão no cinema de rua</h3><p>Sala grande, cadeira de veludo e lanterninha. As férias de julho lotam as sessões da tarde.</p></article>
+    <article class="card card--g rev"><figure><img src="img/sala.webp" width="1200" height="678" alt="Sala de estar com abajur aceso e a TV de tubo ligada na estante" loading="lazy"></figure><span class="ed">Comportamento</span><h3>A TV de tubo virou o centro da casa durante a Copa</h3><p>Antena com palha de aço, vizinho convidado e sofá disputado. Ninguém saía da sala nos jogos.</p></article>
+    <article class="card rev"><figure><img src="img/walkman.webp" width="800" height="603" alt="Walkman amarelo com fones laranja e uma fita cassete" loading="lazy"></figure><span class="ed">Tecnologia</span><h3>Walkman à prova d'água vai para a praia nas férias</h3><p>Areia em todo canto e uma fita que nunca rebobinava no lugar certo.</p></article>
+    <article class="card rev"><figure><img src="img/fliperama.webp" width="800" height="603" alt="Crianças jogando num fliperama de madeira num bar à noite" loading="lazy"></figure><span class="ed">Games</span><h3>O fliperama do bar da esquina lota depois da aula</h3><p>Uma ficha, três vidas e uma plateia inteira dando palpite.</p></article>
+    <article class="card rev"><figure><img src="img/vinil.webp" width="800" height="603" alt="Disco de vinil girando num toca-discos" loading="lazy"></figure><span class="ed">Música</span><h3>O CD avança e o vinil começa a ir para o quartinho</h3><p>A estante da sala ganha uma prateleira nova para as caixinhas de acrílico.</p></article>
+  </div>
+</section>
+
+<section class="sec w" id="fotos">
+  <div class="sec__cab"><h2>Fotos do dia</h2><div class="ctl"><button type="button" data-alvo="gal" data-d="-1" aria-label="Foto anterior">‹</button><button type="button" data-alvo="gal" data-d="1" aria-label="Próxima foto">›</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos">
+    <figure><img src="img/torcida.webp" width="1400" height="791" alt="Torcida nas ruas à noite" loading="lazy"><figcaption>Madrugada de festa nas avenidas.</figcaption></figure>
+    <figure><img src="img/familia.webp" width="800" height="603" alt="Família pulando diante da TV" loading="lazy"><figcaption>O último pênalti, visto do sofá.</figcaption></figure>
+    <figure><img src="img/figurinhas.webp" width="800" height="603" alt="Crianças trocando figurinhas na calçada" loading="lazy"><figcaption>Repetida por repetida, na calçada.</figcaption></figure>
+    <figure><img src="img/banca.webp" width="800" height="603" alt="Banca de jornal iluminada ao anoitecer" loading="lazy"><figcaption>A banca esgota a edição extra.</figcaption></figure>
+    <figure><img src="img/real.webp" width="800" height="603" alt="Cédulas novas no caixa" loading="lazy"><figcaption>As cédulas novas no caixa da mercearia.</figcaption></figure>
+    <figure><img src="img/cinema.webp" width="800" height="603" alt="Fila na porta do cinema" loading="lazy"><figcaption>Sessão das oito, casa cheia.</figcaption></figure>
+  </div>
+  <p class="cred">Arte: Portal do Tempo</p>
+</section>
+
+<section class="sec w" id="arquivo">
+  <div class="sec__cab"><h2>Arquivo: outras edições da década</h2><div class="ctl"><button type="button" data-alvo="lt" data-d="-1" aria-label="Ano anterior">‹</button><button type="button" data-alvo="lt" data-d="1" aria-label="Próximo ano">›</button></div></div>
+  <div class="lt" id="lt" tabindex="0" aria-label="Linha do tempo de 1990 a 1999"></div>
+</section>
+
+<section class="sec w" id="classificados">
+  <div class="sec__cab"><h2>Classificados do Tempo</h2><p>Peças originais, revisadas e funcionando. Uma unidade de cada.</p></div>
+  <div class="class" id="class"></div>
+  <p class="nota">Anúncios de exemplo, com preços ilustrativos.</p>
+</section>
+</main>
+
+<section class="assina" id="assine">
+  <div class="w">
+    <div>
+      <h2>Receba a próxima edição na quinta, 20h.</h2>
+      <p>Uma edição de um dia da década, um objeto novo nos classificados e o plantão da semana. Um e-mail por semana.</p>
+    </div>
+    <div>
+      <form class="form" id="form" novalidate>
+        <label class="sr" for="email">Seu e-mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="seu melhor e-mail" required>
+        <button type="submit">Assinar</button>
+      </form>
+      <p class="ok" id="ok" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="rod">
+  <div class="w">
+    <div class="rod__topo">
+      <div class="rod__marca">Portal do <span>Tempo</span></div>
+      <div class="rod__ed">Edição de segunda-feira, 18 de julho de 1994<br>Fechamento: 2h40 · Edição extra da Copa</div>
+    </div>
+    <div class="rod__grid">
+      <div><h4>Editorias</h4><ul><li><a href="#copa">Copa 94</a></li><li><a href="#economia">Economia</a></li><li><a href="#editorias">Brasil</a></li><li><a href="#editorias">Cultura</a></li><li><a href="#editorias">Tecnologia</a></li></ul></div>
+      <div><h4>Seções</h4><ul><li><a href="#tv">TV Portal</a></li><li><a href="#fotos">Fotos do dia</a></li><li><a href="#arquivo">Arquivo</a></li><li><a href="#classificados">Classificados</a></li></ul></div>
+      <div><h4>Redação</h4><ul><li><a href="#assine">Fale com a redação</a></li><li><a href="#assine">Envie sua foto</a></li><li><a href="#assine">Correções</a></li><li><a href="#assine">Princípios editoriais</a></li></ul></div>
+      <div><h4>Assinante</h4><ul><li><a href="#assine">Assine</a></li><li><a href="#assine">Edição de quinta</a></li><li><a href="#classificados">Anuncie nos classificados</a></li></ul></div>
+      <div><h4>Institucional</h4><ul><li><a href="#capa">Quem somos</a></li><li><a href="#capa">Expediente</a></li><li><a href="#capa">Termos de uso</a></li><li><a href="#capa">Privacidade</a></li></ul></div>
+    </div>
+    <div class="rod__base">
+      <span>© 1994–2026 Portal do Tempo. Todos os direitos reservados.</span>
+      <span>Edição nº 1.742 · Fim da edição. Rebobine antes de devolver.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const semMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (semMov) document.documentElement.classList.add("sem-mov");
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Dados da edição ---------- */
+const PLANTAO = [
+  ["2h10","É tetra: Brasil vence a Itália nos pênaltis em Pasadena"],
+  ["2h05","Romário é eleito o melhor jogador da Copa"],
+  ["1h50","Festa atravessa a madrugada nas capitais"],
+  ["1h30","Taffarel defende a cobrança de Massaro"],
+  ["1h15","Seleção dedica o título a Ayrton Senna"],
+  ["0h40","Real completa 18 dias; R$ 1 vale CR$ 2.750"],
+  ["0h20","Campanha presidencial retoma agenda após a Copa"],
+  ["23h55","Delegação prepara a volta ao Brasil"]
+];
+const PEN = [["IT","Baresi",0],["BR","Márcio Santos",0],["IT","Albertini",1],["BR","Romário",1],["IT","Evani",1],["BR","Branco",1],["IT","Massaro",0],["BR","Dunga",1],["IT","Baggio",0]];
+const CAMP = [
+  ["20/6","Brasil 2 × 0 Rússia","1ª fase"],["24/6","Brasil 3 × 0 Camarões","1ª fase"],["28/6","Brasil 1 × 1 Suécia","1ª fase"],
+  ["4/7","Brasil 1 × 0 Estados Unidos","Oitavas"],["9/7","Brasil 3 × 2 Holanda","Quartas"],["13/7","Brasil 1 × 0 Suécia","Semifinal"],
+  ["17/7","Brasil 0 × 0 Itália (3 × 2 pên.)","Final"]
+];
+const ANOS = [
+  [1990,"Plano Collor congela a poupança","Em março de 1990, no dia seguinte à posse, saldos acima de 50 mil cruzados novos ficam bloqueados por 18 meses."],
+  [1991,"Senna é tricampeão de Fórmula 1","Domingo de manhã vira ritual: a família acorda cedo para ver a largada."],
+  [1992,"Eco-92 no Rio e renúncia de Collor","Em junho o mundo discute o clima no Rio. Em dezembro, com o impeachment em curso, o presidente renuncia."],
+  [1993,"Plebiscito mantém a república presidencialista","Em abril os eleitores escolhem entre monarquia e república, parlamentarismo e presidencialismo."],
+  [1994,"É tetra, e o Real chega","Você está nesta edição: o Plano Real em 1º de julho e o título nos Estados Unidos em 17 de julho."],
+  [1995,"Internet comercial chega ao Brasil","Conectar exigia modem, paciência e silêncio: a discagem avisava a casa inteira."],
+  [1996,"Mamonas Assassinas morrem em acidente aéreo","Em 2 de março, o avião da banda cai na Serra da Cantareira, no auge do sucesso."],
+  [1997,"A ovelha Dolly é apresentada ao mundo","O primeiro mamífero clonado de uma célula adulta vira assunto em toda aula de biologia."],
+  [1998,"Brasil perde a final para a França","Em 12 de julho, em Saint-Denis, a França vence por 3 a 0."],
+  [1999,"Real desvaloriza e o mundo teme o bug do milênio","O câmbio muda de regime em janeiro. No fim do ano, empresas correm para corrigir sistemas."]
+];
+const CLASS = [
+  ["TV de tubo 20 polegadas","Tela convexa, botão giratório de canal e entrada AV traseira revisada. Ideal para rever a final.","R$ 890"],
+  ["Videocassete 4 cabeças com 3 fitas","Cabeçote limpo, controle original e fitas gravadas da TV aberta, com intervalo comercial.","R$ 640"],
+  ["Walkman amarelo à prova d'água","Auto-reverse funcionando, correia trocada e espuma do fone nova.","R$ 380"],
+  ["Fliperama de mesa em madeira","Gabinete recuperado, monitor de tubo original, botões e manche novos.","R$ 2.450"],
+  ["Telefone de disco laranja","Disco macio e campainha de sino. Funciona em linha fixa analógica.","R$ 290"],
+  ["Sofá de courvin caramelo, 3 lugares","Estrutura de madeira sem cupim, espuma nova, courvin higienizado.","R$ 1.780"],
+  ["Caixa com 40 vinis de sertanejo e brega","Capas amareladas, discos limpos em máquina. Vai a caixa inteira.","R$ 520"]
+];
+
+/* ---------- Render ---------- */
+const itens = PLANTAO.map(([h,t]) => `<span><time>${esc(h)}</time>${esc(t)}</span>`).join("");
+$("trilho").innerHTML = itens + itens;
+$("pen").innerHTML = PEN.map(([p,n,g]) => `<div title="${esc(n)}"><i class="${g ? "g" : "x"}" aria-label="${esc(n)} ${g ? "converteu" : "perdeu"}">${g ? "✓" : "✕"}</i>${p}</div>`).join("");
+$("camp").innerHTML = CAMP.map(([d,j,f]) => `<div class="${f === "Final" ? "f" : ""}"><small>${esc(d)} · ${esc(f)}</small><span>${esc(j)}</span><b>${f === "Final" ? "★" : "✓"}</b></div>`).join("");
+$("lt").innerHTML = ANOS.map(([a,t,p]) => `<article class="ano${a === 1994 ? " ano--hoje" : ""}"><b>${a}</b><h3>${esc(t)}</h3><p>${esc(p)}</p></article>`).join("");
+$("class").innerHTML = CLASS.map(([t,p,v]) => `<article class="anuncio"><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="pr"><strong>${esc(v)}</strong><button type="button">Quero essa</button></div></article>`).join("");
+document.querySelectorAll(".anuncio button").forEach(b => b.addEventListener("click", () => { b.textContent = "Reservado"; b.disabled = true; }));
+
+/* ---------- Vídeo VHS sobre a foto da capa (gerado no canvas) ---------- */
+const vhs = $("vhs"), vx = vhs.getContext("2d");
+let glitch = 0, rodando = true;
+const t0 = performance.now();
+function quadroVhs(now){
+  const W = vhs.width, H = vhs.height, s = (now - t0) / 1000;
+  vx.clearRect(0,0,W,H);
+  vx.fillStyle = "rgba(0,0,0,.22)";
+  for (let y = 0; y < H; y += 2) vx.fillRect(0,y,W,1);
+  const fy = ((s * 28) % (H + 40)) - 20;
+  const g = vx.createLinearGradient(0,fy-12,0,fy+12);
+  g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(.5,"rgba(255,255,255,.14)"); g.addColorStop(1,"rgba(255,255,255,0)");
+  vx.fillStyle = g; vx.fillRect(0,fy-12,W,24);
+  const n = glitch > .05 ? 900 : 140;
+  for (let i = 0; i < n; i++){ vx.fillStyle = `rgba(255,255,255,${Math.random()*.3})`; vx.fillRect(Math.random()*W, Math.random()*H, 1+Math.random()*2, 1); }
+  if (glitch > .05) glitch *= .9;
+  const tot = Math.floor(s);
+  $("tc").textContent = "PLAY " + [Math.floor(tot/3600), Math.floor(tot/60)%60, tot%60].map(v=>String(v).padStart(2,"0")).join(":");
+}
+function loopVhs(now){ if (rodando) quadroVhs(now); requestAnimationFrame(loopVhs); }
+if (!semMov) {
+  requestAnimationFrame(loopVhs);
+  const ioVhs = new IntersectionObserver(es => { rodando = es[0].isIntersecting; }); ioVhs.observe(vhs);
+}
+
+/* ---------- 2.5D: a foto da capa acompanha o mouse ---------- */
+if (!semMov && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  const capa = $("capa"), img = $("capaImg");
+  capa.addEventListener("pointermove", e => {
+    const r = capa.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    img.style.transform = `translate(${-px*22}px,${-py*14}px) scale(1.02)`;
+  });
+  capa.addEventListener("pointerleave", () => { img.style.transform = ""; });
+}
+
+/* ---------- Transmissão: o "vídeo" da TV ---------- */
+const tela = $("tela2d"), tx = tela.getContext("2d");
+let canal = 0;
+const CORES = ["#C0C0C0","#C0C000","#00C0C0","#00C000","#C000C0","#C00000","#0000C0"];
+function texto(str, x, y, tam, cor, al){
+  tx.font = `900 ${tam}px "Big Shoulders Display", Impact, sans-serif`;
+  tx.textAlign = al || "left";
+  tx.fillStyle = "rgba(255,40,90,.55)"; tx.fillText(str, x+2, y);
+  tx.fillStyle = "rgba(40,220,255,.55)"; tx.fillText(str, x-2, y);
+  tx.fillStyle = cor; tx.fillText(str, x, y);
+}
+function transmite(now){
+  const s = now / 1000, W = 640, H = 480;
+  if (canal === 0){
+    const gr = tx.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#0B5E31"); gr.addColorStop(1,"#03240F");
+    tx.fillStyle = gr; tx.fillRect(0,0,W,H);
+    // estrelas do tetra girando
+    tx.save(); tx.translate(500,150);
+    for (let i = 0; i < 4; i++){
+      const a = s*.6 + i*Math.PI/2, x = Math.cos(a)*70, y = Math.sin(a)*24;
+      tx.save(); tx.translate(x,y); tx.rotate(s); tx.fillStyle = "#F5C400"; tx.beginPath();
+      for (let k = 0; k < 10; k++){ const r = k%2 ? 9 : 22, b = k*Math.PI/5 - Math.PI/2; tx.lineTo(Math.cos(b)*r, Math.sin(b)*r); }
+      tx.closePath(); tx.fill(); tx.restore();
+    }
+    tx.restore();
+    tx.fillStyle = "#C8201A"; tx.fillRect(0,34,250,44);
+    texto("PLANTÃO", 20, 70, 38, "#fff");
+    texto("É TETRA!", 20, 200, 110, "#F5C400");
+    texto("BRASIL 0 × 0 ITÁLIA", 20, 262, 42, "#fff");
+    texto("3 × 2 NOS PÊNALTIS · PASADENA", 20, 306, 34, "#fff");
+    tx.fillStyle = "#F5C400"; tx.fillRect(0,H-70,W,40);
+    tx.save(); tx.beginPath(); tx.rect(0,H-70,W,40); tx.clip();
+    tx.font = `800 26px "Big Shoulders Display", Impact, sans-serif`; tx.fillStyle = "#111"; tx.textAlign = "left";
+    const msg = PLANTAO.map(x => x[1]).join("   ·   ");
+    const larg = tx.measureText(msg).width + 80, off = (s*80) % larg;
+    tx.fillText(msg, W - off, H-42); tx.fillText(msg, W - off + larg, H-42);
+    tx.restore();
+  } else if (canal === 1){
+    const bw = W / 7;
+    CORES.forEach((c,i) => { tx.fillStyle = c; tx.fillRect(i*bw,0,bw+1,H*.68); });
+    ["#0000C0","#111","#C000C0","#111","#00C0C0","#111","#C0C0C0"].forEach((c,i) => { tx.fillStyle = c; tx.fillRect(i*bw,H*.68,bw+1,H*.08); });
+    tx.fillStyle = "#111"; tx.fillRect(0,H*.76,W,H*.24);
+    texto("FIM DA PROGRAMAÇÃO", W/2, H*.9, 40, "#fff", "center");
+  } else {
+    tx.fillStyle = "#0A0AA8"; tx.fillRect(0,0,W,H);
+    texto("PLAY ▶", 40, 80, 56, "#fff");
+    const tot = Math.floor(s);
+    texto("SP  " + [Math.floor(tot/60)%60, tot%60].map(v=>String(v).padStart(2,"0")).join(":"), W-40, 80, 44, "#fff", "right");
+    texto("FINAL DA COPA · 17/07/94", 40, H-50, 36, "#fff");
+    const fy = (s*140) % H; tx.fillStyle = "rgba(255,255,255,.25)"; tx.fillRect(0,fy,W,18);
+  }
+  for (let i = 0; i < 500; i++){ tx.fillStyle = `rgba(255,255,255,${Math.random()*.16})`; tx.fillRect(Math.random()*W, Math.random()*H, 2, 1); }
+  tx.fillStyle = "rgba(0,0,0,.18)"; for (let y = 0; y < H; y += 3) tx.fillRect(0,y,W,1);
+  if (glitch > .05){ tx.fillStyle = `rgba(255,255,255,${glitch*.6})`; tx.fillRect(0,0,W,H); }
+}
+let tvVisivel = false;
+function loopTv(now){ if (tvVisivel) transmite(now); requestAnimationFrame(loopTv); }
+const ioTv = new IntersectionObserver(es => { tvVisivel = es[0].isIntersecting; }, {rootMargin:"200px"});
+ioTv.observe($("palco"));
+if (semMov) { document.fonts && document.fonts.ready.then(() => transmite(0)); transmite(0); }
+else requestAnimationFrame(loopTv);
+
+document.querySelectorAll(".canais button").forEach(b => b.addEventListener("click", () => {
+  canal = +b.dataset.c; glitch = 1;
+  document.querySelectorAll(".canais button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  if (semMov) transmite(0);
+}));
+
+/* ---------- Carrosséis (galeria e arquivo) ---------- */
+function passo(el, d){
+  const item = el.firstElementChild; if (!item) return;
+  el.scrollBy({left: d * (item.offsetWidth + 14), behavior: semMov ? "auto" : "smooth"});
+}
+document.querySelectorAll(".ctl button").forEach(b => b.addEventListener("click", () => passo($(b.dataset.alvo), +b.dataset.d)));
+["gal","lt"].forEach(id => $(id).addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); passo($(id), 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); passo($(id), -1); }
+}));
+$("lt").scrollLeft = 0;
+
+/* ---------- Assinatura ---------- */
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) { $("ok").textContent = "Esse e-mail não parece certo. Confira e tente de novo."; $("email").focus(); return; }
+  $("ok").textContent = "Pronto. Esta é uma prévia: o e-mail não foi enviado a lugar nenhum.";
+  $("form").reset();
+});
+
+/* ---------- Movimento no scroll ---------- */
+if (window.gsap && window.ScrollTrigger && !semMov) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.batch(".rev", { start:"top 88%", onEnter: els => gsap.to(els, {opacity:1, y:0, duration:.7, stagger:.08, ease:"power3.out"}) });
+  gsap.from("#mTit", {scale:1.25, opacity:0, duration:1.1, ease:"expo.out"});
+  gsap.from(".capa h3, .capa p", {y:24, opacity:0, duration:.8, stagger:.1, delay:.25, ease:"power3.out"});
+  gsap.to("#capaFoto", { yPercent:12, ease:"none", scrollTrigger:{ trigger:"#capa", start:"top top", end:"bottom top", scrub:true } });
+  gsap.from(".placar__gol", { scale:.6, opacity:0, duration:.6, ease:"back.out(2)", scrollTrigger:{ trigger:".placar", start:"top 90%" } });
+} else {
+  document.querySelectorAll(".rev").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; });
+}
+
+window.__tela = tela; window.__semMov = semMov;
+}
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+const palco = document.getElementById("palco");
+const temGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+if (temGL && !window.__semMov) {
+  const io = new IntersectionObserver(async es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    try { await monta(); } catch (e) { console.warn("TV 3D indisponível, ficando com a 2D", e); }
+  }, { rootMargin: "400px" });
+  io.observe(palco);
+}
+
+async function monta(){
+  const THREE = await import("three");
+  const { RoundedBoxGeometry } = await import("three/addons/geometries/RoundedBoxGeometry.js");
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+
+  const canvas = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 50);
+  cam.position.set(0, .25, 6.4);
+
+  const tv = new THREE.Group(); scene.add(tv);
+  const plast = new THREE.MeshStandardMaterial({ color:0x4a3c2c, roughness:.55, metalness:.05 });
+  const escuro = new THREE.MeshStandardMaterial({ color:0x141009, roughness:.7 });
+
+  // gabinete e fundo do tubo
+  const corpo = new THREE.Mesh(new RoundedBoxGeometry(3.2, 2.5, 1.7, 6, .22), plast); tv.add(corpo);
+  const tubo = new THREE.Mesh(new RoundedBoxGeometry(2.4, 1.9, 1.3, 4, .3), plast); tubo.position.z = -1.1; tv.add(tubo);
+  // moldura preta com furo, em volta do tubo
+  const rr = (s, w, h, r) => { s.moveTo(-w/2+r,-h/2); s.lineTo(w/2-r,-h/2); s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r); s.lineTo(w/2,h/2-r); s.quadraticCurveTo(w/2,h/2,w/2-r,h/2); s.lineTo(-w/2+r,h/2); s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r); s.lineTo(-w/2,-h/2+r); s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2); return s; };
+  const forma = rr(new THREE.Shape(), 2.6, 2.0, .18);
+  forma.holes.push(rr(new THREE.Path(), 2.18, 1.64, .2));
+  const moldura = new THREE.Mesh(new THREE.ExtrudeGeometry(forma, { depth:.12, bevelEnabled:false }), escuro);
+  moldura.position.set(-.25, .1, .84); tv.add(moldura);
+
+  // tela curva (tubo convexo) com a transmissão como textura de vídeo
+  const tex = new THREE.CanvasTexture(window.__tela); tex.colorSpace = THREE.SRGBColorSpace;
+  const telaGeo = new THREE.SphereGeometry(6, 48, 48, Math.PI/2 - .19, .38, Math.PI/2 - .145, .29);
+  const tela = new THREE.Mesh(telaGeo, new THREE.MeshBasicMaterial({ map: tex, toneMapped:false }));
+  tela.position.set(-.25, .1, -5.06); tv.add(tela);
+  // reflexo de vidro por cima
+  const vidro = new THREE.Mesh(telaGeo, new THREE.MeshPhysicalMaterial({ color:0xffffff, transparent:true, opacity:.1, roughness:.05, metalness:0, clearcoat:1 }));
+  vidro.scale.setScalar(1.002); vidro.position.copy(tela.position); tv.add(vidro);
+
+  // painel lateral: botões e alto-falante
+  const botao = new THREE.CylinderGeometry(.11, .11, .1, 24);
+  [.55, .2].forEach(y => { const b = new THREE.Mesh(botao, escuro); b.rotation.x = Math.PI/2; b.position.set(1.3, y, .88); tv.add(b); });
+  for (let i = 0; i < 6; i++){ const f = new THREE.Mesh(new THREE.BoxGeometry(.36, .03, .02), escuro); f.position.set(1.3, -.25 - i*.1, .86); tv.add(f); }
+  const luz = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 12), new THREE.MeshBasicMaterial({ color:0xff3322 })); luz.position.set(1.3, -.95, .87); tv.add(luz);
+
+  // antena de coelho
+  const haste = new THREE.CylinderGeometry(.018, .018, 1.7, 8);
+  const metal = new THREE.MeshStandardMaterial({ color:0xc9c9c9, metalness:1, roughness:.25 });
+  [-1, 1].forEach(s => { const h = new THREE.Mesh(haste, metal); h.position.set(s*.45, 1.95, -.4); h.rotation.z = -s*.5; tv.add(h); });
+  const base = new THREE.Mesh(new THREE.SphereGeometry(.16, 20, 12, 0, Math.PI*2, 0, Math.PI/2), escuro); base.position.set(0, 1.25, -.4); tv.add(base);
+
+  // pés
+  [-1.2, 1.2].forEach(x => { const p = new THREE.Mesh(new THREE.BoxGeometry(.3, .16, 1.1), escuro); p.position.set(x, -1.32, 0); tv.add(p); });
+
+  // luz da tela na sala
+  const glow = new THREE.PointLight(0x6fa8ff, 6, 6); glow.position.set(0, .1, 2.2); scene.add(glow);
+  scene.add(new THREE.AmbientLight(0xffffff, .25));
+
+  // controles: arrastar gira, sem prender o scroll vertical
+  let alvoY = -.35, alvoX = .05, rotY = -.35, rotX = .05, arrasto = null;
+  canvas.addEventListener("pointerdown", e => { arrasto = { x:e.clientX, y:e.clientY, ry:alvoY, rx:alvoX }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    if (!arrasto) return;
+    alvoY = arrasto.ry + (e.clientX - arrasto.x) * .008;
+    alvoX = Math.max(-.35, Math.min(.35, arrasto.rx + (e.clientY - arrasto.y) * .004));
+  });
+  const solta = () => { arrasto = null; };
+  canvas.addEventListener("pointerup", solta); canvas.addEventListener("pointercancel", solta);
+  canvas.style.cursor = "grab";
+
+  function ajusta(){
+    const r = palco.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(ajusta); ro.observe(palco); ajusta();
+
+  let visivel = true;
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; }).observe(palco);
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    if (!visivel || document.hidden) return;
+    const t = clock.getElapsedTime();
+    if (!arrasto) alvoY += Math.sin(t * .5) * .0015;
+    rotY += (alvoY - rotY) * .08; rotX += (alvoX - rotX) * .08;
+    tv.rotation.set(rotX, rotY, 0);
+    tv.position.y = Math.sin(t * 1.2) * .04;
+    glow.intensity = 5 + Math.random() * 1.5;
+    tex.needsUpdate = true;
+    renderer.render(scene, cam);
+  });
+  palco.classList.add("gl-ok");
+}
+</script>
+</body>
+</html>
