@@ -56,6 +56,7 @@ Hero Nexus · Delivery · DevBox · Não Residente · Noiva Protagonista · Perf
 - **Claro · Ofensores de Visita Técnica:** painel interno das operações dos DDDs 14 e 18, com login seguro e dados criptografados (AES-256) abertos só no navegador de quem acessa.
 - **Radar de Opções:** sistema web com acesso restrito (Node.js).
 - **Sincor SC:** portal institucional (Tailwind CSS), em construção.
+- **Portal do Tempo:** portal de notícias retrô com a edição de 18 de julho de 1994, TV de tubo em 3D (Three.js, GSAP). No ar em https://richarddev.com.br/portaldotempo/
 
 ## Veja como eu trabalho
 

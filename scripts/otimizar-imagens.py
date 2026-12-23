@@ -37,7 +37,7 @@ ALVOS = {
               "ringue", "rendaextra"], [400, 760]),
     # Carrossel de sistemas (telas horizontais). Card 16:10 com altura fixa: 448 px no desktop, 368 no tablet,
     # 288 no celular → 520 cobre o 1x, 960 o 2x/celular; 1920 no lightbox (até 1000 px @2x) e no Opções (zoom 1,5 no card).
-    "sistemas": (["claro", "opcoes", "sincor"], [520, 960, 1920]),
+    "sistemas": (["claro", "opcoes", "sincor", "portaldotempo"], [520, 960, 1920]),
     # Polatto CRM: print do dono em 1x (1365 × 607, 2,25:1) → card mais largo (630 px desktop); 1365 = original recodificado.
     "sistemas-largo": (["polatto-crm"], [720, 1365]),
     # Versão celular da Claro dentro do mockup de telefone (tela de ~100 px no card, ~230 px no lightbox).

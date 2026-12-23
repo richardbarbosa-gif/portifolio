@@ -13,6 +13,7 @@ Contato: WhatsApp +55 14 99137-4928 · e-mail richardbarbosa28@gmail.com · Link
 - [Automações](https://richarddev.com.br/automacoes.html): automação de processos com n8n, Make, Python e IA (ChatGPT, Claude e Gemini) para atendimento, vendas, financeiro e relatórios, com quatro fluxos de exemplo rodando, e configuração de tarefas agendadas e agentes no Claude Cowork, no ChatGPT Work e no Gemini
 - [SEO e SEO para IA](https://richarddev.com.br/seo.html): SEO técnico, conteúdo e dados estruturados para o site ser encontrado no Google e citado por IAs como ChatGPT e Gemini
 - [Blog: A Engenharia da Persuasão](https://richarddev.com.br/blog.html): textos sobre copywriting, IA, vendas e mercado
+- [Portal do Tempo](https://richarddev.com.br/portaldotempo/): projeto de portal de notícias retrô, edição de 18 de julho de 1994, com TV de tubo em 3D
 
 ## Serviços
 
